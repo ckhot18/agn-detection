@@ -1,0 +1,39 @@
+LENSED AGN — DATASET INVENTORY SUMMARY
+============================================
+Checked (UTC): 2026-12-11T14:02:09+00:00
+Project root: D:\Research\agn-detection
+Dataset root exists: True
+FITS files discovered: 20000
+Filenames parsed: 20000
+Unmatched filenames: 0
+Unique objects: 4000
+Objects with exactly one file in all 5 bands: 4000
+Objects with missing/duplicated bands: 0
+Duplicate object-band rows: 0
+Pipeline/class object counts: {'SIMCT_L': 1000, 'SIMCT_N': 1000, 'SLSim_L': 1000, 'SLSim_N': 1000}
+FITS file counts by band: {'g': 4000, 'r': 4000, 'i': 4000, 'z': 4000, 'y': 4000}
+Representative object inspected: D1_L00000000
+
+SAMPLE FITS IMAGE DETAILS:
+  g: shape=[41, 41], dtype=>f8, min=-0.1930349309651116, median=0.004351168901918876, mean=0.0038438498112312704, std=0.0569672155591848, max=0.25828089601300425
+  r: shape=[41, 41], dtype=>f8, min=-0.22959495216422537, median=0.022288450607414727, mean=0.03906160363021312, std=0.124528681383712, max=1.1843395276958257
+  i: shape=[41, 41], dtype=>f8, min=-0.39889913460596393, median=0.04781329708044767, mean=0.09963216731809864, std=0.2807333772307291, max=2.293089658437831
+  z: shape=[41, 41], dtype=>f8, min=-1.2236938664934074, median=0.08286533029627058, mean=0.1325128840115418, std=0.47742101224029654, max=2.2089119664917813
+  y: shape=[41, 41], dtype=>f8, min=-1.6472544849632358, median=0.16784834160699477, mean=0.21050151457147576, std=0.7408688663630759, max=3.5778355189941835
+
+HEADER FIELDS (per band):
+{
+  "g": {},
+  "r": {},
+  "i": {},
+  "z": {},
+  "y": {}
+}
+
+NOTES:
+- Filename class is a target label only; do not include it in X.
+- Keep all five bands for one object in the same split.
+- Raw pixel statistics are not automatically calibrated source fluxes.
+- Source detection, background estimation and photometric calibration are still required before feature engineering.
+
+UNMATCHED FILENAMES (first 10):

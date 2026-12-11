@@ -1,0 +1,68 @@
+FITS HEADER INSPECTION — D1_L00000000
+Generated UTC: 2026-12-11T14:40:00.958313+00:00
+========================================================================================
+
+
+BAND G — D1_L00000000_g.fits
+----------------------------------------------------------------------------------------
+
+[HDU 0: PRIMARY]
+SIMPLE       = True / conforms to FITS standard
+BITPIX       = -64 / array data type
+NAXIS        = 2 / number of array dimensions
+NAXIS1       = 41 / 
+NAXIS2       = 41 / 
+RA_OBJ       = 61.24748241485893 / 
+DEC_OBJ      = -36.60084582172445 / 
+
+
+BAND R — D1_L00000000_r.fits
+----------------------------------------------------------------------------------------
+
+[HDU 0: PRIMARY]
+SIMPLE       = True / conforms to FITS standard
+BITPIX       = -64 / array data type
+NAXIS        = 2 / number of array dimensions
+NAXIS1       = 41 / 
+NAXIS2       = 41 / 
+RA_OBJ       = 61.24748241485893 / 
+DEC_OBJ      = -36.60084582172445 / 
+
+
+BAND I — D1_L00000000_i.fits
+----------------------------------------------------------------------------------------
+
+[HDU 0: PRIMARY]
+SIMPLE       = True / conforms to FITS standard
+BITPIX       = -64 / array data type
+NAXIS        = 2 / number of array dimensions
+NAXIS1       = 41 / 
+NAXIS2       = 41 / 
+RA_OBJ       = 61.24748241485893 / 
+DEC_OBJ      = -36.60084582172445 / 
+
+
+BAND Z — D1_L00000000_z.fits
+----------------------------------------------------------------------------------------
+
+[HDU 0: PRIMARY]
+SIMPLE       = True / conforms to FITS standard
+BITPIX       = -64 / array data type
+NAXIS        = 2 / number of array dimensions
+NAXIS1       = 41 / 
+NAXIS2       = 41 / 
+RA_OBJ       = 61.24748241485893 / 
+DEC_OBJ      = -36.60084582172445 / 
+
+
+BAND Y — D1_L00000000_y.fits
+----------------------------------------------------------------------------------------
+
+[HDU 0: PRIMARY]
+SIMPLE       = True / conforms to FITS standard
+BITPIX       = -64 / array data type
+NAXIS        = 2 / number of array dimensions
+NAXIS1       = 41 / 
+NAXIS2       = 41 / 
+RA_OBJ       = 61.24748241485893 / 
+DEC_OBJ      = -36.60084582172445 / 

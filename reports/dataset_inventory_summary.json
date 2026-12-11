@@ -1,0 +1,129 @@
+{
+  "checked_at_utc": "2026-12-11T14:02:09+00:00",
+  "project_root": "D:\\Research\\agn-detection",
+  "data_root": "D:\\Research\\agn-detection\\data\\raw\\small_dataset",
+  "data_root_exists": true,
+  "fits_files_discovered": 20000,
+  "filenames_parsed": 20000,
+  "unmatched_filename_count": 0,
+  "unique_objects": 4000,
+  "pipeline_class_object_counts": {
+    "SIMCT_L": 1000,
+    "SIMCT_N": 1000,
+    "SLSim_L": 1000,
+    "SLSim_N": 1000
+  },
+  "band_file_counts": {
+    "g": 4000,
+    "r": 4000,
+    "i": 4000,
+    "z": 4000,
+    "y": 4000
+  },
+  "objects_with_exactly_one_file_in_all_five_bands": 4000,
+  "objects_with_missing_or_duplicate_bands": 0,
+  "duplicate_object_band_rows": 0,
+  "sample_object_id": "D1_L00000000",
+  "sample_fits_summaries": {
+    "g": {
+      "path": "D:\\Research\\agn-detection\\data\\raw\\small_dataset\\D1_L00000000_g.fits",
+      "image_hdu_index": 0,
+      "shape": [
+        41,
+        41
+      ],
+      "dtype": ">f8",
+      "finite_pixels": 1681,
+      "nan_or_inf_pixels": 0,
+      "min": -0.1930349309651116,
+      "p01": -0.12589872132561558,
+      "median": 0.004351168901918876,
+      "mean": 0.0038438498112312704,
+      "std": 0.0569672155591848,
+      "p99": 0.14897189220505386,
+      "max": 0.25828089601300425
+    },
+    "r": {
+      "path": "D:\\Research\\agn-detection\\data\\raw\\small_dataset\\D1_L00000000_r.fits",
+      "image_hdu_index": 0,
+      "shape": [
+        41,
+        41
+      ],
+      "dtype": ">f8",
+      "finite_pixels": 1681,
+      "nan_or_inf_pixels": 0,
+      "min": -0.22959495216422537,
+      "p01": -0.15673409232033894,
+      "median": 0.022288450607414727,
+      "mean": 0.03906160363021312,
+      "std": 0.124528681383712,
+      "p99": 0.5131983416263594,
+      "max": 1.1843395276958257
+    },
+    "i": {
+      "path": "D:\\Research\\agn-detection\\data\\raw\\small_dataset\\D1_L00000000_i.fits",
+      "image_hdu_index": 0,
+      "shape": [
+        41,
+        41
+      ],
+      "dtype": ">f8",
+      "finite_pixels": 1681,
+      "nan_or_inf_pixels": 0,
+      "min": -0.39889913460596393,
+      "p01": -0.2859657256457901,
+      "median": 0.04781329708044767,
+      "mean": 0.09963216731809864,
+      "std": 0.2807333772307291,
+      "p99": 1.224190836115709,
+      "max": 2.293089658437831
+    },
+    "z": {
+      "path": "D:\\Research\\agn-detection\\data\\raw\\small_dataset\\D1_L00000000_z.fits",
+      "image_hdu_index": 0,
+      "shape": [
+        41,
+        41
+      ],
+      "dtype": ">f8",
+      "finite_pixels": 1681,
+      "nan_or_inf_pixels": 0,
+      "min": -1.2236938664934074,
+      "p01": -0.8306433364773352,
+      "median": 0.08286533029627058,
+      "mean": 0.1325128840115418,
+      "std": 0.47742101224029654,
+      "p99": 1.6782134292221063,
+      "max": 2.2089119664917813
+    },
+    "y": {
+      "path": "D:\\Research\\agn-detection\\data\\raw\\small_dataset\\D1_L00000000_y.fits",
+      "image_hdu_index": 0,
+      "shape": [
+        41,
+        41
+      ],
+      "dtype": ">f8",
+      "finite_pixels": 1681,
+      "nan_or_inf_pixels": 0,
+      "min": -1.6472544849632358,
+      "p01": -1.29566028325052,
+      "median": 0.16784834160699477,
+      "mean": 0.21050151457147576,
+      "std": 0.7408688663630759,
+      "p99": 2.3527267552565805,
+      "max": 3.5778355189941835
+    }
+  },
+  "sample_header_fields": {
+    "g": {},
+    "r": {},
+    "i": {},
+    "z": {},
+    "y": {}
+  },
+  "manifest_csv": "D:\\Research\\agn-detection\\data\\interim\\manifest.csv",
+  "manifest_parquet_saved": true,
+  "manifest_parquet": "D:\\Research\\agn-detection\\data\\interim\\manifest.parquet"
+}

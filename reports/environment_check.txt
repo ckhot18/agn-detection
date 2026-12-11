@@ -1,0 +1,18 @@
+LENSED AGN — ENVIRONMENT CHECK
+====================================
+Checked at (UTC): 2026-12-11T13:54:36+00:00
+Project root: D:\Research\agn-detection
+Python: 3.12.10
+Python executable: D:\Research\agn-detection\.venv\Scripts\python.exe
+OS: Windows-11-10.0.26300-SP0
+Virtual environment appears active: True
+Python 3.11: True
+Required packages available: 11/11
+Missing/unusable packages: None
+small_dataset.zip exists: False
+small_dataset directory exists: True
+FITS files found in small_dataset directory: 20000
+
+NEXT ACTION:
+If packages are missing, install them using: pip install -r requirements.txt
+Then select the Python (Lensed AGN) kernel and rerun this notebook.

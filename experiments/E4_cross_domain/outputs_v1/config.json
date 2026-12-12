@@ -1,0 +1,27 @@
+{
+  "experiment_id": "E4_cross_domain_v1",
+  "features": "data/processed/e1_features.parquet",
+  "input_manifest": "data/interim/manifest.parquet",
+  "seed": 42,
+  "source_validation_fraction": 0.2,
+  "default_threshold": 0.5,
+  "target_precision": 0.9,
+  "bootstrap_replicates": 500,
+  "models": {
+    "extra_trees": {
+      "type": "ExtraTreesClassifier",
+      "n_estimators": 400,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "hist_gradient_boosting": {
+      "type": "HistGradientBoostingClassifier",
+      "learning_rate": 0.06,
+      "max_leaf_nodes": 15,
+      "l2_regularization": 1.0,
+      "max_iter": 285,
+      "early_stopping": false
+    }
+  }
+}

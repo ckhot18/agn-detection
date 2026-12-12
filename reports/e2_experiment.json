@@ -1,0 +1,36 @@
+{
+  "experiment_id": "E2",
+  "created_utc": "2026-12-11T18:31:06+00:00",
+  "data": "D:\\Research\\agn-detection\\data\\processed\\e1_features.parquet",
+  "split": {
+    "seed": 42,
+    "train_objects": 3200,
+    "test_objects": 800,
+    "stratified_by": "target"
+  },
+  "model": {
+    "type": "ExtraTreesClassifier",
+    "trees": 400,
+    "min_samples_leaf": 2,
+    "features": 56
+  },
+  "metrics": {
+    "roc_auc": 0.94000625,
+    "pr_auc": 0.9213870719053969,
+    "precision": 0.8631090487238979,
+    "recall": 0.93,
+    "f1": 0.8953068592057761,
+    "recall_at_precision_0.90": 0.8625,
+    "confusion_matrix": [
+      [
+        341,
+        59
+      ],
+      [
+        28,
+        372
+      ]
+    ]
+  },
+  "warning": "This random object split may mix simulation domains; do not treat it as cross-pipeline performance."
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "E7B_domain_analysis_v1",
+  "feature_schema_sha256": "8f3d5ddd83aa268fcd618fdf8dc6031b78ea7a5d106bd1b7b84e0d2a1d078702",
+  "input_features_sha256": "7595bfc75eb8402c660e6278743aba786e9b200e1d8c1fa720254f77db31a6fb",
+  "e4_split_references": [
+    "experiments/E4_cross_domain/outputs_v1/splits/SLSim_to_SIMCT.csv",
+    "experiments/E4_cross_domain/outputs_v1/splits/SIMCT_to_SLSim.csv"
+  ],
+  "domain_classifier": {
+    "e4_mixed_validation": {
+      "roc_auc": 0.98738125,
+      "average_precision": 0.987863726449365,
+      "objects": 800
+    },
+    "five_fold_oof": {
+      "roc_auc": 0.9868542499999999,
+      "average_precision": 0.9878531677413751,
+      "objects": 4000
+    },
+    "class_conditional": {
+      "0": {
+        "five_fold_oof_roc_auc": 0.989419,
+        "objects": 2000
+      },
+      "1": {
+        "five_fold_oof_roc_auc": 0.9890650000000001,
+        "objects": 2000
+      }
+    }
+  },
+  "top_features_by_validation_permutation_importance": [
+    "z_background",
+    "i_noise_mad",
+    "g_central_aperture_r2",
+    "y_background",
+    "g_background",
+    "i_radial_rms",
+    "z_radial_rms",
+    "i_background",
+    "r_noise_mad",
+    "r_background",
+    "i_positive_sum",
+    "r_ellipticity"
+  ],
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "git_commit": "e788017496b0d9338c5d0080585f445373c85946"
+}

@@ -1,0 +1,30 @@
+{
+  "experiment_id": "E7C_poc_v1",
+  "sample_seed": 42,
+  "objects": 100,
+  "objects_per_pipeline_class": 25,
+  "bands_attempted": 500,
+  "band_status_counts": {
+    "ok": 500
+  },
+  "background_methods": {
+    "Background2D": 499,
+    "sigma_clipped_scalar_fallback": 1
+  },
+  "median_segmentation_count": 1.0,
+  "median_compact_count": 1.0,
+  "alignment_note": "The cross-correlation diagnostic is insufficient to establish astrometric registration; no cross-band source matching was performed.",
+  "input_manifest_sha256": "9f67e4b41817b6a75d9883faa802c9c4e3fc426c6901466ddf822a806e01186f",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "git_commit": "e788017496b0d9338c5d0080585f445373c85946"
+}

@@ -18,6 +18,9 @@ competition-ready performance.
 | E4 | Complete | Cross-pipeline transfer fails: target ROC-AUC 0.417-0.500. |
 | E5 | Complete | Brightness/intensity is the most promising isolated group, still exploratory. |
 | E6 | Complete | No consistently robust cross-domain band winner. |
+| E7A | Complete | Brightness decomposition identifies exploratory transfer signal, without target-domain tuning. |
+| E7B | Complete | Pipeline signatures remain strong within both lens and non-lens subsets. |
+| E7C | POC complete | Astronomy-aware candidate detection is documented and tested on 100 objects; no classifier has been trained. |
 
 The critical result is E4: E1 features predict simulation pipeline identity at
 ROC-AUC about 0.987, while lens classification transfers at roughly chance
@@ -34,7 +37,8 @@ each pipeline is balanced between lenses and non-lenses. Every object has five
 - Object IDs, filenames, labels, and pipeline names are never model features.
 - E1 has an explicit 56-column allow-list and finite-value checks.
 - E4-E6 reuse persisted E4 split manifests.
-- FITS headers do not supply verified photometric calibration: features are not
+- FITS headers do not supply verified photometric calibration, PSF, or usable
+  astrometric-registration metadata: features are not
   called calibrated fluxes, magnitudes, or colours.
 
 ## Feature terminology
@@ -81,7 +85,7 @@ tests/             Synthetic tests; no challenge dataset required
 data/              Ignored raw, interim, and processed data
 models/            Ignored trained model artefacts
 reports/           Audits, diagnostics, and baseline records
-experiments/       E4-E6 runners, reports, and local generated outputs
+experiments/       E4-E7C runners, reports, and generated outputs
 ```
 
 ## Key reports
@@ -91,6 +95,8 @@ experiments/       E4-E6 runners, reports, and local generated outputs
 - [E4 cross-pipeline report](experiments/E4_cross_domain/EXPERIMENT_REPORT.md)
 - [E5 feature-group report](experiments/E5_feature_ablation/EXPERIMENT_REPORT.md)
 - [E6 band-ablation report](experiments/E6_band_ablation/EXPERIMENT_REPORT.md)
+- [E7C feature methodology](experiments/E7C_astronomy_aware_features/FEATURE_DEFINITION_AND_METHODOLOGY.md)
+- [E7C proof-of-concept report](experiments/E7C_astronomy_aware_features/POC_REPORT.md)
 
 ## Next research priority
 

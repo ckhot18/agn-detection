@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "setting": "D1_TO_D2",
+  "model_key": "hist_gb",
+  "model_config": {
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "random_state": 42
+  }
+}

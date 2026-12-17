@@ -1,0 +1,16 @@
+{
+  "n_objects": 4000,
+  "n_images": 20000,
+  "seed": 42,
+  "montage_object_ids": [
+    "D1_L00000089",
+    "D1_L00000773",
+    "D1_N00000433",
+    "D1_N00000438",
+    "D2_L02000085",
+    "D2_L02000697",
+    "D2_N02000094",
+    "D2_N02000526"
+  ],
+  "summary_csv": "reports\\eda_v2\\eda_group_band_summary.csv"
+}

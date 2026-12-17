@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "setting": "D2_TO_D1",
+  "model_key": "dummy",
+  "model_config": {
+    "strategy": "most_frequent"
+  }
+}

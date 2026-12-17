@@ -17,3 +17,9 @@ data/
 models/
 submissions/
 reports/logs/
+
+# Local execution traces and incomplete superseded runs. Final versioned
+# experiment artefacts are committed explicitly for reproducibility.
+experiments/**/logs/
+experiments/E4_cross_domain/outputs/
+experiments/E7C_astronomy_aware_features/outputs_poc_v1/

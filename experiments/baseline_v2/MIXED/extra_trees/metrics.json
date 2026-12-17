@@ -1,0 +1,178 @@
+{
+  "experiment_id": "BASE-V2-MIXED-EXTRA_TREES",
+  "created_utc": "2026-12-17T14:10:19+00:00",
+  "git_commit": "a2ff19ca8aaeeb3b259942be78f4a063a917315b",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "features_path": "D:\\Research\\agn-detection\\data\\processed_v2\\e1_features_v2.parquet",
+  "features_sha256": "f498f5b72dbec600efb37190a737b1dc4b15dc16dc3e212c60bd5905a89cc613",
+  "splits_path": "D:\\Research\\agn-detection\\data\\interim_v2\\splits_v2.json",
+  "splits_sha256": "9b401d7295c1ea93ee3b35da1b8d6fe6676d80e15af8f565586a5e79494ce2e1",
+  "seed": 42,
+  "setting": "MIXED",
+  "model_key": "extra_trees",
+  "model_config": {
+    "n_estimators": 400,
+    "max_features": "sqrt",
+    "min_samples_leaf": 2,
+    "class_weight": null,
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "val_f1_threshold": 0.4754583333333333,
+  "evaluations": {
+    "MIXED": {
+      "n_objects": 600,
+      "positive_rate": 0.5,
+      "roc_auc": 0.9217333333333332,
+      "roc_auc_ci95": {
+        "ci95_low": 0.8996997222222222,
+        "ci95_high": 0.9394802777777778
+      },
+      "average_precision": 0.9221386706161041,
+      "average_precision_ci95": {
+        "ci95_low": 0.8977847778518108,
+        "ci95_high": 0.9411600293283655
+      },
+      "at_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.8043478260869565,
+        "recall": 0.8633333333333333,
+        "f1": 0.8327974276527331,
+        "balanced_accuracy": 0.8266666666666667,
+        "confusion_matrix": [
+          [
+            237,
+            63
+          ],
+          [
+            41,
+            259
+          ]
+        ]
+      },
+      "at_val_f1_threshold": {
+        "threshold": 0.4754583333333333,
+        "precision": 0.7951807228915663,
+        "recall": 0.88,
+        "f1": 0.8354430379746836,
+        "balanced_accuracy": 0.8266666666666667,
+        "confusion_matrix": [
+          [
+            232,
+            68
+          ],
+          [
+            36,
+            264
+          ]
+        ]
+      }
+    },
+    "MIXED_D1": {
+      "n_objects": 300,
+      "positive_rate": 0.5,
+      "roc_auc": 0.9466222222222223,
+      "roc_auc_ci95": {
+        "ci95_low": 0.9209277777777778,
+        "ci95_high": 0.9672900000000001
+      },
+      "average_precision": 0.9456539237110838,
+      "average_precision_ci95": {
+        "ci95_low": 0.9175414061768365,
+        "ci95_high": 0.9682388340722878
+      },
+      "at_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.8666666666666667,
+        "recall": 0.8666666666666667,
+        "f1": 0.8666666666666667,
+        "balanced_accuracy": 0.8666666666666667,
+        "confusion_matrix": [
+          [
+            130,
+            20
+          ],
+          [
+            20,
+            130
+          ]
+        ]
+      },
+      "at_val_f1_threshold": {
+        "threshold": 0.4754583333333333,
+        "precision": 0.864516129032258,
+        "recall": 0.8933333333333333,
+        "f1": 0.8786885245901639,
+        "balanced_accuracy": 0.8766666666666667,
+        "confusion_matrix": [
+          [
+            129,
+            21
+          ],
+          [
+            16,
+            134
+          ]
+        ]
+      }
+    },
+    "MIXED_D2": {
+      "n_objects": 300,
+      "positive_rate": 0.5,
+      "roc_auc": 0.8926666666666667,
+      "roc_auc_ci95": {
+        "ci95_low": 0.8544277777777778,
+        "ci95_high": 0.9237922222222221
+      },
+      "average_precision": 0.8949280141144303,
+      "average_precision_ci95": {
+        "ci95_low": 0.8523983192355585,
+        "ci95_high": 0.9298628492439143
+      },
+      "at_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.75,
+        "recall": 0.86,
+        "f1": 0.8012422360248447,
+        "balanced_accuracy": 0.7866666666666666,
+        "confusion_matrix": [
+          [
+            107,
+            43
+          ],
+          [
+            21,
+            129
+          ]
+        ]
+      },
+      "at_val_f1_threshold": {
+        "threshold": 0.4754583333333333,
+        "precision": 0.7344632768361582,
+        "recall": 0.8666666666666667,
+        "f1": 0.7951070336391437,
+        "balanced_accuracy": 0.7766666666666666,
+        "confusion_matrix": [
+          [
+            103,
+            47
+          ],
+          [
+            20,
+            130
+          ]
+        ]
+      }
+    }
+  }
+}

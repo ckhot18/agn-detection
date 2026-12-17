@@ -1,0 +1,382 @@
+{
+  "inventory": {
+    "root_dir": "data\\raw_v2\\small_dataset",
+    "num_subdirectories": 1,
+    "subdirectories": [
+      "small_dataset"
+    ],
+    "num_files": 20000,
+    "extension_counts": {
+      ".fits": 20000
+    },
+    "total_size_bytes": 345600000,
+    "file_size_min_bytes": 17280,
+    "file_size_max_bytes": 17280,
+    "unique_file_sizes_bytes": [
+      17280
+    ],
+    "non_fits_files": []
+  },
+  "zip_archive": {
+    "exists": true,
+    "path": "data\\raw_v2\\small_dataset.zip",
+    "size_bytes": 267990469,
+    "num_entries": 20001,
+    "num_fits_entries": 20000,
+    "non_fits_entries": [],
+    "sample_entries": [
+      "small_dataset/",
+      "small_dataset/D2_L02000101_i.fits",
+      "small_dataset/D1_L00000838_g.fits",
+      "small_dataset/D1_L00000527_y.fits",
+      "small_dataset/D2_N02000569_r.fits",
+      "small_dataset/D2_L02000476_g.fits",
+      "small_dataset/D2_L02000192_r.fits",
+      "small_dataset/D2_N02000909_i.fits",
+      "small_dataset/D2_L02000273_g.fits",
+      "small_dataset/D2_N02000264_g.fits"
+    ]
+  },
+  "fits_analysis": {
+    "total_fits_inspected": 20000,
+    "corrupted_files_count": 0,
+    "corrupted_files": [],
+    "unmatched_filenames_count": 0,
+    "unmatched_filenames": [],
+    "hdu_counts": {
+      "1": 20000
+    },
+    "image_shapes": {
+      "(41, 41)": 20000
+    },
+    "image_dtypes": {
+      ">f8": 20000
+    },
+    "header_key_sets_count": 2,
+    "header_key_sets": [
+      {
+        "keys": [
+          "SIMPLE",
+          "BITPIX",
+          "NAXIS",
+          "NAXIS1",
+          "NAXIS2",
+          "RA_OBJ",
+          "DEC_OBJ",
+          "XCEN",
+          "YCEN",
+          "COADDYR",
+          "BAND"
+        ],
+        "count": 10000
+      },
+      {
+        "keys": [
+          "SIMPLE",
+          "BITPIX",
+          "NAXIS",
+          "NAXIS1",
+          "NAXIS2",
+          "EXTEND",
+          "RA_OBJ",
+          "DEC_OBJ",
+          "COADDYR",
+          "BAND"
+        ],
+        "count": 10000
+      }
+    ],
+    "header_value_samples": {
+      "BAND": {
+        "'g'": 4000,
+        "'i'": 4000,
+        "'r'": 4000,
+        "'y'": 4000,
+        "'z'": 4000
+      },
+      "BITPIX": {
+        "-64": 20000
+      },
+      "COADDYR": {
+        "1": 20000
+      },
+      "DEC_OBJ": {
+        "-35.42594507933389": 5,
+        "-42.525926366982105": 5,
+        "-35.712682859262024": 5,
+        "-34.026784619827495": 5,
+        "-40.14879354795383": 5,
+        "-30.304534339660385": 5,
+        "-39.91369586967916": 5,
+        "-42.40850921329185": 5,
+        "-36.83675704035992": 5,
+        "-41.233595671007926": 5
+      },
+      "EXTEND": {
+        "True": 10000
+      },
+      "NAXIS": {
+        "2": 20000
+      },
+      "NAXIS1": {
+        "41": 20000
+      },
+      "NAXIS2": {
+        "41": 20000
+      },
+      "RA_OBJ": {
+        "62.68902147564567": 5,
+        "58.80893189488942": 5,
+        "56.780821180026685": 5,
+        "60.11126989013229": 5,
+        "62.705106067714446": 5,
+        "55.92077191245508": 5,
+        "56.48920105643995": 5,
+        "65.8706414173025": 5,
+        "68.68351911767526": 5,
+        "63.779481556855835": 5
+      },
+      "SIMPLE": {
+        "True": 20000
+      },
+      "XCEN": {
+        "13963": 5,
+        "25402": 5,
+        "21784": 5,
+        "12339": 5,
+        "16091": 5,
+        "19944": 5,
+        "23024": 5,
+        "10872": 5,
+        "24921": 5,
+        "19911": 5
+      },
+      "YCEN": {
+        "5588": 5,
+        "11615": 5,
+        "405": 5,
+        "3995": 5,
+        "905": 5,
+        "17433": 5,
+        "5106": 5,
+        "13782": 5,
+        "6927": 5,
+        "8143": 5
+      }
+    },
+    "sample_headers": {
+      "D1_L": "SIMPLE  =                    T / conforms to FITS standard                      \nBITPIX  =                  -64 / array data type                                \nNAXIS   =                    2 / number of array dimensions                     \nNAXIS1  =                   41                                                  \nNAXIS2  =                   41                                                  \nRA_OBJ  =    62.68902147564567                                                  \nDEC_OBJ =   -35.42594507933389                                                  \nXCEN    =                13963                                                  \nYCEN    =                 5588                                                  \nCOADDYR =                    1                                                  \nBAND    = 'g       '                                                            \nEND                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ",
+      "D1_L_i": "SIMPLE  =                    T / conforms to FITS standard                      \nBITPIX  =                  -64 / array data type                                \nNAXIS   =                    2 / number of array dimensions                     \nNAXIS1  =                   41                                                  \nNAXIS2  =                   41                                                  \nRA_OBJ  =    62.68902147564567                                                  \nDEC_OBJ =   -35.42594507933389                                                  \nXCEN    =                13963                                                  \nYCEN    =                 5588                                                  \nCOADDYR =                    1                                                  \nBAND    = 'i       '                                                            \nEND                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ",
+      "D1_L_r": "SIMPLE  =                    T / conforms to FITS standard                      \nBITPIX  =                  -64 / array data type                                \nNAXIS   =                    2 / number of array dimensions                     \nNAXIS1  =                   41                                                  \nNAXIS2  =                   41                                                  \nRA_OBJ  =    62.68902147564567                                                  \nDEC_OBJ =   -35.42594507933389                                                  \nXCEN    =                13963                                                  \nYCEN    =                 5588                                                  \nCOADDYR =                    1                                                  \nBAND    = 'r       '                                                            \nEND                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ",
+      "D1_L_y": "SIMPLE  =                    T / conforms to FITS standard                      \nBITPIX  =                  -64 / array data type                                \nNAXIS   =                    2 / number of array dimensions                     \nNAXIS1  =                   41                                                  \nNAXIS2  =                   41                                                  \nRA_OBJ  =    62.68902147564567                                                  \nDEC_OBJ =   -35.42594507933389                                                  \nXCEN    =                13963                                                  \nYCEN    =                 5588                                                  \nCOADDYR =                    1                                                  \nBAND    = 'y       '                                                            \nEND                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ",
+      "D1_L_z": "SIMPLE  =                    T / conforms to FITS standard                      \nBITPIX  =                  -64 / array data type                                \nNAXIS   =                    2 / number of array dimensions                     \nNAXIS1  =                   41                                                  \nNAXIS2  =                   41                                                  \nRA_OBJ  =    62.68902147564567                                                  \nDEC_OBJ =   -35.42594507933389                                                  \nXCEN    =                13963                                                  \nYCEN    =                 5588                                                  \nCOADDYR =                    1                                                  \nBAND    = 'z       '                                                            \nEND                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ",
+      "D1_L_g": "SIMPLE  =                    T / conforms to FITS standard                      \nBITPIX  =                  -64 / array data type                                \nNAXIS   =                    2 / number of array dimensions                     \nNAXIS1  =                   41                                                  \nNAXIS2  =                   41                                                  \nRA_OBJ  =    58.80893189488942                                                  \nDEC_OBJ =  -42.525926366982105                                                  \nXCEN    =                25402                                                  \nYCEN    =                11615                                                  \nCOADDYR =                    1                                                  \nBAND    = 'g       '                                                            \nEND                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ",
+      "D1_N": "SIMPLE  =                    T / conforms to FITS standard                      \nBITPIX  =                  -64 / array data type                                \nNAXIS   =                    2 / number of array dimensions                     \nNAXIS1  =                   41                                                  \nNAXIS2  =                   41                                                  \nRA_OBJ  =    64.14841518518739                                                  \nDEC_OBJ =   -35.40411099413302                                                  \nXCEN    =                18829                                                  \nYCEN    =                 5973                                                  \nCOADDYR =                    1                                                  \nBAND    = 'g       '                                                            \nEND                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ",
+      "D2_L": "SIMPLE  =                    T / conforms to FITS standard                      \nBITPIX  =                  -64 / array data type                                \nNAXIS   =                    2 / number of array dimensions                     \nNAXIS1  =                   41                                                  \nNAXIS2  =                   41                                                  \nEXTEND  =                    T                                                  \nRA_OBJ  =    148.2941146964041                                                  \nDEC_OBJ =   1.7244198135588953                                                  \nCOADDYR =                    1                                                  \nBAND    = 'g       '                                                            \nEND                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ",
+      "D2_N": "SIMPLE  =                    T / conforms to FITS standard                      \nBITPIX  =                  -64 / array data type                                \nNAXIS   =                    2 / number of array dimensions                     \nNAXIS1  =                   41                                                  \nNAXIS2  =                   41                                                  \nEXTEND  =                    T                                                  \nRA_OBJ  =    226.6701787905536                                                  \nDEC_OBJ =    42.47391274788069                                                  \nCOADDYR =                    1                                                  \nBAND    = 'g       '                                                            \nEND                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   "
+    },
+    "total_objects": 4000,
+    "complete_5band_objects": 4000,
+    "incomplete_objects_count": 0,
+    "incomplete_objects": [],
+    "duplicate_band_files": [],
+    "prefix_class_object_counts": {
+      "D1_L": 1000,
+      "D1_N": 1000,
+      "D2_L": 1000,
+      "D2_N": 1000
+    },
+    "colliding_obj_codes_across_prefixes_count": 0,
+    "colliding_obj_codes_sample": {},
+    "nan_files_count": 0,
+    "inf_files_count": 0,
+    "constant_files_count": 0,
+    "all_zero_files_count": 0,
+    "duplicate_2d_images_groups_count": 0,
+    "duplicate_2d_images_sample": {},
+    "duplicate_5band_objects_groups_count": 0,
+    "duplicate_5band_objects_sample": {},
+    "group_numerical_stats": {
+      "D1_L_g": {
+        "count": 1000,
+        "global_min": -0.28750266612683195,
+        "global_max": 493.7203377337286,
+        "median_of_medians": 0.02278417804441277,
+        "median_of_stds": 0.2897309072106572,
+        "median_p01": -0.1231323329393561,
+        "median_p99": 1.5684927652631842
+      },
+      "D1_L_i": {
+        "count": 1000,
+        "global_min": -0.6738568249445389,
+        "global_max": 662.4070296639868,
+        "median_of_medians": 0.07119421518199925,
+        "median_of_stds": 1.0078190361733153,
+        "median_p01": -0.26148977454817146,
+        "median_p99": 5.5812806564989215
+      },
+      "D1_L_r": {
+        "count": 1000,
+        "global_min": -0.3098518786264748,
+        "global_max": 625.1518150811179,
+        "median_of_medians": 0.03753843581394868,
+        "median_of_stds": 0.5804209874395998,
+        "median_p01": -0.14025114702615576,
+        "median_p99": 3.1149212591304583
+      },
+      "D1_L_y": {
+        "count": 1000,
+        "global_min": -2.824204573710922,
+        "global_max": 462.5446851134479,
+        "median_of_medians": 0.22276152694170387,
+        "median_of_stds": 1.4893630318463031,
+        "median_p01": -1.2264342086702036,
+        "median_p99": 7.407674140854127
+      },
+      "D1_L_z": {
+        "count": 1000,
+        "global_min": -1.6259362024825679,
+        "global_max": 603.3937876648283,
+        "median_of_medians": 0.14122662087789511,
+        "median_of_stds": 1.3304267475938558,
+        "median_p01": -0.7336784082823293,
+        "median_p99": 7.20946864576361
+      },
+      "D1_N_g": {
+        "count": 1000,
+        "global_min": -0.2905427490412492,
+        "global_max": 479.4431122212312,
+        "median_of_medians": 0.015313838035905209,
+        "median_of_stds": 0.2842820705993093,
+        "median_p01": -0.12950652643614363,
+        "median_p99": 1.5660929510197592
+      },
+      "D1_N_i": {
+        "count": 1000,
+        "global_min": -0.615589904196764,
+        "global_max": 718.4769033880932,
+        "median_of_medians": 0.02796318392159781,
+        "median_of_stds": 0.5729246662251009,
+        "median_p01": -0.2824424089035081,
+        "median_p99": 3.0312000268569945
+      },
+      "D1_N_r": {
+        "count": 1000,
+        "global_min": -0.3269506085242694,
+        "global_max": 507.9645938602584,
+        "median_of_medians": 0.01881324227177652,
+        "median_of_stds": 0.41329613954480343,
+        "median_p01": -0.15297841994878103,
+        "median_p99": 2.187516232716915
+      },
+      "D1_N_y": {
+        "count": 1000,
+        "global_min": -3.1479939854676893,
+        "global_max": 329.3117855139242,
+        "median_of_medians": 0.0915210111619322,
+        "median_of_stds": 0.8442397762451348,
+        "median_p01": -1.3022941563182127,
+        "median_p99": 3.432227031233647
+      },
+      "D1_N_z": {
+        "count": 1000,
+        "global_min": -1.6787764528389644,
+        "global_max": 622.9308978710059,
+        "median_of_medians": 0.05872415930212056,
+        "median_of_stds": 0.6988256707014007,
+        "median_p01": -0.7859656733470437,
+        "median_p99": 3.407326450669599
+      },
+      "D2_L_g": {
+        "count": 1000,
+        "global_min": -0.3966663095040621,
+        "global_max": 20.030268642212793,
+        "median_of_medians": 0.010383050135246274,
+        "median_of_stds": 0.12529984833705599,
+        "median_p01": -0.1351057590912738,
+        "median_p99": 0.5805663225738888
+      },
+      "D2_L_i": {
+        "count": 1000,
+        "global_min": -0.7523577741749781,
+        "global_max": 45.2360780496824,
+        "median_of_medians": 0.03223962596713799,
+        "median_of_stds": 0.44638092190441314,
+        "median_p01": -0.2944902032502251,
+        "median_p99": 2.178639063484519
+      },
+      "D2_L_r": {
+        "count": 1000,
+        "global_min": -0.5984971558279736,
+        "global_max": 36.39268614910172,
+        "median_of_medians": 0.017218233309202264,
+        "median_of_stds": 0.25340165110633106,
+        "median_p01": -0.15867394474110252,
+        "median_p99": 1.2558621127481318
+      },
+      "D2_L_y": {
+        "count": 1000,
+        "global_min": -4.6131069242066935,
+        "global_max": 61.49035764262749,
+        "median_of_medians": 0.08421529136305286,
+        "median_of_stds": 0.8180089737375136,
+        "median_p01": -1.3692711763745415,
+        "median_p99": 2.9202974520835854
+      },
+      "D2_L_z": {
+        "count": 1000,
+        "global_min": -1.822117505294137,
+        "global_max": 65.65993359097173,
+        "median_of_medians": 0.058248630959118176,
+        "median_of_stds": 0.654872649433105,
+        "median_p01": -0.7980811335232103,
+        "median_p99": 2.886337722372411
+      },
+      "D2_N_g": {
+        "count": 1000,
+        "global_min": -0.43747194337557305,
+        "global_max": 27.271300096299836,
+        "median_of_medians": 0.010787680651132479,
+        "median_of_stds": 0.129773049148956,
+        "median_p01": -0.13723130453081045,
+        "median_p99": 0.5894870593872967
+      },
+      "D2_N_i": {
+        "count": 1000,
+        "global_min": -1.01495684358918,
+        "global_max": 56.01056279498884,
+        "median_of_medians": 0.032303221159645165,
+        "median_of_stds": 0.4466296083427908,
+        "median_p01": -0.300934355661728,
+        "median_p99": 2.1937583745867046
+      },
+      "D2_N_r": {
+        "count": 1000,
+        "global_min": -0.36225982770152554,
+        "global_max": 62.15189414096068,
+        "median_of_medians": 0.019569056099075242,
+        "median_of_stds": 0.2615214965786806,
+        "median_p01": -0.16109714390362945,
+        "median_p99": 1.289194624572208
+      },
+      "D2_N_y": {
+        "count": 1000,
+        "global_min": -2.813796187061838,
+        "global_max": 63.47790284749213,
+        "median_of_medians": 0.08146668498157313,
+        "median_of_stds": 0.8206334840073568,
+        "median_p01": -1.3707016035411432,
+        "median_p99": 2.8662405574646592
+      },
+      "D2_N_z": {
+        "count": 1000,
+        "global_min": -1.9183456912755057,
+        "global_max": 69.35116957623606,
+        "median_of_medians": 0.056681949426590356,
+        "median_of_stds": 0.6418558128502845,
+        "median_p01": -0.8076415326432337,
+        "median_p99": 2.79790167522905
+      }
+    }
+  }
+}

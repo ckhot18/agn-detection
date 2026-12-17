@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "setting": "D2_TO_D1",
+  "model_key": "logreg",
+  "model_config": {
+    "scaler": "StandardScaler",
+    "max_iter": 2000,
+    "class_weight": null,
+    "random_state": 42
+  }
+}

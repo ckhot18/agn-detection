@@ -1,0 +1,122 @@
+{
+  "experiment_id": "BASE-V2-MIXED-DUMMY",
+  "created_utc": "2026-12-17T14:09:54+00:00",
+  "git_commit": "a2ff19ca8aaeeb3b259942be78f4a063a917315b",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "features_path": "D:\\Research\\agn-detection\\data\\processed_v2\\e1_features_v2.parquet",
+  "features_sha256": "f498f5b72dbec600efb37190a737b1dc4b15dc16dc3e212c60bd5905a89cc613",
+  "splits_path": "D:\\Research\\agn-detection\\data\\interim_v2\\splits_v2.json",
+  "splits_sha256": "9b401d7295c1ea93ee3b35da1b8d6fe6676d80e15af8f565586a5e79494ce2e1",
+  "seed": 42,
+  "setting": "MIXED",
+  "model_key": "dummy",
+  "model_config": {
+    "strategy": "most_frequent"
+  },
+  "val_f1_threshold": null,
+  "evaluations": {
+    "MIXED": {
+      "n_objects": 600,
+      "positive_rate": 0.5,
+      "roc_auc": 0.5,
+      "roc_auc_ci95": {
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "average_precision": 0.5,
+      "average_precision_ci95": {
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "at_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "confusion_matrix": [
+          [
+            300,
+            0
+          ],
+          [
+            300,
+            0
+          ]
+        ]
+      }
+    },
+    "MIXED_D1": {
+      "n_objects": 300,
+      "positive_rate": 0.5,
+      "roc_auc": 0.5,
+      "roc_auc_ci95": {
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "average_precision": 0.5,
+      "average_precision_ci95": {
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "at_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "confusion_matrix": [
+          [
+            150,
+            0
+          ],
+          [
+            150,
+            0
+          ]
+        ]
+      }
+    },
+    "MIXED_D2": {
+      "n_objects": 300,
+      "positive_rate": 0.5,
+      "roc_auc": 0.5,
+      "roc_auc_ci95": {
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "average_precision": 0.5,
+      "average_precision_ci95": {
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "at_threshold_0_50": {
+        "threshold": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "confusion_matrix": [
+          [
+            150,
+            0
+          ],
+          [
+            150,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

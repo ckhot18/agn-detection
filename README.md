@@ -1,106 +1,67 @@
-# Lensed AGN Detection
+# Lensed AGN Detection — Simulation Domain Shift Study
 
-Research code for detecting simulated gravitationally lensed active galactic
-nuclei (AGN) in five-band LSST-like FITS cutouts. One `g,r,i,z,y` cutout set is
-one astronomical object; the task is binary classification of lensed AGN and
-non-lens contaminants.
+Research repository for detecting gravitationally lensed active galactic nuclei (AGN) in five-band (`g, r, i, z, y`) simulated astronomical FITS cutouts from the **AGN Lensing Static Search Challenge** ([agnchallenge.cbpf.br](https://agnchallenge.cbpf.br/)), with a focus on diagnosing and mitigating simulation-induced domain shift between **SLSim (`D1`)** and **SIMCT (`D2`)**.
 
-## Research status
+---
 
-This is a scientific baseline project, not a claim of real-observation or
-competition-ready performance.
+## Project Status (`raw_v2` Revised Dataset)
 
-| Stage | Status | Main finding |
+> **Note:** Previous E1–E8A results were obtained on the earlier `v1` dataset and are preserved for historical reference. Current work is proceeding systematically on the revised `raw_v2` dataset.
+
+| Phase | Status | Summary & Key Artifact |
 |---|---|---|
-| E1 | Complete | 56 background-relative, morphology, and peak-geometry features per object. |
-| E2 | Complete | Extra Trees mixed-domain baseline: ROC-AUC 0.940, AP 0.921. |
-| E3 | Complete | Gradient Boosting mixed-domain baseline: ROC-AUC 0.951, AP 0.937. |
-| E4 | Complete | Cross-pipeline transfer fails: target ROC-AUC 0.417-0.500. |
-| E5 | Complete | Brightness/intensity is the most promising isolated group, still exploratory. |
-| E6 | Complete | No consistently robust cross-domain band winner. |
-| E7A | Complete | Brightness decomposition identifies exploratory transfer signal, without target-domain tuning. |
-| E7B | Complete | Pipeline signatures remain strong within both lens and non-lens subsets. |
-| E7C | POC complete | Astronomy-aware candidate detection is documented and tested on 100 objects; no classifier has been trained. |
+| **Phase 1: Dataset Audit (`raw_v2`)** | Complete | 20,000 FITS files = 4,000 complete 5-band objects (`1,000` each in `D1_L`, `D1_N`, `D2_L`, `D2_N`). [`INITIAL_DATASET_AUDIT.md`](reports/dataset_audit/INITIAL_DATASET_AUDIT.md) |
+| **Phase 2: Manifest, Splits & EDA (`raw_v2`)** | Complete | Object-level manifest, deterministic `70/15/15` stratified splits (`MIXED`, `D1_TO_D2`, `D2_TO_D1`), and descriptive EDA. [`PHASE_2_EDA_REPORT.md`](reports/eda_v2/PHASE_2_EDA_REPORT.md) |
+| **Phase 4–9: Baselines, Shift & Mitigation (`raw_v2`)** | Upcoming | Classical ML + CNN baselines, pipeline-shift diagnostics, ablations, and domain-generalization experiments. |
 
-The critical result is E4: E1 features predict simulation pipeline identity at
-ROC-AUC about 0.987, while lens classification transfers at roughly chance
-level between SLSim and SIMCT. Mixed-domain random-split scores must therefore
-not be interpreted as evidence of cross-pipeline generalisation.
+---
 
-## Dataset and safeguards
+## Dataset & Leakage Safeguards
 
-The local small dataset contains 4,000 objects: 2,000 SLSim and 2,000 SIMCT;
-each pipeline is balanced between lenses and non-lenses. Every object has five
-41 x 41 FITS images. Raw data is intentionally ignored by Git.
+- **Composition (`raw_v2`):** `4,000` objects (`2,000` `D1`/SLSim, `2,000` `D2`/SIMCT), balanced `50/50` between lenses (`L = 1`) and non-lenses (`N = 0`). Every object has five `41 x 41` (`float64`) FITS images (`g, r, i, z, y`).
+- **Object-level splitting:** All five bands of an `object_id` remain in the same partition (`train` / `val` / `test`).
+- **No metadata leakage:** `object_id`, filenames, `RA_OBJ`, `DEC_OBJ`, `XCEN`/`YCEN` (`D1`-only), `EXTEND` (`D2`-only), and `pipeline_name` are strictly excluded from lens-classification features.
+- **Unverified calibration:** FITS headers do not provide photometric zero-points, `BUNIT`, PSF FWHM, or pixel scale; pixel values are treated as uncalibrated image intensities.
 
-- All five bands of an object remain in one split.
-- Object IDs, filenames, labels, and pipeline names are never model features.
-- E1 has an explicit 56-column allow-list and finite-value checks.
-- E4-E6 reuse persisted E4 split manifests.
-- FITS headers do not supply verified photometric calibration, PSF, or usable
-  astrometric-registration metadata: features are not
-  called calibrated fluxes, magnitudes, or colours.
+---
 
-## Feature terminology
+## Repository Structure
 
-Historical E1 names are retained for reproducibility:
+```text
+agn-detection/
+├── README.md                  # Project overview and reproducible workflow
+├── CURRENT_STATUS.md          # Current phase, priorities, and caveats
+├── EXPERIMENT_LOG.md          # Chronological experiment and milestone log
+├── PROJECT_PLAN.md            # Master 11-phase research checklist
+├── AGENT_INSTRUCTIONS.md      # Coding, documentation, and scientific guardrails
+├── RESEARCH_QUESTIONS.md      # Primary & supporting research questions (RQ1–RQ10)
+├── src/lensed_agn/            # Core reusable Python package
+├── scripts/                   # Standalone v2 audit, manifest, split, and EDA scripts
+├── tests/                     # Automated unit & integration tests (pytest)
+├── data/                      # Gitignored raw, interim, and processed data
+├── reports/
+│   ├── dataset_audit/         # Phase 1 raw_v2 audit report & JSON summary
+│   └── eda_v2/                # Phase 2 EDA report, tables, and figures
+└── experiments/               # Historical v1 experiments (E4–E8A)
+```
 
-- `background`: finite-pixel median, not verified sky background.
-- `noise_mad`: robust image scatter, not a calibrated noise map.
-- central apertures: fixed-pixel residual sums, not calibrated photometry.
-- `radial_rms`: positive-residual second-moment size, not a radial profile.
-- peak count: thresholded local maxima, not an astronomical source catalogue.
-- `stack_peak_snr`: mean standardised residual, not conventional combined S/N.
+---
 
-## Setup
+## Setup & Reproducible Commands
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m pip install -r requirements-dev.txt
-.venv\Scripts\python -m pytest -q
+python -m pytest -q
 ```
 
-## Reproducible workflows
-
-Historical v1 artefacts are preserved. Versioned scripts default to new `*_v2`
-paths and refuse to overwrite existing outputs.
+### Re-running Phase 1 & Phase 2 (`raw_v2`)
 
 ```powershell
-.venv\Scripts\python scripts\extract_e1_features.py
-.venv\Scripts\python scripts\train_e2_baseline.py
-.venv\Scripts\python scripts\train_e3_gradient_boosting.py
-
-# Recreate v1 algorithms only into a new directory.
-.venv\Scripts\python scripts\reproduce_v1_baselines.py --output-dir path\to\new_directory
+python scripts\inspect_raw_v2.py
+python scripts\build_manifest_v2.py
+python scripts\create_splits_v2.py
+python scripts\run_eda_v2.py
 ```
-
-## Repository layout
-
-```text
-src/lensed_agn/    Features, manifests, schemas, splits, and provenance
-scripts/           E1 extraction, E2/E3 training, and v1 reproduction
-tests/             Synthetic tests; no challenge dataset required
-data/              Ignored raw, interim, and processed data
-models/            Ignored trained model artefacts
-reports/           Audits, diagnostics, and baseline records
-experiments/       E4-E7C runners, reports, and generated outputs
-```
-
-## Key reports
-
-- [Baseline hardening audit](reports/audits/BASELINE_HARDENING_REPORT.md)
-- [Independent E1-E3 audit](reports/E1_E2_E3_AUDIT.md)
-- [E4 cross-pipeline report](experiments/E4_cross_domain/EXPERIMENT_REPORT.md)
-- [E5 feature-group report](experiments/E5_feature_ablation/EXPERIMENT_REPORT.md)
-- [E6 band-ablation report](experiments/E6_band_ablation/EXPERIMENT_REPORT.md)
-- [E7C feature methodology](experiments/E7C_astronomy_aware_features/FEATURE_DEFINITION_AND_METHODOLOGY.md)
-- [E7C proof-of-concept report](experiments/E7C_astronomy_aware_features/POC_REPORT.md)
-
-## Next research priority
-
-Do not optimise mixed-domain ROC-AUC first. Test preregistered, physically
-motivated reduced representations—such as brightness-only or selected-band
-subsets—with uncertainty intervals on fixed E4 partitions before considering
-domain adaptation, new feature extractors, or CNN models.

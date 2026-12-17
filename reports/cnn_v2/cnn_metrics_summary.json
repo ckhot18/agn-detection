@@ -1,0 +1,328 @@
+{
+  "MIXED": {
+    "experiment_id": "CNN-V2-MIXED",
+    "created_utc": "2026-12-17T14:45:27+00:00",
+    "git_commit": "f32fa204d8dafba3f00019634eba4d64266a222d",
+    "environment": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "astropy": "8.0.3",
+      "photutils": "3.1.1",
+      "joblib": "1.6.0"
+    },
+    "best_epoch": 10,
+    "best_val_roc_auc": 0.8912444444444444,
+    "val_f1_threshold": 0.0539482980966568,
+    "runtime_seconds": 12.65,
+    "nonfinite_pixels_replaced": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "evaluations": {
+      "MIXED": {
+        "n_objects": 600,
+        "positive_count": 300,
+        "negative_count": 300,
+        "roc_auc": 0.8666888888888888,
+        "roc_auc_ci95": {
+          "ci95_low": 0.8374041666666667,
+          "ci95_high": 0.8937822222222223
+        },
+        "average_precision": 0.8586929962193146,
+        "average_precision_ci95": {
+          "ci95_low": 0.8195624877307625,
+          "ci95_high": 0.8982058907651421
+        },
+        "at_threshold_0_50": {
+          "threshold": 0.5,
+          "accuracy": 0.5,
+          "precision": 0.5,
+          "recall": 0.006666666666666667,
+          "f1": 0.013157894736842105,
+          "confusion_matrix": [
+            [
+              298,
+              2
+            ],
+            [
+              298,
+              2
+            ]
+          ]
+        },
+        "at_val_f1_threshold": {
+          "threshold": 0.0539482980966568,
+          "accuracy": 0.775,
+          "precision": 0.7363896848137536,
+          "recall": 0.8566666666666667,
+          "f1": 0.7919876733436055,
+          "confusion_matrix": [
+            [
+              208,
+              92
+            ],
+            [
+              43,
+              257
+            ]
+          ]
+        }
+      },
+      "MIXED_D1": {
+        "n_objects": 300,
+        "positive_count": 150,
+        "negative_count": 150,
+        "roc_auc": 0.9095555555555556,
+        "roc_auc_ci95": {
+          "ci95_low": 0.8767544444444444,
+          "ci95_high": 0.9383633333333333
+        },
+        "average_precision": 0.9233181018472242,
+        "average_precision_ci95": {
+          "ci95_low": 0.8973536708533759,
+          "ci95_high": 0.9480222337638535
+        },
+        "at_threshold_0_50": {
+          "threshold": 0.5,
+          "accuracy": 0.5066666666666667,
+          "precision": 1.0,
+          "recall": 0.013333333333333334,
+          "f1": 0.02631578947368421,
+          "confusion_matrix": [
+            [
+              150,
+              0
+            ],
+            [
+              148,
+              2
+            ]
+          ]
+        },
+        "at_val_f1_threshold": {
+          "threshold": 0.0539482980966568,
+          "accuracy": 0.7966666666666666,
+          "precision": 0.7664670658682635,
+          "recall": 0.8533333333333334,
+          "f1": 0.807570977917981,
+          "confusion_matrix": [
+            [
+              111,
+              39
+            ],
+            [
+              22,
+              128
+            ]
+          ]
+        }
+      },
+      "MIXED_D2": {
+        "n_objects": 300,
+        "positive_count": 150,
+        "negative_count": 150,
+        "roc_auc": 0.8191555555555555,
+        "roc_auc_ci95": {
+          "ci95_low": 0.7732244444444444,
+          "ci95_high": 0.8626822222222224
+        },
+        "average_precision": 0.7880127643112389,
+        "average_precision_ci95": {
+          "ci95_low": 0.7281452591631721,
+          "ci95_high": 0.852749485621009
+        },
+        "at_threshold_0_50": {
+          "threshold": 0.5,
+          "accuracy": 0.49333333333333335,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              148,
+              2
+            ],
+            [
+              150,
+              0
+            ]
+          ]
+        },
+        "at_val_f1_threshold": {
+          "threshold": 0.0539482980966568,
+          "accuracy": 0.7533333333333333,
+          "precision": 0.7087912087912088,
+          "recall": 0.86,
+          "f1": 0.7771084337349398,
+          "confusion_matrix": [
+            [
+              97,
+              53
+            ],
+            [
+              21,
+              129
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "D1_TO_D2": {
+    "experiment_id": "CNN-V2-D1_TO_D2",
+    "created_utc": "2026-12-17T14:46:03+00:00",
+    "git_commit": "f32fa204d8dafba3f00019634eba4d64266a222d",
+    "environment": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "astropy": "8.0.3",
+      "photutils": "3.1.1",
+      "joblib": "1.6.0"
+    },
+    "best_epoch": 18,
+    "best_val_roc_auc": 0.9496888888888889,
+    "val_f1_threshold": 0.7263819575309753,
+    "runtime_seconds": 8.45,
+    "nonfinite_pixels_replaced": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "evaluations": {
+      "D1_TO_D2": {
+        "n_objects": 300,
+        "positive_count": 150,
+        "negative_count": 150,
+        "roc_auc": 0.6337333333333333,
+        "roc_auc_ci95": {
+          "ci95_low": 0.5716244444444445,
+          "ci95_high": 0.6937388888888889
+        },
+        "average_precision": 0.6238321960852298,
+        "average_precision_ci95": {
+          "ci95_low": 0.5652108238481007,
+          "ci95_high": 0.6931876640862628
+        },
+        "at_threshold_0_50": {
+          "threshold": 0.5,
+          "accuracy": 0.5766666666666667,
+          "precision": 0.5614973262032086,
+          "recall": 0.7,
+          "f1": 0.6231454005934718,
+          "confusion_matrix": [
+            [
+              68,
+              82
+            ],
+            [
+              45,
+              105
+            ]
+          ]
+        },
+        "at_val_f1_threshold": {
+          "threshold": 0.7263819575309753,
+          "accuracy": 0.58,
+          "precision": 0.6276595744680851,
+          "recall": 0.3933333333333333,
+          "f1": 0.48360655737704916,
+          "confusion_matrix": [
+            [
+              115,
+              35
+            ],
+            [
+              91,
+              59
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "D2_TO_D1": {
+    "experiment_id": "CNN-V2-D2_TO_D1",
+    "created_utc": "2026-12-17T14:46:38+00:00",
+    "git_commit": "f32fa204d8dafba3f00019634eba4d64266a222d",
+    "environment": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "astropy": "8.0.3",
+      "photutils": "3.1.1",
+      "joblib": "1.6.0"
+    },
+    "best_epoch": 20,
+    "best_val_roc_auc": 0.9361333333333333,
+    "val_f1_threshold": 0.3039182424545288,
+    "runtime_seconds": 8.85,
+    "nonfinite_pixels_replaced": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "evaluations": {
+      "D2_TO_D1": {
+        "n_objects": 300,
+        "positive_count": 150,
+        "negative_count": 150,
+        "roc_auc": 0.4560888888888889,
+        "roc_auc_ci95": {
+          "ci95_low": 0.39171555555555554,
+          "ci95_high": 0.5176955555555556
+        },
+        "average_precision": 0.48536258582435277,
+        "average_precision_ci95": {
+          "ci95_low": 0.43923127211144025,
+          "ci95_high": 0.5451690032488617
+        },
+        "at_threshold_0_50": {
+          "threshold": 0.5,
+          "accuracy": 0.49333333333333335,
+          "precision": 0.4895833333333333,
+          "recall": 0.31333333333333335,
+          "f1": 0.3821138211382114,
+          "confusion_matrix": [
+            [
+              101,
+              49
+            ],
+            [
+              103,
+              47
+            ]
+          ]
+        },
+        "at_val_f1_threshold": {
+          "threshold": 0.3039182424545288,
+          "accuracy": 0.4866666666666667,
+          "precision": 0.4846153846153846,
+          "recall": 0.42,
+          "f1": 0.45,
+          "confusion_matrix": [
+            [
+              83,
+              67
+            ],
+            [
+              87,
+              63
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "experiment_id": "CNN-V2-D2_TO_D1",
+  "created_utc": "2026-12-17T14:46:38+00:00",
+  "git_commit": "f32fa204d8dafba3f00019634eba4d64266a222d",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "best_epoch": 20,
+  "best_val_roc_auc": 0.9361333333333333,
+  "val_f1_threshold": 0.3039182424545288,
+  "runtime_seconds": 8.85,
+  "nonfinite_pixels_replaced": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "evaluations": {
+    "D2_TO_D1": {
+      "n_objects": 300,
+      "positive_count": 150,
+      "negative_count": 150,
+      "roc_auc": 0.4560888888888889,
+      "roc_auc_ci95": {
+        "ci95_low": 0.39171555555555554,
+        "ci95_high": 0.5176955555555556
+      },
+      "average_precision": 0.48536258582435277,
+      "average_precision_ci95": {
+        "ci95_low": 0.43923127211144025,
+        "ci95_high": 0.5451690032488617
+      },
+      "at_threshold_0_50": {
+        "threshold": 0.5,
+        "accuracy": 0.49333333333333335,
+        "precision": 0.4895833333333333,
+        "recall": 0.31333333333333335,
+        "f1": 0.3821138211382114,
+        "confusion_matrix": [
+          [
+            101,
+            49
+          ],
+          [
+            103,
+            47
+          ]
+        ]
+      },
+      "at_val_f1_threshold": {
+        "threshold": 0.3039182424545288,
+        "accuracy": 0.4866666666666667,
+        "precision": 0.4846153846153846,
+        "recall": 0.42,
+        "f1": 0.45,
+        "confusion_matrix": [
+          [
+            83,
+            67
+          ],
+          [
+            87,
+            63
+          ]
+        ]
+      }
+    }
+  }
+}

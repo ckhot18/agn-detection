@@ -1,0 +1,96 @@
+{
+  "val_roc_auc_by_model": {
+    "dummy": 0.5,
+    "logreg": 0.9569222222222222,
+    "extra_trees": 0.9811111111111112,
+    "hist_gb": 0.9941777777777778
+  },
+  "selected_model": "hist_gb",
+  "test_overall": {
+    "n_objects": 600,
+    "n_d1": 300,
+    "n_d2": 300,
+    "roc_auc": 0.993488888888889,
+    "roc_auc_ci95": {
+      "ci95_low": 0.9888316666666667,
+      "ci95_high": 0.9970336111111111
+    },
+    "average_precision": 0.9943068129275158,
+    "average_precision_ci95": {
+      "ci95_low": 0.9903233129338715,
+      "ci95_high": 0.9972665066790548
+    },
+    "accuracy": 0.96,
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1": 0.96,
+    "confusion_matrix": [
+      [
+        288,
+        12
+      ],
+      [
+        12,
+        288
+      ]
+    ]
+  },
+  "test_lens_only": {
+    "n_objects": 300,
+    "n_d1": 150,
+    "n_d2": 150,
+    "roc_auc": 0.9935999999999999,
+    "roc_auc_ci95": {
+      "ci95_low": 0.9867555555555556,
+      "ci95_high": 0.9982222222222222
+    },
+    "average_precision": 0.9943008898438258,
+    "average_precision_ci95": {
+      "ci95_low": 0.988518234901011,
+      "ci95_high": 0.9982975592336483
+    },
+    "accuracy": 0.9533333333333334,
+    "precision": 0.9657534246575342,
+    "recall": 0.94,
+    "f1": 0.9527027027027027,
+    "confusion_matrix": [
+      [
+        145,
+        5
+      ],
+      [
+        9,
+        141
+      ]
+    ]
+  },
+  "test_non_lens_only": {
+    "n_objects": 300,
+    "n_d1": 150,
+    "n_d2": 150,
+    "roc_auc": 0.9945777777777778,
+    "roc_auc_ci95": {
+      "ci95_low": 0.987371111111111,
+      "ci95_high": 0.9991555555555556
+    },
+    "average_precision": 0.9954027124420215,
+    "average_precision_ci95": {
+      "ci95_low": 0.9899551161576745,
+      "ci95_high": 0.9991666199466195
+    },
+    "accuracy": 0.9666666666666667,
+    "precision": 0.9545454545454546,
+    "recall": 0.98,
+    "f1": 0.9671052631578947,
+    "confusion_matrix": [
+      [
+        143,
+        7
+      ],
+      [
+        3,
+        147
+      ]
+    ]
+  }
+}

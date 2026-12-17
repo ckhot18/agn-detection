@@ -14,7 +14,8 @@ Research repository for detecting gravitationally lensed active galactic nuclei 
 | **Phase 2: Manifest, Splits & EDA (`raw_v2`)** | Complete | Object-level manifest, deterministic `70/15/15` stratified splits (`MIXED`, `D1_TO_D2`, `D2_TO_D1`), and descriptive EDA. [`PHASE_2_EDA_REPORT.md`](reports/eda_v2/PHASE_2_EDA_REPORT.md) |
 | **Phase 4: Classical ML & CNN Baselines (`raw_v2`)** | Complete | HistGB (`0.923` MIXED AUC), LogReg (`0.727`/`0.705` cross-pipeline AUC), 5-Band CNN (`0.867` MIXED AUC). [`BASELINE_REPORT.md`](reports/baseline_v2/BASELINE_REPORT.md), [`CNN_BASELINE_REPORT.md`](reports/cnn_v2/CNN_BASELINE_REPORT.md) |
 | **Phase 6: Domain-Shift Diagnostics (`raw_v2`)** | Complete | Pipeline classifier (`0.9935` test AUC; `0.9936` lens, `0.9946` non-lens); `background_noise` & `brightness_intensity` dominate. [`DOMAIN_SHIFT_REPORT.md`](reports/domain_shift_v2/DOMAIN_SHIFT_REPORT.md) |
-| **Phase 7–9: Ablations & Mitigation (`raw_v2`)** | Upcoming | Feature-group ablations, controlled interventions, and domain-generalization experiments. |
+| **Phase 7: Feature-Group Ablation (`raw_v2`)** | Complete | Asymmetric transfer: `all_features` best for `D1_TO_D2` (`0.702`), `only_background_noise` best for `D2_TO_D1` (`0.711`). [`FEATURE_ABLATION_REPORT.md`](reports/feature_ablation_v2/FEATURE_ABLATION_REPORT.md) |
+| **Phase 8–9: Interventions & Mitigation (`raw_v2`)** | Upcoming | Controlled image interventions and domain-generalization experiments. |
 
 ---
 

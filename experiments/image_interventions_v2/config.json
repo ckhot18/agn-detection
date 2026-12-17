@@ -1,0 +1,25 @@
+{
+  "experiment_id": "PHASE8-IMAGE-INTERVENTIONS-V2",
+  "created_utc": "2026-12-17T17:42:42+00:00",
+  "git_commit": "8d3730b80cb097ad28f468bb388cb2a8d254ccda",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "manifest_sha256": "ab1b2ca6bb2b498f0ec5c6b2bfae9c2e95913592b80efcb67711776353988e18",
+  "splits_sha256": "9b401d7295c1ea93ee3b35da1b8d6fe6676d80e15af8f565586a5e79494ce2e1",
+  "seed": 42,
+  "arms_evaluated": [
+    "original",
+    "background_subtraction_only",
+    "background_subtraction_plus_noise_normalization"
+  ],
+  "arm_d_skipped_reason": "Uncalibrated pixel units; intensity normalization destroys inter-band flux ratios."
+}

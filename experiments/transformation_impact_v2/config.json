@@ -1,0 +1,20 @@
+{
+  "experiment_id": "PHASE9-TRANSFORMATION-IMPACT-V2",
+  "created_utc": "2026-12-17T17:52:55+00:00",
+  "git_commit": "94b1ea050cea3561cf43e1d39872f6f06457507c",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "manifest_sha256": "ab1b2ca6bb2b498f0ec5c6b2bfae9c2e95913592b80efcb67711776353988e18",
+  "splits_sha256": "9b401d7295c1ea93ee3b35da1b8d6fe6676d80e15af8f565586a5e79494ce2e1",
+  "n_boot": 2000,
+  "seed": 42
+}

@@ -19,6 +19,9 @@
 
 # Entry: PHASE8-IMAGE-INTERVENTIONS-V2 — Controlled Image-Level Interventions (`raw_v2`)
 **Date/time:** 2026-12-17 | **Status:** Completed  
-- **Command:** `python scripts\run_image_interventions_v2.py`
-- **Results:** Pipeline AUC drops slightly (`0.9935 -> 0.9750` / `0.9751`). Lens detection shows asymmetric transfer: `background_subtraction_only` (`MIXED` `0.9195`, `D1_TO_D2` `0.6934`, `D2_TO_D1` `0.6424`); `background_subtraction_plus_noise_normalization` (`MIXED` `0.9125`, `D1_TO_D2` `0.6342`, `D2_TO_D1` `0.6742`).
-- **Artifacts:** `experiments/image_interventions_v2/`, `reports/image_interventions_v2/IMAGE_INTERVENTION_REPORT.md`.
+
+# Entry: PHASE9-TRANSFORMATION-IMPACT-V2 — Transformation Impact & Paired Bootstrap (`raw_v2`)
+**Date/time:** 2026-12-17 | **Status:** Completed  
+- **Command:** `python scripts\run_transformation_impact_v2.py` (`n_boot=2000`)
+- **Results:** `background_subtraction_plus_noise_normalization` causes statistically significant asymmetric transfer changes: `D1_TO_D2` `-0.0676` (`-0.1226` to `-0.0115`), `D2_TO_D1` `+0.0568` (`+0.0158` to `+0.1018`), `MIXED` `-0.0101` (not significant).
+- **Artifacts:** `experiments/transformation_impact_v2/`, `reports/transformation_impact_v2/TRANSFORMATION_IMPACT_REPORT.md`.

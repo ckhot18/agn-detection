@@ -16,7 +16,8 @@ Research repository for detecting gravitationally lensed active galactic nuclei 
 | **Phase 6: Domain-Shift Diagnostics (`raw_v2`)** | Complete | Pipeline classifier (`0.9935` test AUC; `0.9936` lens, `0.9946` non-lens); `background_noise` & `brightness_intensity` dominate. [`DOMAIN_SHIFT_REPORT.md`](reports/domain_shift_v2/DOMAIN_SHIFT_REPORT.md) |
 | **Phase 7: Feature-Group Ablation (`raw_v2`)** | Complete | Asymmetric transfer: `all_features` best for `D1_TO_D2` (`0.702`), `only_background_noise` best for `D2_TO_D1` (`0.711`). [`FEATURE_ABLATION_REPORT.md`](reports/feature_ablation_v2/FEATURE_ABLATION_REPORT.md) |
 | **Phase 8: Image Interventions (`raw_v2`)** | Complete | Background/noise normalization reduces pipeline AUC (`0.994->0.975`) with asymmetric transfer (`D2_TO_D1` `+0.057`, `D1_TO_D2` `-0.068`). [`IMAGE_INTERVENTION_REPORT.md`](reports/image_interventions_v2/IMAGE_INTERVENTION_REPORT.md) |
-| **Phase 9: Mitigation (`raw_v2`)** | Upcoming | Feature alignment (CORAL) and domain-generalization experiments. |
+| **Phase 9: Transformation Impact (`raw_v2`)** | Complete | 2,000-resample paired bootstrap confirms significant asymmetric transfer under noise normalization (`D1_TO_D2` `-0.068`, `D2_TO_D1` `+0.057`). [`TRANSFORMATION_IMPACT_REPORT.md`](reports/transformation_impact_v2/TRANSFORMATION_IMPACT_REPORT.md) |
+| **Phase 10–11: Final Selection & Write-up** | Upcoming | Final model selection, challenge submission, and research archive. |
 
 ---
 

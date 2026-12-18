@@ -1,0 +1,222 @@
+{
+  "original": {
+    "D1_TO_D2": {
+      "diagnostics": {
+        "mean_diff_before": 2.1478688671554593,
+        "mean_diff_after": 1.7488122866212199e-15,
+        "cov_fro_before": 24.174010953017106,
+        "cov_fro_after": 0.19743634222187906
+      },
+      "models": {
+        "logreg": {
+          "orig_val_auc": 0.9381333333333333,
+          "orig_test_auc": 0.7273777777777778,
+          "orig_test_ap": 0.6989511488371027,
+          "coral_val_auc": 0.9488,
+          "coral_test_auc": 0.6916,
+          "coral_test_ap": 0.6537948407514823
+        },
+        "extra_trees": {
+          "orig_val_auc": 0.9415555555555556,
+          "orig_test_auc": 0.6779777777777778,
+          "orig_test_ap": 0.6194644934056217,
+          "coral_val_auc": 0.9349333333333333,
+          "coral_test_auc": 0.6685333333333333,
+          "coral_test_ap": 0.6670241018461215
+        },
+        "hist_gb": {
+          "orig_val_auc": 0.9428888888888889,
+          "orig_test_auc": 0.7017333333333333,
+          "orig_test_ap": 0.6859496745316777,
+          "coral_val_auc": 0.9430666666666667,
+          "coral_test_auc": 0.6856888888888889,
+          "coral_test_ap": 0.6977841562461444
+        }
+      },
+      "paired_bootstrap": {
+        "orig_selected_model": "hist_gb",
+        "orig_test_auc": 0.7017333333333333,
+        "orig_auc_ci95": [
+          0.6410166666666666,
+          0.7558222222222223
+        ],
+        "coral_selected_model": "logreg",
+        "coral_test_auc": 0.6916,
+        "coral_auc_ci95": [
+          0.6299488888888889,
+          0.7493344444444445
+        ],
+        "delta_auc": -0.010133333333333328,
+        "delta_ci95": [
+          -0.05733555555555557,
+          0.04155888888888888
+        ],
+        "significant_diff_zero": false
+      }
+    },
+    "D2_TO_D1": {
+      "diagnostics": {
+        "mean_diff_before": 22.59025259774809,
+        "mean_diff_after": 1.9721011348927884e-14,
+        "cov_fro_before": 7733.581394029133,
+        "cov_fro_after": 9.78899855626224
+      },
+      "models": {
+        "logreg": {
+          "orig_val_auc": 0.8669333333333333,
+          "orig_test_auc": 0.7049333333333334,
+          "orig_test_ap": 0.6629260314419624,
+          "coral_val_auc": 0.8760000000000001,
+          "coral_test_auc": 0.6614222222222221,
+          "coral_test_ap": 0.6374717867112151
+        },
+        "extra_trees": {
+          "orig_val_auc": 0.9200888888888888,
+          "orig_test_auc": 0.5995555555555556,
+          "orig_test_ap": 0.64944651600335,
+          "coral_val_auc": 0.8756888888888889,
+          "coral_test_auc": 0.6171555555555556,
+          "coral_test_ap": 0.6363734516421236
+        },
+        "hist_gb": {
+          "orig_val_auc": 0.9335555555555556,
+          "orig_test_auc": 0.6174666666666666,
+          "orig_test_ap": 0.6252057566078246,
+          "coral_val_auc": 0.8990222222222223,
+          "coral_test_auc": 0.5569777777777778,
+          "coral_test_ap": 0.5643487768314583
+        }
+      },
+      "paired_bootstrap": {
+        "orig_selected_model": "hist_gb",
+        "orig_test_auc": 0.6174666666666666,
+        "orig_auc_ci95": [
+          0.5531288888888889,
+          0.6772022222222223
+        ],
+        "coral_selected_model": "hist_gb",
+        "coral_test_auc": 0.5569777777777778,
+        "coral_auc_ci95": [
+          0.4946577777777778,
+          0.6240533333333332
+        ],
+        "delta_auc": -0.060488888888888814,
+        "delta_ci95": [
+          -0.11435666666666665,
+          -0.006310000000000049
+        ],
+        "significant_diff_zero": true
+      }
+    }
+  },
+  "background_subtraction_only": {
+    "D1_TO_D2": {
+      "diagnostics": {
+        "mean_diff_before": 2.1057276565261667,
+        "mean_diff_after": 1.7314592364808699e-15,
+        "cov_fro_before": 24.374828695933967,
+        "cov_fro_after": 0.006532448144369767
+      },
+      "models": {
+        "logreg": {
+          "orig_val_auc": 0.9306222222222224,
+          "orig_test_auc": 0.7413333333333333,
+          "orig_test_ap": 0.7203712782032868,
+          "coral_val_auc": 0.9440000000000001,
+          "coral_test_auc": 0.6930222222222223,
+          "coral_test_ap": 0.6522523252858436
+        },
+        "extra_trees": {
+          "orig_val_auc": 0.9426222222222223,
+          "orig_test_auc": 0.6928888888888888,
+          "orig_test_ap": 0.6330534399163597,
+          "coral_val_auc": 0.9332444444444444,
+          "coral_test_auc": 0.6460444444444444,
+          "coral_test_ap": 0.6410446798928501
+        },
+        "hist_gb": {
+          "orig_val_auc": 0.9420888888888888,
+          "orig_test_auc": 0.6775111111111112,
+          "orig_test_ap": 0.6550152871891254,
+          "coral_val_auc": 0.9394222222222222,
+          "coral_test_auc": 0.6480444444444444,
+          "coral_test_ap": 0.6628025756596492
+        }
+      },
+      "paired_bootstrap": {
+        "orig_selected_model": "extra_trees",
+        "orig_test_auc": 0.6928888888888888,
+        "orig_auc_ci95": [
+          0.6327533333333333,
+          0.7489011111111111
+        ],
+        "coral_selected_model": "logreg",
+        "coral_test_auc": 0.6930222222222223,
+        "coral_auc_ci95": [
+          0.6316244444444444,
+          0.7498244444444444
+        ],
+        "delta_auc": 0.0001333333333335407,
+        "delta_ci95": [
+          -0.05004555555555556,
+          0.05068888888888863
+        ],
+        "significant_diff_zero": false
+      }
+    },
+    "D2_TO_D1": {
+      "diagnostics": {
+        "mean_diff_before": 22.552237900129555,
+        "mean_diff_after": 1.8554956101083407e-14,
+        "cov_fro_before": 7734.466865311284,
+        "cov_fro_after": 10.050116704081635
+      },
+      "models": {
+        "logreg": {
+          "orig_val_auc": 0.8675999999999999,
+          "orig_test_auc": 0.6941777777777778,
+          "orig_test_ap": 0.6613730112519427,
+          "coral_val_auc": 0.8746222222222222,
+          "coral_test_auc": 0.6509777777777778,
+          "coral_test_ap": 0.6335025232945073
+        },
+        "extra_trees": {
+          "orig_val_auc": 0.9226666666666667,
+          "orig_test_auc": 0.6425333333333333,
+          "orig_test_ap": 0.679800729463754,
+          "coral_val_auc": 0.8829333333333333,
+          "coral_test_auc": 0.6344222222222222,
+          "coral_test_ap": 0.659240870410587
+        },
+        "hist_gb": {
+          "orig_val_auc": 0.9337333333333333,
+          "orig_test_auc": 0.6423555555555556,
+          "orig_test_ap": 0.6579397713363707,
+          "coral_val_auc": 0.908088888888889,
+          "coral_test_auc": 0.5953333333333334,
+          "coral_test_ap": 0.5858942693349509
+        }
+      },
+      "paired_bootstrap": {
+        "orig_selected_model": "hist_gb",
+        "orig_test_auc": 0.6423555555555556,
+        "orig_auc_ci95": [
+          0.5757722222222222,
+          0.7016044444444445
+        ],
+        "coral_selected_model": "hist_gb",
+        "coral_test_auc": 0.5953333333333334,
+        "coral_auc_ci95": [
+          0.5296444444444444,
+          0.6626733333333333
+        ],
+        "delta_auc": -0.04702222222222219,
+        "delta_ci95": [
+          -0.10147444444444459,
+          0.009155555555555583
+        ],
+        "significant_diff_zero": false
+      }
+    }
+  }
+}

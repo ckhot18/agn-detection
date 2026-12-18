@@ -22,6 +22,9 @@
 
 # Entry: PHASE9-TRANSFORMATION-IMPACT-V2 — Transformation Impact & Paired Bootstrap (`raw_v2`)
 **Date/time:** 2026-12-17 | **Status:** Completed  
-- **Command:** `python scripts\run_transformation_impact_v2.py` (`n_boot=2000`)
-- **Results:** `background_subtraction_plus_noise_normalization` causes statistically significant asymmetric transfer changes: `D1_TO_D2` `-0.0676` (`-0.1226` to `-0.0115`), `D2_TO_D1` `+0.0568` (`+0.0158` to `+0.1018`), `MIXED` `-0.0101` (not significant).
-- **Artifacts:** `experiments/transformation_impact_v2/`, `reports/transformation_impact_v2/TRANSFORMATION_IMPACT_REPORT.md`.
+
+# Entry: PHASE10-CORAL-V2 — CORAL Feature-Level Domain Adaptation (`raw_v2`)
+**Date/time:** 2026-12-18 | **Status:** Completed  
+- **Command:** `python scripts\run_coral_v2.py` (`n_boot=2000`)
+- **Results:** CORAL reduces covariance Frobenius norm (`24.17->0.20` `D1_TO_D2`, `7733.58->9.79` `D2_TO_D1`), but does not improve lens detection (`D1_TO_D2` `-0.0101` ns, `D2_TO_D1` `-0.0605` sig).
+- **Artifacts:** `src/lensed_agn/coral.py`, `experiments/coral_v2/coral_results.json`, `reports/coral_v2/CORAL_REPORT.md`.

@@ -64,6 +64,37 @@ def fit_channel_stats(images: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return mean, std
 
 
+def fit_arcsinh_scale(images: np.ndarray, eps: float = 1e-4) -> np.ndarray:
+    """Compute per-band 3 * MAD scale strictly on training images for arcsinh compression.
+
+    Args:
+        images: Array of shape (N, 5, 41, 41) from the training split only.
+        eps: Minimum scale floor to prevent division by zero.
+
+    Returns:
+        Float32 array of shape (5, 1, 1).
+    """
+    if images.ndim != 4 or images.shape[1] != len(BANDS):
+        raise ValueError(f"Expected (N, 5, H, W), got {images.shape}")
+    scales = []
+    for b in range(len(BANDS)):
+        vals = images[:, b, :, :].ravel()
+        med = float(np.median(vals))
+        mad = float(np.median(np.abs(vals - med)))
+        scales.append(max(3.0 * mad, eps))
+    return np.array(scales, dtype=np.float32).reshape(len(BANDS), 1, 1)
+
+
+def apply_dihedral_transform(x: torch.Tensor, k_rot: int, flip_h: bool, flip_v: bool) -> torch.Tensor:
+    """Apply identical 90-degree rotation and flips to all 5 bands of a (5, H, W) tensor."""
+    out = torch.rot90(x, k=k_rot, dims=(1, 2))
+    if flip_h:
+        out = torch.flip(out, dims=(2,))
+    if flip_v:
+        out = torch.flip(out, dims=(1,))
+    return out
+
+
 class FiveBandFitsDataset(Dataset):
     """In-memory PyTorch Dataset for five-band (5, 41, 41) astronomical objects."""
 

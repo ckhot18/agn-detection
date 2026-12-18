@@ -57,3 +57,47 @@ class FiveBandCNN(nn.Module):
         x = self.features(x)
         x = self.classifier(x)
         return x.squeeze(-1)
+
+
+class CompactFiveBandCNN(nn.Module):
+    """Improved compact 3-block 2D CNN with GELU and embedding extraction."""
+
+    def __init__(
+        self,
+        in_channels: int = 5,
+        channels: tuple[int, int, int] = (32, 64, 128),
+        hidden_dim: int = 32,
+        dropout: float = 0.30,
+    ) -> None:
+        super().__init__()
+        c1, c2, c3 = channels
+        self.conv_blocks = nn.Sequential(
+            nn.Conv2d(in_channels, c1, kernel_size=3, padding=1),
+            nn.BatchNorm2d(c1),
+            nn.GELU(),
+            nn.MaxPool2d(kernel_size=2),
+            nn.Conv2d(c1, c2, kernel_size=3, padding=1),
+            nn.BatchNorm2d(c2),
+            nn.GELU(),
+            nn.MaxPool2d(kernel_size=2),
+            nn.Conv2d(c2, c3, kernel_size=3, padding=1),
+            nn.BatchNorm2d(c3),
+            nn.GELU(),
+        )
+        self.pool = nn.AdaptiveAvgPool2d((1, 1))
+        self.head = nn.Sequential(
+            nn.Dropout(p=dropout),
+            nn.Linear(c3, hidden_dim),
+            nn.GELU(),
+            nn.Linear(hidden_dim, 1),
+        )
+
+    def forward_embeddings(self, x: torch.Tensor) -> torch.Tensor:
+        """Return 128-D global-average-pooled embeddings."""
+        feat_map = self.conv_blocks(x)
+        return self.pool(feat_map).flatten(1)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Forward pass returning shape (batch_size,) logits."""
+        emb = self.forward_embeddings(x)
+        return self.head(emb).squeeze(-1)

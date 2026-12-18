@@ -1,0 +1,22 @@
+{
+  "direction": "D1_TO_D2",
+  "seed": 42,
+  "lambda_grl": 0.25,
+  "best_epoch": 40,
+  "val_roc_auc": 0.9631555555555555,
+  "val_f1_threshold": 0.2621954679489136,
+  "test_roc_auc": 0.712,
+  "test_roc_auc_ci95": [
+    0.6552444444444445,
+    0.7650855555555557
+  ],
+  "test_ap": 0.7671721593440579,
+  "delta_vs_cnn4": 0.004222222222222127,
+  "delta_ci95": [
+    -0.026137777777777895,
+    0.03631222222222218
+  ],
+  "significant_vs_cnn4": false,
+  "frozen_emb_domain_auc": 0.9709444444444445,
+  "runtime_sec": 30.68
+}

@@ -1,0 +1,465 @@
+{
+  "generated_at": "2026-12-19T07:04:13.620649+00:00",
+  "v2_total_objects": 4000,
+  "v2_complete_in_v3_count": 2400,
+  "v2_incomplete_in_v3_count": 1600,
+  "v2_missing_in_v3_count": 0,
+  "exact_sha256_matches": 18052,
+  "missing_v2_files_count": 1948,
+  "sha_mismatches_count": 0,
+  "v2_incomplete_in_v3_sample": [
+    {
+      "object_id": "D1_L00000002",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000003",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000011",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000013",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000015",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000017",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000020",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000021",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000022",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000023",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000024",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000027",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000032",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000033",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000038",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000039",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000043",
+      "missing_bands": "i,z"
+    },
+    {
+      "object_id": "D1_L00000044",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000049",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000057",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000058",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000062",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000063",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000067",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000072",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000075",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000081",
+      "missing_bands": "i,y"
+    },
+    {
+      "object_id": "D1_L00000084",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000086",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000087",
+      "missing_bands": "i,z"
+    },
+    {
+      "object_id": "D1_L00000090",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000091",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000092",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000093",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000094",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000096",
+      "missing_bands": "r,z"
+    },
+    {
+      "object_id": "D1_L00000097",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000098",
+      "missing_bands": "g,r"
+    },
+    {
+      "object_id": "D1_L00000099",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000101",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000102",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000103",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000104",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000107",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000114",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000126",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000136",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000137",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000140",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000141",
+      "missing_bands": "i"
+    }
+  ],
+  "missing_v2_files_sample": [
+    {
+      "object_id": "D1_L00000002",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000002_r.fits"
+    },
+    {
+      "object_id": "D1_L00000003",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000003_z.fits"
+    },
+    {
+      "object_id": "D1_L00000011",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000011_z.fits"
+    },
+    {
+      "object_id": "D1_L00000013",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000013_z.fits"
+    },
+    {
+      "object_id": "D1_L00000015",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000015_i.fits"
+    },
+    {
+      "object_id": "D1_L00000017",
+      "band": "y",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000017_y.fits"
+    },
+    {
+      "object_id": "D1_L00000020",
+      "band": "y",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000020_y.fits"
+    },
+    {
+      "object_id": "D1_L00000021",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000021_r.fits"
+    },
+    {
+      "object_id": "D1_L00000022",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000022_r.fits"
+    },
+    {
+      "object_id": "D1_L00000023",
+      "band": "y",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000023_y.fits"
+    },
+    {
+      "object_id": "D1_L00000024",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000024_i.fits"
+    },
+    {
+      "object_id": "D1_L00000027",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000027_i.fits"
+    },
+    {
+      "object_id": "D1_L00000032",
+      "band": "y",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000032_y.fits"
+    },
+    {
+      "object_id": "D1_L00000033",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000033_z.fits"
+    },
+    {
+      "object_id": "D1_L00000038",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000038_z.fits"
+    },
+    {
+      "object_id": "D1_L00000039",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000039_r.fits"
+    },
+    {
+      "object_id": "D1_L00000043",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000043_i.fits"
+    },
+    {
+      "object_id": "D1_L00000043",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000043_z.fits"
+    },
+    {
+      "object_id": "D1_L00000044",
+      "band": "g",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000044_g.fits"
+    },
+    {
+      "object_id": "D1_L00000049",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000049_i.fits"
+    },
+    {
+      "object_id": "D1_L00000057",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000057_r.fits"
+    },
+    {
+      "object_id": "D1_L00000058",
+      "band": "y",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000058_y.fits"
+    },
+    {
+      "object_id": "D1_L00000062",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000062_i.fits"
+    },
+    {
+      "object_id": "D1_L00000063",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000063_r.fits"
+    },
+    {
+      "object_id": "D1_L00000067",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000067_z.fits"
+    },
+    {
+      "object_id": "D1_L00000072",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000072_i.fits"
+    },
+    {
+      "object_id": "D1_L00000075",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000075_z.fits"
+    },
+    {
+      "object_id": "D1_L00000081",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000081_i.fits"
+    },
+    {
+      "object_id": "D1_L00000081",
+      "band": "y",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000081_y.fits"
+    },
+    {
+      "object_id": "D1_L00000084",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000084_z.fits"
+    },
+    {
+      "object_id": "D1_L00000086",
+      "band": "y",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000086_y.fits"
+    },
+    {
+      "object_id": "D1_L00000087",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000087_i.fits"
+    },
+    {
+      "object_id": "D1_L00000087",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000087_z.fits"
+    },
+    {
+      "object_id": "D1_L00000090",
+      "band": "g",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000090_g.fits"
+    },
+    {
+      "object_id": "D1_L00000091",
+      "band": "g",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000091_g.fits"
+    },
+    {
+      "object_id": "D1_L00000092",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000092_z.fits"
+    },
+    {
+      "object_id": "D1_L00000093",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000093_i.fits"
+    },
+    {
+      "object_id": "D1_L00000094",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000094_r.fits"
+    },
+    {
+      "object_id": "D1_L00000096",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000096_r.fits"
+    },
+    {
+      "object_id": "D1_L00000096",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000096_z.fits"
+    },
+    {
+      "object_id": "D1_L00000097",
+      "band": "g",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000097_g.fits"
+    },
+    {
+      "object_id": "D1_L00000098",
+      "band": "g",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000098_g.fits"
+    },
+    {
+      "object_id": "D1_L00000098",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000098_r.fits"
+    },
+    {
+      "object_id": "D1_L00000099",
+      "band": "z",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000099_z.fits"
+    },
+    {
+      "object_id": "D1_L00000101",
+      "band": "g",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000101_g.fits"
+    },
+    {
+      "object_id": "D1_L00000102",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000102_r.fits"
+    },
+    {
+      "object_id": "D1_L00000103",
+      "band": "i",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000103_i.fits"
+    },
+    {
+      "object_id": "D1_L00000104",
+      "band": "g",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000104_g.fits"
+    },
+    {
+      "object_id": "D1_L00000107",
+      "band": "y",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000107_y.fits"
+    },
+    {
+      "object_id": "D1_L00000114",
+      "band": "r",
+      "v2_path": "data/raw_v2/small_dataset/small_dataset/D1_L00000114_r.fits"
+    }
+  ],
+  "sha_mismatches_sample": []
+}

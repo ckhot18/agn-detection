@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-19T08:21:29.876612+00:00",
+  "raw_dir": "data\\raw\\all_data",
+  "sample_limit": null,
+  "runtime_seconds": 4729.6,
+  "total_fits_inspected": 901298,
+  "hdu_counts": {
+    "1": 901298
+  },
+  "image_shapes": {
+    "(41, 41)": 901298
+  },
+  "image_dtypes": {
+    ">f8": 901298
+  },
+  "header_key_sets_count": 2,
+  "header_key_sets": [
+    {
+      "keys": [
+        "SIMPLE",
+        "BITPIX",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "RA_OBJ",
+        "DEC_OBJ",
+        "XCEN",
+        "YCEN",
+        "COADDYR",
+        "BAND"
+      ],
+      "count": 450877
+    },
+    {
+      "keys": [
+        "SIMPLE",
+        "BITPIX",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "EXTEND",
+        "RA_OBJ",
+        "DEC_OBJ",
+        "COADDYR",
+        "BAND"
+      ],
+      "count": 450421
+    }
+  ],
+  "missing_keyword_counts": {
+    "EXTEND": 450877,
+    "XCEN": 450421,
+    "YCEN": 450421
+  },
+  "band_mismatch_count": 0,
+  "band_mismatch_samples": [],
+  "nan_files_count": 0,
+  "inf_files_count": 0,
+  "constant_files_count": 0,
+  "all_zero_files_count": 0,
+  "empty_files_count": 0,
+  "corrupted_files_count": 0,
+  "corrupted_samples": []
+}

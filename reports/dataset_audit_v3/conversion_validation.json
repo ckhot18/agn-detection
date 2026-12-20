@@ -1,0 +1,18 @@
+{
+  "conversion": {
+    "runtime_seconds": 7321.33,
+    "objects_written": 119049,
+    "complete_only": true,
+    "output_h5_path": "data\\processed_v3\\images_v3.h5",
+    "output_size_bytes": 4008303631,
+    "output_size_gib": 3.733
+  },
+  "validation": {
+    "validation_runtime_seconds": 6.91,
+    "sampled_objects": 100,
+    "checked_band_images": 500,
+    "max_abs_diff_f64_vs_f32": 7.390515349925408e-06,
+    "nan_band_images": 0,
+    "status": "PASSED"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-19T06:44:12.417548+00:00",
+  "raw_dir": "data\\raw\\all_data",
+  "v2_manifest_path": "data\\interim_v2\\manifest_v2.parquet",
+  "runtime_seconds": 101.3,
+  "v2_total_objects": 4000,
+  "v2_total_files": 20000,
+  "overlapping_object_ids_count": 4000,
+  "exact_filename_and_sha256_matches": 18052,
+  "filename_matches_with_different_sha256": 0,
+  "hash_mismatch_samples": []
+}

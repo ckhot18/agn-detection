@@ -1,0 +1,900 @@
+{
+  "generated_at": "2026-12-19T07:03:38.814374+00:00",
+  "total_objects": 199996,
+  "complete_5band_objects": 119049,
+  "incomplete_objects": 80947,
+  "completeness_by_group": {
+    "D1_L": {
+      "total_objects": 50000,
+      "complete_5band": 29950,
+      "incomplete": 20050,
+      "completeness_rate": 0.599,
+      "missing_bands": {
+        "g": 4837,
+        "i": 4945,
+        "r": 4853,
+        "y": 4856,
+        "z": 4920
+      }
+    },
+    "D1_N": {
+      "total_objects": 50000,
+      "complete_5band": 29759,
+      "incomplete": 20241,
+      "completeness_rate": 0.59518,
+      "missing_bands": {
+        "g": 4987,
+        "i": 5017,
+        "r": 4946,
+        "y": 4939,
+        "z": 4823
+      }
+    },
+    "D2_L": {
+      "total_objects": 49998,
+      "complete_5band": 29648,
+      "incomplete": 20350,
+      "completeness_rate": 0.592984,
+      "missing_bands": {
+        "g": 5027,
+        "i": 4902,
+        "r": 4943,
+        "y": 4993,
+        "z": 4853
+      }
+    },
+    "D2_N": {
+      "total_objects": 49998,
+      "complete_5band": 29692,
+      "incomplete": 20306,
+      "completeness_rate": 0.593864,
+      "missing_bands": {
+        "g": 4853,
+        "i": 5008,
+        "r": 5044,
+        "y": 4951,
+        "z": 4985
+      }
+    }
+  },
+  "files_by_group_band": {
+    "D1_L_g": 45163,
+    "D1_L_i": 45055,
+    "D1_L_r": 45147,
+    "D1_L_y": 45144,
+    "D1_L_z": 45080,
+    "D1_N_g": 45013,
+    "D1_N_i": 44983,
+    "D1_N_r": 45054,
+    "D1_N_y": 45061,
+    "D1_N_z": 45177,
+    "D2_L_g": 44971,
+    "D2_L_i": 45096,
+    "D2_L_r": 45055,
+    "D2_L_y": 45005,
+    "D2_L_z": 45145,
+    "D2_N_g": 45145,
+    "D2_N_i": 44990,
+    "D2_N_r": 44954,
+    "D2_N_y": 45047,
+    "D2_N_z": 45013
+  },
+  "all_32_masks": {
+    "00000": {
+      "mask_int": 0,
+      "present_bands": [],
+      "missing_bands": [
+        "g",
+        "r",
+        "i",
+        "z",
+        "y"
+      ],
+      "object_count": 0
+    },
+    "00001": {
+      "mask_int": 1,
+      "present_bands": [
+        "g"
+      ],
+      "missing_bands": [
+        "r",
+        "i",
+        "z",
+        "y"
+      ],
+      "object_count": 22
+    },
+    "00010": {
+      "mask_int": 2,
+      "present_bands": [
+        "r"
+      ],
+      "missing_bands": [
+        "g",
+        "i",
+        "z",
+        "y"
+      ],
+      "object_count": 14
+    },
+    "00011": {
+      "mask_int": 3,
+      "present_bands": [
+        "g",
+        "r"
+      ],
+      "missing_bands": [
+        "i",
+        "z",
+        "y"
+      ],
+      "object_count": 156
+    },
+    "00100": {
+      "mask_int": 4,
+      "present_bands": [
+        "i"
+      ],
+      "missing_bands": [
+        "g",
+        "r",
+        "z",
+        "y"
+      ],
+      "object_count": 16
+    },
+    "00101": {
+      "mask_int": 5,
+      "present_bands": [
+        "g",
+        "i"
+      ],
+      "missing_bands": [
+        "r",
+        "z",
+        "y"
+      ],
+      "object_count": 153
+    },
+    "00110": {
+      "mask_int": 6,
+      "present_bands": [
+        "r",
+        "i"
+      ],
+      "missing_bands": [
+        "g",
+        "z",
+        "y"
+      ],
+      "object_count": 156
+    },
+    "00111": {
+      "mask_int": 7,
+      "present_bands": [
+        "g",
+        "r",
+        "i"
+      ],
+      "missing_bands": [
+        "z",
+        "y"
+      ],
+      "object_count": 1386
+    },
+    "01000": {
+      "mask_int": 8,
+      "present_bands": [
+        "z"
+      ],
+      "missing_bands": [
+        "g",
+        "r",
+        "i",
+        "y"
+      ],
+      "object_count": 12
+    },
+    "01001": {
+      "mask_int": 9,
+      "present_bands": [
+        "g",
+        "z"
+      ],
+      "missing_bands": [
+        "r",
+        "i",
+        "y"
+      ],
+      "object_count": 178
+    },
+    "01010": {
+      "mask_int": 10,
+      "present_bands": [
+        "r",
+        "z"
+      ],
+      "missing_bands": [
+        "g",
+        "i",
+        "y"
+      ],
+      "object_count": 137
+    },
+    "01011": {
+      "mask_int": 11,
+      "present_bands": [
+        "g",
+        "r",
+        "z"
+      ],
+      "missing_bands": [
+        "i",
+        "y"
+      ],
+      "object_count": 1425
+    },
+    "01100": {
+      "mask_int": 12,
+      "present_bands": [
+        "i",
+        "z"
+      ],
+      "missing_bands": [
+        "g",
+        "r",
+        "y"
+      ],
+      "object_count": 155
+    },
+    "01101": {
+      "mask_int": 13,
+      "present_bands": [
+        "g",
+        "i",
+        "z"
+      ],
+      "missing_bands": [
+        "r",
+        "y"
+      ],
+      "object_count": 1446
+    },
+    "01110": {
+      "mask_int": 14,
+      "present_bands": [
+        "r",
+        "i",
+        "z"
+      ],
+      "missing_bands": [
+        "g",
+        "y"
+      ],
+      "object_count": 1454
+    },
+    "01111": {
+      "mask_int": 15,
+      "present_bands": [
+        "g",
+        "r",
+        "i",
+        "z"
+      ],
+      "missing_bands": [
+        "y"
+      ],
+      "object_count": 13029
+    },
+    "10000": {
+      "mask_int": 16,
+      "present_bands": [
+        "y"
+      ],
+      "missing_bands": [
+        "g",
+        "r",
+        "i",
+        "z"
+      ],
+      "object_count": 14
+    },
+    "10001": {
+      "mask_int": 17,
+      "present_bands": [
+        "g",
+        "y"
+      ],
+      "missing_bands": [
+        "r",
+        "i",
+        "z"
+      ],
+      "object_count": 147
+    },
+    "10010": {
+      "mask_int": 18,
+      "present_bands": [
+        "r",
+        "y"
+      ],
+      "missing_bands": [
+        "g",
+        "i",
+        "z"
+      ],
+      "object_count": 148
+    },
+    "10011": {
+      "mask_int": 19,
+      "present_bands": [
+        "g",
+        "r",
+        "y"
+      ],
+      "missing_bands": [
+        "i",
+        "z"
+      ],
+      "object_count": 1441
+    },
+    "10100": {
+      "mask_int": 20,
+      "present_bands": [
+        "i",
+        "y"
+      ],
+      "missing_bands": [
+        "g",
+        "r",
+        "z"
+      ],
+      "object_count": 166
+    },
+    "10101": {
+      "mask_int": 21,
+      "present_bands": [
+        "g",
+        "i",
+        "y"
+      ],
+      "missing_bands": [
+        "r",
+        "z"
+      ],
+      "object_count": 1454
+    },
+    "10110": {
+      "mask_int": 22,
+      "present_bands": [
+        "r",
+        "i",
+        "y"
+      ],
+      "missing_bands": [
+        "g",
+        "z"
+      ],
+      "object_count": 1442
+    },
+    "10111": {
+      "mask_int": 23,
+      "present_bands": [
+        "g",
+        "r",
+        "i",
+        "y"
+      ],
+      "missing_bands": [
+        "z"
+      ],
+      "object_count": 12866
+    },
+    "11000": {
+      "mask_int": 24,
+      "present_bands": [
+        "z",
+        "y"
+      ],
+      "missing_bands": [
+        "g",
+        "r",
+        "i"
+      ],
+      "object_count": 170
+    },
+    "11001": {
+      "mask_int": 25,
+      "present_bands": [
+        "g",
+        "z",
+        "y"
+      ],
+      "missing_bands": [
+        "r",
+        "i"
+      ],
+      "object_count": 1433
+    },
+    "11010": {
+      "mask_int": 26,
+      "present_bands": [
+        "r",
+        "z",
+        "y"
+      ],
+      "missing_bands": [
+        "g",
+        "i"
+      ],
+      "object_count": 1471
+    },
+    "11011": {
+      "mask_int": 27,
+      "present_bands": [
+        "g",
+        "r",
+        "z",
+        "y"
+      ],
+      "missing_bands": [
+        "i"
+      ],
+      "object_count": 13104
+    },
+    "11100": {
+      "mask_int": 28,
+      "present_bands": [
+        "i",
+        "z",
+        "y"
+      ],
+      "missing_bands": [
+        "g",
+        "r"
+      ],
+      "object_count": 1417
+    },
+    "11101": {
+      "mask_int": 29,
+      "present_bands": [
+        "g",
+        "i",
+        "z",
+        "y"
+      ],
+      "missing_bands": [
+        "r"
+      ],
+      "object_count": 13003
+    },
+    "11110": {
+      "mask_int": 30,
+      "present_bands": [
+        "r",
+        "i",
+        "z",
+        "y"
+      ],
+      "missing_bands": [
+        "g"
+      ],
+      "object_count": 12932
+    },
+    "11111": {
+      "mask_int": 31,
+      "present_bands": [
+        "g",
+        "r",
+        "i",
+        "z",
+        "y"
+      ],
+      "missing_bands": [],
+      "object_count": 119049
+    }
+  },
+  "incomplete_objects_sample": [
+    {
+      "object_id": "D1_L00000002",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000003",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000011",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000013",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000015",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000017",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000020",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000021",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000022",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000023",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000024",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000027",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000032",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000033",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000038",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000039",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000043",
+      "missing_bands": "i,z"
+    },
+    {
+      "object_id": "D1_L00000044",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000049",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000057",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000058",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000062",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000063",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000067",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000072",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000075",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000081",
+      "missing_bands": "i,y"
+    },
+    {
+      "object_id": "D1_L00000084",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000086",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000087",
+      "missing_bands": "i,z"
+    },
+    {
+      "object_id": "D1_L00000090",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000091",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000092",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000093",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000094",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000096",
+      "missing_bands": "r,z"
+    },
+    {
+      "object_id": "D1_L00000097",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000098",
+      "missing_bands": "g,r"
+    },
+    {
+      "object_id": "D1_L00000099",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000101",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000102",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000103",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000104",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000107",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000114",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000126",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000136",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000137",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000140",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000141",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000144",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000145",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000147",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000152",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000153",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000157",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000158",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000160",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000162",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000164",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000165",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000166",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000167",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000169",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000170",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000171",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000172",
+      "missing_bands": "g,z"
+    },
+    {
+      "object_id": "D1_L00000176",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000177",
+      "missing_bands": "z,y"
+    },
+    {
+      "object_id": "D1_L00000178",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000179",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000180",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000182",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000184",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000186",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000187",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000189",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000190",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000191",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000193",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000197",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000198",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000199",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000202",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000207",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000209",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000212",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000215",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000218",
+      "missing_bands": "r,i"
+    },
+    {
+      "object_id": "D1_L00000221",
+      "missing_bands": "g,i"
+    },
+    {
+      "object_id": "D1_L00000222",
+      "missing_bands": "r"
+    },
+    {
+      "object_id": "D1_L00000223",
+      "missing_bands": "z"
+    },
+    {
+      "object_id": "D1_L00000224",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000225",
+      "missing_bands": "i"
+    },
+    {
+      "object_id": "D1_L00000226",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000227",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000232",
+      "missing_bands": "r,z"
+    },
+    {
+      "object_id": "D1_L00000237",
+      "missing_bands": "y"
+    },
+    {
+      "object_id": "D1_L00000238",
+      "missing_bands": "g"
+    },
+    {
+      "object_id": "D1_L00000239",
+      "missing_bands": "i"
+    }
+  ]
+}

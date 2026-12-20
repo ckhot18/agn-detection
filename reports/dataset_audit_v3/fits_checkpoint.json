@@ -1,0 +1,30 @@
+{
+  "processed": 900000,
+  "hdu_counts": {
+    "1": 900000
+  },
+  "shapes": {
+    "(41, 41)": 900000
+  },
+  "dtypes": {
+    ">f8": 900000
+  },
+  "header_key_sets": {
+    "SIMPLE,BITPIX,NAXIS,NAXIS1,NAXIS2,RA_OBJ,DEC_OBJ,XCEN,YCEN,COADDYR,BAND": 450877,
+    "SIMPLE,BITPIX,NAXIS,NAXIS1,NAXIS2,EXTEND,RA_OBJ,DEC_OBJ,COADDYR,BAND": 449123
+  },
+  "missing_keyword_counts": {
+    "EXTEND": 450877,
+    "XCEN": 449123,
+    "YCEN": 449123
+  },
+  "band_mismatch_count": 0,
+  "band_mismatch_samples": [],
+  "nan_count": 0,
+  "inf_count": 0,
+  "constant_count": 0,
+  "all_zero_count": 0,
+  "empty_count": 0,
+  "corrupted_count": 0,
+  "corrupted_samples": []
+}

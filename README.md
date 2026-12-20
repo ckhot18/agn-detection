@@ -18,6 +18,7 @@ Research repository for detecting gravitationally lensed active galactic nuclei 
 | **Phase 10: CORAL Domain Adaptation** | Complete | CORAL aligns feature covariances but does not improve transfer (`D1_TO_D2` `-0.010`, `D2_TO_D1` `-0.061`). [`CORAL_REPORT.md`](reports/coral_v2/CORAL_REPORT.md) |
 | **Phase 11: Improved 5-Band CNN** | Complete | `CNN-4` (Dihedral + Arcsinh) reaches **`0.9601 ± 0.0042`** `MIXED` AUC (`0.6930` `D1_TO_D2`, `0.5003` `D2_TO_D1`); frozen-embedding domain AUC `0.9870`. [`PHASE_11_CNN_REPORT.md`](reports/cnn_v2/PHASE_11_CNN_REPORT.md) |
 | **Phase 11D: DANN (5-Band CNN)** | Complete | GRL ($\lambda=0.25$) improves `D2_TO_D1` (`0.5003 -> 0.5849`) while preserving `D1_TO_D2` (`0.6934`). [`DANN_REPORT.md`](reports/dann_v2/DANN_REPORT.md) |
+| **`raw_v3`: Audit, Manifest & HDF5** | Complete | `901,298` FITS (`199,996` objects; `119,049` complete 5-band) audited, manifested, and converted to `3.733 GiB` chunked `float32` HDF5 (`PASSED` validation). [`audit_report.md`](reports/dataset_audit_v3/audit_report.md) |
 
 ---
 

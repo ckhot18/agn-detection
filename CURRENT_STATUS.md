@@ -1,8 +1,8 @@
 # CURRENT STATUS
 
-**Last updated:** 2026-12-18  
-**Current phase:** Phase 11D Complete (DANN on `raw_v2`)  
-**Latest dataset version:** `raw_v2` (`data/raw_v2/small_dataset`, 4,000 objects / 20,000 FITS files)  
+**Last updated:** 2026-12-20  
+**Current phase:** `raw_v3` Dataset Preparation Complete (Audit, Manifest, Chunked `float32` HDF5)  
+**Latest dataset version:** `raw_v3` (`data/raw/all_data`, `901,298` FITS files / `199,996` objects / `119,049` complete 5-band objects)  
 **Current Git branch:** `main`
 
 ## Completed

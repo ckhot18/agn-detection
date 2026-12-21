@@ -19,6 +19,8 @@ Research repository for detecting gravitationally lensed active galactic nuclei 
 | **Phase 11: Improved 5-Band CNN** | Complete | `CNN-4` (Dihedral + Arcsinh) reaches **`0.9601 ± 0.0042`** `MIXED` AUC (`0.6930` `D1_TO_D2`, `0.5003` `D2_TO_D1`); frozen-embedding domain AUC `0.9870`. [`PHASE_11_CNN_REPORT.md`](reports/cnn_v2/PHASE_11_CNN_REPORT.md) |
 | **Phase 11D: DANN (5-Band CNN)** | Complete | GRL ($\lambda=0.25$) improves `D2_TO_D1` (`0.5003 -> 0.5849`) while preserving `D1_TO_D2` (`0.6934`). [`DANN_REPORT.md`](reports/dann_v2/DANN_REPORT.md) |
 | **`raw_v3`: Audit, Manifest & HDF5** | Complete | `901,298` FITS (`199,996` objects; `119,049` complete 5-band) audited, manifested, and converted to `3.733 GiB` chunked `float32` HDF5 (`PASSED` validation). [`audit_report.md`](reports/dataset_audit_v3/audit_report.md) |
+| **`raw_v3`: Splits & Baselines** | Complete | `119,049` complete objects split `70/15/15`; `CNN-4` reaches **`0.9864`** `MIXED` AUC (`0.7103` `D1_TO_D2`, `0.5925` `D2_TO_D1`); ExtraTrees **`0.9567`** `MIXED`. [`baseline_v3_summary.csv`](reports/baseline_v3/baseline_v3_summary.csv), [`cnn_v3_summary.csv`](reports/cnn_v3/cnn_v3_summary.csv) |
+| **`raw_v3`: Domain-Shift Diagnostics** | Complete | E1 pipeline AUC **`0.9600`** (`0.9731` lens, `0.9661` non-lens); `CNN-4` embedding domain AUC **`0.9993`**. [`DOMAIN_SHIFT_REPORT.md`](reports/domain_shift_v3/DOMAIN_SHIFT_REPORT.md) |
 
 ---
 

@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-20T13:11:06.247252+00:00",
+  "runtime_seconds": 524.79,
+  "n_objects": 119049,
+  "n_features": 56,
+  "feature_schema_hash": "8f3d5ddd83aa268fcd618fdf8dc6031b78ea7a5d106bd1b7b84e0d2a1d078702",
+  "determinism_check_passed": true,
+  "manifest_path": "data\\interim_v3\\manifest_v3.parquet",
+  "manifest_sha256": "66194bbb6635d49d275b9f7e5c7456d4533b567ce6d4fd1586967cda9280353f",
+  "h5_path": "data\\processed_v3\\images_v3.h5",
+  "output_parquet": "data\\processed_v3\\e1_features_v3.parquet",
+  "output_csv": "data\\processed_v3\\e1_features_v3.csv",
+  "git_commit": "1b9de1a334b5e8bd09dfaa32433853655dabb170",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0"
+  }
+}

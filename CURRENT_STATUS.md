@@ -1,7 +1,7 @@
 # CURRENT STATUS
 
 **Last updated:** 2026-12-20  
-**Current phase:** `raw_v3` Dataset Preparation Complete (Audit, Manifest, Chunked `float32` HDF5)  
+**Current phase:** `raw_v3` Domain-Shift Diagnostics Complete (E1 Pipeline AUC `0.9600`; CNN-4 Embedding AUC `0.9993`)  
 **Latest dataset version:** `raw_v3` (`data/raw/all_data`, `901,298` FITS files / `199,996` objects / `119,049` complete 5-band objects)  
 **Current Git branch:** `main`
 

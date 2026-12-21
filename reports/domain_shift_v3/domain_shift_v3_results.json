@@ -1,0 +1,157 @@
+{
+  "generated_at": "2026-12-21T12:57:30.361329+00:00",
+  "git_commit": "1b9de1a334b5e8bd09dfaa32433853655dabb170",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "exp1_e1_pipeline_classification": {
+    "overall": {
+      "n_test": 17859,
+      "roc_auc": 0.9599734817291641,
+      "roc_auc_ci95": {
+        "ci95_low": 0.9572522935098662,
+        "ci95_high": 0.9628252104521848
+      },
+      "average_precision": 0.9651439721763948,
+      "average_precision_ci95": {
+        "ci95_low": 0.9622479789874424,
+        "ci95_high": 0.9675317541895112
+      },
+      "confusion_matrix": [
+        [
+          8131,
+          826
+        ],
+        [
+          912,
+          7990
+        ]
+      ]
+    },
+    "lens_only": {
+      "n_test": 8941,
+      "roc_auc": 0.973105246050211,
+      "roc_auc_ci95": {
+        "ci95_low": 0.9699659702462825,
+        "ci95_high": 0.9759855258459602
+      },
+      "average_precision": 0.9731046240655802,
+      "average_precision_ci95": {
+        "ci95_low": 0.9695534733653186,
+        "ci95_high": 0.9763713323676931
+      },
+      "confusion_matrix": [
+        [
+          4113,
+          380
+        ],
+        [
+          282,
+          4166
+        ]
+      ]
+    },
+    "non_lens_only": {
+      "n_test": 8918,
+      "roc_auc": 0.966138930332044,
+      "roc_auc_ci95": {
+        "ci95_low": 0.9628147014161488,
+        "ci95_high": 0.9692822427748085
+      },
+      "average_precision": 0.9712778866908897,
+      "average_precision_ci95": {
+        "ci95_low": 0.9685273574187787,
+        "ci95_high": 0.9738078377367946
+      },
+      "confusion_matrix": [
+        [
+          4098,
+          366
+        ],
+        [
+          463,
+          3991
+        ]
+      ]
+    }
+  },
+  "exp5_cnn4_embedding_domain_classification": {
+    "overall": {
+      "n_test": 17859,
+      "roc_auc": 0.9992532408579226,
+      "roc_auc_ci95": {
+        "ci95_low": 0.9989649472816364,
+        "ci95_high": 0.9994677580598204
+      },
+      "average_precision": 0.9993245106721433,
+      "average_precision_ci95": {
+        "ci95_low": 0.9991243277927171,
+        "ci95_high": 0.9994858357072065
+      },
+      "confusion_matrix": [
+        [
+          8875,
+          82
+        ],
+        [
+          122,
+          8780
+        ]
+      ]
+    },
+    "lens_only": {
+      "n_test": 8941,
+      "roc_auc": 0.999750110883917,
+      "roc_auc_ci95": {
+        "ci95_low": 0.999604493180439,
+        "ci95_high": 0.9998517453008436
+      },
+      "average_precision": 0.999744483167122,
+      "average_precision_ci95": {
+        "ci95_low": 0.9995878247101234,
+        "ci95_high": 0.9998510240560011
+      },
+      "confusion_matrix": [
+        [
+          4469,
+          24
+        ],
+        [
+          31,
+          4417
+        ]
+      ]
+    },
+    "non_lens_only": {
+      "n_test": 8918,
+      "roc_auc": 0.9992778127831614,
+      "roc_auc_ci95": {
+        "ci95_low": 0.9989155887925637,
+        "ci95_high": 0.999578646585245
+      },
+      "average_precision": 0.9993569391238798,
+      "average_precision_ci95": {
+        "ci95_low": 0.9990802594048315,
+        "ci95_high": 0.9995994970826823
+      },
+      "confusion_matrix": [
+        [
+          4425,
+          39
+        ],
+        [
+          60,
+          4394
+        ]
+      ]
+    }
+  }
+}

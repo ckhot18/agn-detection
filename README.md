@@ -66,3 +66,13 @@ python -m pip install -r requirements.txt
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
+
+---
+
+## Conclusions & Next-Phase Research Directions (`raw_v3`)
+
+- **Scale vs. Domain Invariance:** Scaling from `4,000` (`raw_v2`) to `119,049` complete 5-band objects (`raw_v3`) improves in-distribution `MIXED` ROC-AUC (`0.9864` `CNN-4`, `0.9567` `ExtraTrees`), but **does not resolve simulation-induced domain shift** (`CNN-4` embeddings remain `0.9993` separable by pipeline; cross-pipeline AUC drops to `0.7103` `D1_TO_D2` and `0.5925` `D2_TO_D1`).
+- **Next-Phase Mitigation Priorities:**
+  1. Per-image outer-annulus MAD background/noise normalization & color-difference channels.
+  2. Test-time BatchNorm adaptation (AdaBN/TENT) and Fourier Domain Adaptation (FDA) on `CNN-4`.
+  3. Masked self-supervised pretraining across all `199,996` objects (including the `80,947` incomplete-band objects).

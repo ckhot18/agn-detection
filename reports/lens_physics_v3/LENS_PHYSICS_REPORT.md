@@ -391,6 +391,13 @@ A negative result, reported as such.
 - `combined_masked` is a stronger learner as well as seeing more data; the
   complete-object delta (−0.0008 in MIXED) bounds the masking cost, but part of
   the incomplete-object gain is extra training data.
+- The CNN reference is a single seed (42); feature-model results are
+  five-seed means. CNN comparisons inherit that seed uncertainty.
+- AdaBN is transductive: it uses the unlabeled target test images. It is a
+  diagnostic of how much first-order BN statistics can recover, not a
+  label-free deployment claim.
+- The classic pipeline-report limitations of `raw_v3` (two simulators, no real
+  observations) bound every transfer conclusion.
 
 ## 17. Reproduce
 

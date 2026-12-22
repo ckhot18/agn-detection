@@ -1,86 +1,112 @@
-# Lensed AGN Detection — Simulation Domain Shift Study
+# Lensed AGN Detection under Simulation Domain Shift
 
-Research repository for detecting gravitationally lensed active galactic nuclei (AGN) in five-band (`g, r, i, z, y`) simulated astronomical FITS cutouts from the **AGN Lensing Static Search Challenge** ([agnchallenge.cbpf.br](https://agnchallenge.cbpf.br/)), with a focus on diagnosing and mitigating simulation-induced domain shift between **SLSim (`D1`)** and **SIMCT (`D2`)**.
+A reproducible study of lensed-AGN classification in five-band LSST-like cutouts. The data are simulated by two pipelines: SLSim (`D1`) and SIMCT (`D2`). The project measures how the two simulations differ, how models fail when transferred between them, and which signals transfer.
 
----
+This repository accompanies the [Lensed AGN Static Search Challenge](reports/CHALLENGE_CONTEXT.md). All models use pixel data only. Filenames, object IDs, pipeline identity, and metadata are never model inputs.
 
-## Project Status (all phases)
+## Dataset
 
-`raw_v3` is the active dataset (it is the challenge training data: `199,996` simsets, `D1` = SLSim, `D2` = SIMCT); `raw_v2` results are kept as history. No third pipeline or real observations are available, so every transfer conclusion is restricted to D1/D2.
+| Item | Value |
+|---|---|
+| Objects | 199,996 |
+| Complete five-band objects | 119,049 |
+| Objects missing at least one band | 80,947 |
+| Bands | `g r i z y` |
+| Pipelines | SLSim (`D1`), SIMCT (`D2`) |
+| Labels | Lensed AGN (1) / contaminant (0) |
 
-| Phase | Status | Key Findings & Report |
-|---|---|---|
-| **Phase 1: Dataset Audit** | Complete | 20,000 FITS files = 4,000 complete 5-band objects (`1,000` each in `D1_L`, `D1_N`, `D2_L`, `D2_N`). [`INITIAL_DATASET_AUDIT.md`](reports/dataset_audit/INITIAL_DATASET_AUDIT.md) |
-| **Phase 2: Manifest, Splits & EDA** | Complete | Object-level manifest, deterministic `70/15/15` stratified splits (`MIXED`, `D1_TO_D2`, `D2_TO_D1`). [`PHASE_2_EDA_REPORT.md`](reports/eda_v2/PHASE_2_EDA_REPORT.md) |
-| **Phase 4: Classical ML & CNN Baselines** | Complete | HistGB (`0.923` MIXED AUC), LogReg (`0.727`/`0.705` cross-pipeline AUC), 5-Band CNN (`0.867` MIXED AUC). [`BASELINE_REPORT.md`](reports/baseline_v2/BASELINE_REPORT.md), [`CNN_BASELINE_REPORT.md`](reports/cnn_v2/CNN_BASELINE_REPORT.md) |
-| **Phase 6: Domain-Shift Diagnostics** | Complete | Pipeline classifier (`0.9935` test AUC; `0.9936` lens, `0.9946` non-lens); `background_noise` & `brightness_intensity` dominate. [`DOMAIN_SHIFT_REPORT.md`](reports/domain_shift_v2/DOMAIN_SHIFT_REPORT.md) |
-| **Phase 7: Feature-Group Ablation** | Complete | Asymmetric transfer: `all_features` best for `D1_TO_D2` (`0.702`), `only_background_noise` best for `D2_TO_D1` (`0.711`). [`FEATURE_ABLATION_REPORT.md`](reports/feature_ablation_v2/FEATURE_ABLATION_REPORT.md) |
-| **Phase 8: Image Interventions** | Complete | Background/noise normalization reduces pipeline AUC (`0.994->0.975`) with asymmetric transfer (`D2_TO_D1` `+0.057`, `D1_TO_D2` `-0.068`). [`IMAGE_INTERVENTION_REPORT.md`](reports/image_interventions_v2/IMAGE_INTERVENTION_REPORT.md) |
-| **Phase 9: Transformation Impact** | Complete | 2,000-resample paired bootstrap confirms significant asymmetric transfer under noise normalization (`D1_TO_D2` `-0.068`, `D2_TO_D1` `+0.057`). [`TRANSFORMATION_IMPACT_REPORT.md`](reports/transformation_impact_v2/TRANSFORMATION_IMPACT_REPORT.md) |
-| **Phase 10: CORAL Domain Adaptation** | Complete | CORAL aligns feature covariances but does not improve transfer (`D1_TO_D2` `-0.010`, `D2_TO_D1` `-0.061`). [`CORAL_REPORT.md`](reports/coral_v2/CORAL_REPORT.md) |
-| **Phase 11: Improved 5-Band CNN** | Complete | `CNN-4` (Dihedral + Arcsinh) reaches **`0.9601 ± 0.0042`** `MIXED` AUC (`0.6930` `D1_TO_D2`, `0.5003` `D2_TO_D1`); frozen-embedding domain AUC `0.9870`. [`PHASE_11_CNN_REPORT.md`](reports/cnn_v2/PHASE_11_CNN_REPORT.md) |
-| **Phase 11D: DANN (5-Band CNN)** | Complete | GRL ($\lambda=0.25$) improves `D2_TO_D1` (`0.5003 -> 0.5849`) while preserving `D1_TO_D2` (`0.6934`). [`DANN_REPORT.md`](reports/dann_v2/DANN_REPORT.md) |
-| **`raw_v3`: Audit, Manifest & HDF5** | Complete | `901,298` FITS (`199,996` objects; `119,049` complete 5-band) audited, manifested, and converted to `3.733 GiB` chunked `float32` HDF5 (`PASSED` validation). [`audit_report.md`](reports/dataset_audit_v3/audit_report.md) |
-| **`raw_v3`: Splits & Baselines** | Complete | `119,049` complete objects split `70/15/15`; `CNN-4` reaches **`0.9864`** `MIXED` AUC (`0.7103` `D1_TO_D2`, `0.5925` `D2_TO_D1`); ExtraTrees **`0.9567`** `MIXED`. [`baseline_v3_summary.csv`](reports/baseline_v3/baseline_v3_summary.csv), [`cnn_v3_summary.csv`](reports/cnn_v3/cnn_v3_summary.csv) |
-| **`raw_v3`: Domain-Shift Diagnostics** | Complete | E1 pipeline AUC **`0.9600`** (`0.9731` lens, `0.9661` non-lens); `CNN-4` embedding domain AUC **`0.9993`**. [`DOMAIN_SHIFT_REPORT.md`](reports/domain_shift_v3/DOMAIN_SHIFT_REPORT.md) |
-| **`raw_v3`: Physics-Informed Multi-Band Features** | Complete | `lens_115` HistGB **`0.9807`** `MIXED` AUC (vs `0.9558` E1; paired **`+0.0248`**); cross-pipeline **`0.7446`** `D1_TO_D2` (**`+0.1061`**) and **`0.8946`** `D2_TO_D1` (**`+0.2396`**); masked features raise incomplete-band AUC **`0.9502 -> 0.9696`**; CNN + feature rank fusion reaches **`0.9902`** `MIXED` and **`0.7583`** `D1_TO_D2` but fixed weights hurt `D2_TO_D1`; source-fitted calibration fixes in-distribution ECE (`0.0237 -> 0.0051`) but does not transfer across pipelines. [`LENS_PHYSICS_REPORT.md`](reports/lens_physics_v3/LENS_PHYSICS_REPORT.md) |
-| **`raw_v3`: Uncertainty, Feature Evidence & Operations** | Complete | Definitive table with t-intervals and bootstrap CIs (fusion **`0.9902`** `MIXED`; physics full **`0.9807 ± 0.0002`**; `D1_TO_D2` core **`0.7620 ± 0.0021`**; `D2_TO_D1` full **`0.8965 ± 0.0017`**); per-feature transfer evidence shows multi-peak geometry transfers while relative band ratios reverse; at 5% prevalence the source threshold yields 2-12 candidates per lens, while a label-free top-1% mode stays high-purity at ~2% recall; no single-property image intervention closes the gap. [`DEFINITIVE_RESULTS.md`](reports/lens_physics_v3/definitive/DEFINITIVE_RESULTS.md), [`FEATURE_EVIDENCE_REPORT.md`](reports/lens_physics_v3/feature_evidence/FEATURE_EVIDENCE_REPORT.md), [`OPERATIONAL_REPORT.md`](reports/lens_physics_v3/operational/OPERATIONAL_REPORT.md) |
+Splits are object-level, frozen, and stratified by pipeline and class. Three protocols are used: `MIXED`, `D1_TO_D2`, and `D2_TO_D1`.
 
----
+## Methods
 
-## Key Results Summary (`raw_v2`, `seed = 42`)
+- **E1 features (56)**: historical baseline. Absolute brightness, background/noise, and crude shape per band.
+- **Physics-informed features (115)**: calibration-free measurements. Normalised shape and morphology, relative multi-band ratios, and achromatic multi-peak consistency.
+- **Physics core (90)**: the transfer-oriented subset. Excludes absolute brightness and background/noise.
+- **Models**: Logistic Regression, Extra Trees, HistGradientBoosting, a five-band CNN (`CNN-4`), and rank fusion of the CNN with the feature model.
+- **Uncertainty**: stratified bootstrap intervals and paired bootstrap deltas. Feature models are also evaluated across five seeds.
 
-| Setting | Best Model / Arm | ROC-AUC (95% CI) |
-|---|---|---|
-| `MIXED` (`n=600`) | HistGradientBoosting (`all_features`) | **0.9226** (`0.9006–0.9408`) |
-| `MIXED_D1` (`n=300`) | HistGradientBoosting (`all_features`) | **0.9495** (`0.9256–0.9684`) |
-| `MIXED_D2` (`n=300`) | Extra Trees (`all_features`) | **0.8927** (`0.8544–0.9238`) |
-| `D1_TO_D2` (`n=300`) | Logistic Regression (`all_features`) | **0.7274** (`0.6687–0.7804`) |
-| `D2_TO_D1` (`n=300`) | Extra Trees (`only_background_noise`) | **0.7109** (`0.6520–0.7650`) |
+## Key Results
 
----
+HistGradientBoosting unless noted. `MIXED` is in-distribution. The other columns train on one pipeline and test on the other.
 
-## Repository Structure
+| Model | MIXED | D1_TO_D2 | D2_TO_D1 |
+|---|---|---|---|
+| E1 features (56) | 0.9558 | 0.6384 | 0.6550 |
+| Physics-informed (115) | 0.9807 ± 0.0002 | 0.7446 | 0.8946 ± 0.0017 |
+| Physics core (90) | 0.9794 | **0.7627** | 0.8782 |
+| CNN-4 | **0.9864** | 0.7103 | 0.5925 |
+| CNN + physics fusion | **0.9902** | **0.7583** | 0.8049 |
+
+Additional findings:
+
+- Physics-informed features improve over E1 by +0.0248 (`MIXED`), +0.106 (`D1_TO_D2`), and +0.240 (`D2_TO_D1`) in paired AUC. All intervals exclude zero.
+- Masked features raise incomplete-band AUC from 0.9502 to 0.9696 (`ALL_MIXED`). The cost on complete objects is at most 0.006 AUC.
+- Multi-peak features are the most transferable group (median two-direction transfer 0.597). Relative band ratios are the least (0.349).
+- No tested mitigation closes the transfer gap: CORAL, DANN, AdaBN, post-hoc calibration, and stability-based feature selection all fail to improve cross-pipeline performance.
+
+## Repository Layout
 
 ```text
 agn-detection/
-├── README.md                  # Project overview, key results, and setup
-├── CURRENT_STATUS.md          # Current phase, priorities, and caveats
-├── EXPERIMENT_LOG.md          # Chronological experiment and milestone log
-├── PROJECT_PLAN.md            # Master 11-phase research checklist
-├── AGENT_INSTRUCTIONS.md      # Coding, documentation, and scientific guardrails
-├── RESEARCH_QUESTIONS.md      # Primary & supporting research questions (RQ1–RQ10)
-├── src/lensed_agn/            # Core reusable Python package (features, FITS I/O, CNN)
-├── scripts/                   # Reproducible pipeline scripts (v2 and v3 phases)
-├── tests/                     # Automated unit & integration tests (96 passed)
-├── notebooks/                 # Exploratory notebooks
-├── data/                      # Gitignored raw, interim, and processed data
-├── experiments/               # Versioned experiment configs, predictions, metrics, plots
-└── reports/                   # Phase-by-phase scientific reports
+├── README.md
+├── docs/                     # Project documentation (status, log, plan, handbooks)
+├── src/lensed_agn/           # Reusable package (features, evaluation, CNN, data)
+├── scripts/                  # Reproducible experiment entry points
+├── tests/                    # Unit and integration tests (124 passing)
+├── reports/                  # Scientific reports and machine-readable results
+├── experiments/              # Saved predictions and small model artifacts
+├── notebooks/                # Exploratory notebooks
+└── data/                     # Raw, interim, and processed data (gitignored)
 ```
 
----
-
-## Setup & Reproducible Commands
+## Installation
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m pip install -r requirements-dev.txt
-python -m pytest -q
 ```
 
----
+## Reproducing the Results
 
-## Conclusions & Next-Phase Research Directions (`raw_v3`)
+```powershell
+python -m pytest -q                                             # full test suite
+python scripts/train_lens_models_v3.py --n-boot 1000            # main benchmark + ablations
+python scripts/train_lens_multiseed_v3.py --seeds 42 101 202 303 404 --n-boot 1000
+python scripts/train_lens_incomplete_v3.py --seeds 42 --n-boot 1000
+python scripts/run_lens_domain_v3.py --n-boot 1000              # pipeline separability
+python scripts/ensemble_lens_cnn_v3.py --n-boot 1000            # CNN + feature fusion
+python scripts/calibrate_lens_v3.py                             # calibration transfer
+python scripts/select_robust_features_v3.py                     # robust feature selection
+python scripts/adapt_cnn_v3.py --n-boot 1000                    # AdaBN test-time adaptation
+python scripts/run_image_interventions_v3.py --n-boot 1000     # single-property interventions
+python scripts/band_ablation_v3.py                              # leave-one-band-out ablation
+python scripts/feature_evidence_v3.py                           # per-feature evidence
+python scripts/operational_evaluation_v3.py                     # prevalence-aware operations
+python scripts/assemble_definitive_results_v3.py                # definitive uncertainty table
+```
 
-- **Scale vs. Domain Invariance:** Scaling from `4,000` (`raw_v2`) to `119,049` complete 5-band objects (`raw_v3`) improves in-distribution `MIXED` ROC-AUC (`0.9864` `CNN-4`, `0.9567` `ExtraTrees`), but **does not resolve simulation-induced domain shift** (`CNN-4` embeddings remain `0.9993` separable by pipeline; cross-pipeline AUC drops to `0.7103` `D1_TO_D2` and `0.5925` `D2_TO_D1`).
-- **Physics-Informed Features:** Calibration-free multi-band features (`lens_115`: normalised shape/morphology, relative band ratios, achromatic multi-peak consistency) beat the historical E1 table on every model and setting: `MIXED` `0.9807` vs `0.9558`, `D1_TO_D2` `0.7446` vs `0.6384`, `D2_TO_D1` `0.8946` vs `0.6550` (HistGB, paired bootstrap CIs exclude zero). Under shift they also beat the five-band CNN (`D2_TO_D1` `+0.302` AUC). Masked features with native `NaN` handling recover most of the loss on the `80,947` incomplete-band objects (`0.9502 -> 0.9696`).
-- **Cross-phase synthesis:** [`reports/EVIDENCE_SYNTHESIS.md`](reports/EVIDENCE_SYNTHESIS.md) maps every committed experiment onto RQ1–RQ10 with supported/partial/not-tested status, and lists the open questions for the next phase.
-- **Claim boundaries:** all conclusions are restricted to the two simulated pipelines `D1` and `D2`; there is no third simulator and no real observational validation. CNN results are a single seed (`42`), while feature-model results are five-seed means. The official challenge scoring metric and test set are not published yet; the challenge context we do have is summarised in [`reports/CHALLENGE_CONTEXT.md`](reports/CHALLENGE_CONTEXT.md).
-- **Next-Phase Mitigation Priorities:**
-  1. Per-image outer-annulus MAD background/noise normalization & color-difference channels.
-  2. TENT-style entropy minimisation and Fourier Domain Adaptation on `CNN-4` (AdaBN was already tested and rejected: `-0.077` `D1_TO_D2`, `-0.015` `D2_TO_D1` AUC).
-  3. Masked self-supervised pretraining across all `199,996` objects (including the `80,947` incomplete-band objects).
-  4. Combine the physics-informed feature stack with domain adaptation and calibration work.
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [`docs/CURRENT_STATUS.md`](docs/CURRENT_STATUS.md) | Current phase, priorities, and caveats |
+| [`docs/EXPERIMENT_LOG.md`](docs/EXPERIMENT_LOG.md) | Chronological experiment log |
+| [`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md) | Project overview |
+| [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) | Master research checklist |
+| [`docs/RESEARCH_QUESTIONS.md`](docs/RESEARCH_QUESTIONS.md) | Research questions RQ1-RQ10 |
+| [`docs/REPOSITORY_GUIDE.md`](docs/REPOSITORY_GUIDE.md) | Repository guide |
+| [`reports/EVIDENCE_SYNTHESIS.md`](reports/EVIDENCE_SYNTHESIS.md) | Evidence mapped to RQ1-RQ10 |
+| [`reports/RESEARCH_PLAN_JAN.md`](reports/RESEARCH_PLAN_JAN.md) | Plan until the January test set |
+| [`reports/CHALLENGE_CONTEXT.md`](reports/CHALLENGE_CONTEXT.md) | Official challenge context |
+| [`reports/README.md`](reports/README.md) | Index of all scientific reports |
+
+## Evaluation Protocol and Claim Boundaries
+
+- Splits are frozen and object-level. No object appears in two splits of one setting.
+- All preprocessing, imputation, thresholds, and feature selection are fitted on training or validation data only. See [`reports/lens_physics_v3/PROTOCOL_AUDIT.md`](reports/lens_physics_v3/PROTOCOL_AUDIT.md).
+- Test splits are balanced (about 50% lenses). Precision-like metrics are therefore reported per assumed prevalence. AUC and recall at a fixed false-positive rate are prevalence-independent.
+- Pixel values are uncalibrated. All brightness and colour statements are relative. No absolute photometry is claimed.
+- All conclusions are restricted to the two simulated pipelines `D1` and `D2`. No third simulator, real observations, or official test set is available locally.
+- CNN results are single-seed. Feature-model results are five-seed means.

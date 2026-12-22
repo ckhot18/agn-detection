@@ -1,5 +1,9 @@
 # AGN Lensing Detection — Repository and Workflow Guide
 
+> **Note.** This document is the original handbook guidance. The current
+> repository layout is documented in [`../README.md`](../README.md). Long-form
+> project documents now live in `docs/`.
+
 # 6. Recommended repository conventions
 
 A practical starting structure is:

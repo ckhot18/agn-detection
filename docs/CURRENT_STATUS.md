@@ -10,7 +10,7 @@
 - Phase 11: Improved 5-Band CNN (`CNN-4`: `0.9601 ± 0.0042` `MIXED` AUC on `raw_v2`).
 - Phase 11D: Domain-Adversarial 5-Band CNN (`DANN`, $\lambda_{\text{grl}}=0.25$) on `raw_v2`.
 - `raw_v3` audit, manifest, HDF5 conversion, splits, E1/CNN baselines, and domain-shift diagnostics (E1 pipeline AUC `0.9600`; CNN-4 embedding `0.9993`).
-- `raw_v3` physics-informed multi-band features (115 features) plus masked extraction for all `80,947` incomplete-band objects, all-object splits, and the lens benchmark/ablations (see [`LENS_PHYSICS_REPORT.md`](reports/lens_physics_v3/LENS_PHYSICS_REPORT.md)):
+- `raw_v3` physics-informed multi-band features (115 features) plus masked extraction for all `80,947` incomplete-band objects, all-object splits, and the lens benchmark/ablations (see [`LENS_PHYSICS_REPORT.md`](../reports/lens_physics_v3/LENS_PHYSICS_REPORT.md)):
   - `MIXED` HistGB AUC: `lens_115` `0.9807` vs E1 `0.9558` (paired `+0.0248`, CI `+0.0227..+0.0267`); `e1_lens_171` `0.9820`.
   - Cross-pipeline HistGB AUC: `lens_115` `0.7446` (`D1_TO_D2`) and `0.8946` (`D2_TO_D1`) vs E1 `0.6384` / `0.6550`.
   - All-object masked experiment: incomplete-band AUC `0.9502 -> 0.9696` (`ALL_MIXED`), `0.7089 -> 0.7249` (`ALL_D1_TO_D2`), `0.8226 -> 0.8821` (`ALL_D2_TO_D1`), at a complete-object cost of at most `0.006` AUC.
@@ -36,14 +36,14 @@
 
 The full plan for the two current objectives (lens finding and a publishable
 paper with the challenge team) is in
-[`reports/RESEARCH_PLAN_JAN.md`](reports/RESEARCH_PLAN_JAN.md).
+[`reports/RESEARCH_PLAN_JAN.md`](../reports/RESEARCH_PLAN_JAN.md).
 
 A full evidence map against RQ1–RQ10, including what is supported vs. still
-open, is in [`reports/EVIDENCE_SYNTHESIS.md`](reports/EVIDENCE_SYNTHESIS.md).
+open, is in [`reports/EVIDENCE_SYNTHESIS.md`](../reports/EVIDENCE_SYNTHESIS.md).
 
 ## Caveats
 - Pixel values are uncalibrated: all brightness/colour statements are relative, never absolute photometry.
 - All conclusions are restricted to the two simulated pipelines `D1` and `D2`; no third simulator or real observations are available.
 - CNN results are a single seed (`42`); feature-model results are five-seed means.
-- The official challenge description is now documented in [`reports/CHALLENGE_CONTEXT.md`](reports/CHALLENGE_CONTEXT.md), but the scoring metric, test set, and submission schema are still unpublished.
+- The official challenge description is now documented in [`reports/CHALLENGE_CONTEXT.md`](../reports/CHALLENGE_CONTEXT.md), but the scoring metric, test set, and submission schema are still unpublished.
 - Cross-pipeline AUC stays well below in-distribution AUC; the models are not deployable across domains yet.

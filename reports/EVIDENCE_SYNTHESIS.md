@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-23
 **Scope:** every experiment committed in this repository, summarised per
-[`RESEARCH_QUESTIONS.md`](../RESEARCH_QUESTIONS.md) (RQ1-RQ10).
+[`docs/RESEARCH_QUESTIONS.md`](../docs/RESEARCH_QUESTIONS.md) (RQ1-RQ10).
 **Status labels:** *supported* (measured, consistent), *partial* (measured with
 important gaps or mixed directions), *not tested* (no experiment yet).
 Numbers are quoted from the saved reports and CSVs; pixel values throughout are

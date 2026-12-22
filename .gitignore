@@ -18,6 +18,10 @@ models/
 submissions/
 reports/logs/
 
+# Regenerable model checkpoints are kept locally; experiment predictions,
+# configurations and reports remain trackable.
+experiments/**/model.joblib
+
 # Local execution traces and incomplete superseded runs. Final versioned
 # experiment artefacts are committed explicitly for reproducibility.
 experiments/**/logs/

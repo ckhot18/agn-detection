@@ -48,3 +48,19 @@
 - **Exp 1 (E1 Pipeline Classifier):** `0.9600` overall, `0.9731` lens-only, `0.9661` non-lens-only
 - **Exp 5 (CNN-4 Embedding Domain Classifier):** `0.9993` overall, `0.9998` lens-only, `0.9993` non-lens-only
 - **Report:** `reports/domain_shift_v3/DOMAIN_SHIFT_REPORT.md`
+
+## 2026-12-22 — `raw_v3` Physics-Informed Multi-Band Features (`lens_115`)
+- **Feature extraction:** `python scripts/extract_lens_features_v3.py` -> `data/processed_v3/lens_features_v3.parquet` (`119,049` objects x `115` features); masked run for the `80,947` incomplete-band objects (`608.46s`, 16 workers) -> `data/processed_v3/lens_features_incomplete_v3.parquet`, provenance in `reports/phase12_physics_features/incomplete_feature_provenance.json` (NaN fraction `0.2176`, 0 astropy fallbacks).
+- **All-object splits:** `python scripts/create_splits_all_v3.py` -> `data/interim_v3/splits_v3_all.json` (`ALL_MIXED` 139,995/29,998/30,003; `ALL_D1_TO_D2` 69,999/14,999/15,001; `ALL_D2_TO_D1` 69,996/14,999/15,002).
+- **Main benchmark:** `python scripts/train_lens_models_v3.py --n-boot 1000` (`2239.1s`) -> `reports/lens_physics_v3/lens_v3_summary.csv`, `lens_v3_results.json`, `paired_bootstrap_deltas.csv`.
+  - `MIXED` HistGB AUC: `e1_56` `0.9558`, `lens_115` `0.9807`, `e1_lens_171` `0.9820`, `lens_physics_core` `0.9794`; paired `lens_115 - e1_56` `+0.0248` (`+0.0227, +0.0267`).
+  - `D1_TO_D2` HistGB AUC: `0.6384` / `0.7446` / `0.7172` / `0.7627`; paired `lens_115 - e1_56` `+0.1061` (`+0.0957, +0.1160`), `lens_physics_core - e1_56` `+0.1242`.
+  - `D2_TO_D1` HistGB AUC: `0.6550` / `0.8946` / `0.8725` / `0.8782`; paired `lens_115 - e1_56` `+0.2396` (`+0.2288, +0.2500`).
+- **All-object masked experiment:** `python scripts/train_lens_incomplete_v3.py --seeds 42 --n-boot 1000` (`520.7s`) -> `reports/lens_physics_v3/all_objects_summary.csv`, `all_objects_paired_bootstrap.csv`, `incomplete_by_n_bands.csv`, `all_objects_results.json`.
+  - `ALL_MIXED`: incomplete AUC `0.9502 -> 0.9696` (`+0.0193`, `+0.0173, +0.0212`); complete `-0.0008`.
+  - `ALL_D1_TO_D2`: incomplete `0.7089 -> 0.7249` (`+0.0160`, `+0.0084, +0.0228`); complete `-0.0058`.
+  - `ALL_D2_TO_D1`: incomplete `0.8226 -> 0.8821` (`+0.0595`, `+0.0533, +0.0659`); complete `+0.0057`.
+- **Analysis:** `python scripts/analyze_lens_v3.py --n-boot-paired 1000` (`588.8s`) -> `reports/lens_physics_v3/analysis/`. HistGB vs CNN-4 paired AUC: `MIXED` `-0.0057` (`lens_115`), `D1_TO_D2` `+0.0342` (`lens_115`) / `+0.0523` (`lens_physics_core`), `D2_TO_D1` `+0.3022` (`lens_115`).
+- **Domain diagnostics:** `python scripts/run_lens_domain_v3.py --n-boot 1000` (`424.4s`). Pipeline-classifier AUC: `e1_56` `0.9598`, `lens_115` `0.9846`, `lens_physics_core` `0.9692`, `e1_lens_171` `0.9863`; lowest group `multi_band_relative` `0.7427`, `multi_peak` `0.8242`.
+- **Report:** `reports/lens_physics_v3/LENS_PHYSICS_REPORT.md`.
+- **Multi-seed robustness:** `python scripts/train_lens_multiseed_v3.py --seeds 42 101 202 303 404 --n-boot 1000` (`423.8s`) -> `reports/lens_physics_v3/multiseed/` (mean ± SD AUC: MIXED `lens_115` `0.9807 ± 0.0002`, `D1_TO_D2` `0.7420 ± 0.0060`, `D2_TO_D1` `0.8965 ± 0.0017`; paired `lens_115 - e1_56` positive in 5/5 seeds in every setting).

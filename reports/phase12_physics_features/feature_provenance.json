@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-22T17:05:37.474906+00:00",
+  "git_commit": "2bf5363c86cff66f5990d2e6c2ef14669963c26c",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0",
+    "torch": "2.6.0+cu124",
+    "h5py": "3.16.0"
+  },
+  "output_parquet": "data\\processed_v3\\lens_features_v3.parquet",
+  "output_size_bytes": 74056475,
+  "total_runtime_seconds": 318.29,
+  "runtime_seconds": 316.07,
+  "n_objects": 119049,
+  "h5_total_objects": 119049,
+  "n_features": 115,
+  "feature_schema_hash": "d7d432096150bf069d19a8ee9b87514e5aceb8bf897636e816cc694984b695ba",
+  "determinism_max_abs_diff": 7.5801911236794695e-06,
+  "manifest_sha256": "66194bbb6635d49d275b9f7e5c7456d4533b567ce6d4fd1586967cda9280353f",
+  "h5_path": "data\\processed_v3\\images_v3.h5",
+  "h5_size_bytes": 4008303631,
+  "metadata_counts": {
+    "D1_L": 29950,
+    "D1_N": 29759,
+    "D2_L": 29648,
+    "D2_N": 29692
+  }
+}

@@ -1,12 +1,28 @@
 # CURRENT STATUS
 
-**Last updated:** 2026-12-20  
-**Current phase:** `raw_v3` Domain-Shift Diagnostics Complete (E1 Pipeline AUC `0.9600`; CNN-4 Embedding AUC `0.9993`)  
-**Latest dataset version:** `raw_v3` (`data/raw/all_data`, `901,298` FITS files / `199,996` objects / `119,049` complete 5-band objects)  
+**Last updated:** 2026-12-22
+**Current phase:** `raw_v3` Physics-Informed Multi-Band Features Complete (`lens_115` HistGB `MIXED` AUC `0.9807`, `D1_TO_D2` `0.7446`, `D2_TO_D1` `0.8946`)
+**Latest dataset version:** `raw_v3` (`data/raw/all_data`, `901,298` FITS files / `199,996` objects / `119,049` complete 5-band objects)
 **Current Git branch:** `main`
 
 ## Completed
 - Phases 1–10: Dataset audit, manifest/splits/EDA, classical baselines, domain-shift diagnostics, feature-group ablation, image interventions, paired bootstrap, and CORAL.
-- Phase 11: Improved 5-Band CNN (`CNN-4`: `0.9601 ± 0.0042` `MIXED` AUC).
-- Phase 11D: Domain-Adversarial 5-Band CNN (`DANN`, $\lambda_{\text{grl}}=0.25$): improves `D2_TO_D1` (`0.5003 -> 0.5849`, significant in 2/3 seeds) while preserving `D1_TO_D2` (`0.6934`).
-- Full `pytest` suite (`32 passed in 28.82s`).
+- Phase 11: Improved 5-Band CNN (`CNN-4`: `0.9601 ± 0.0042` `MIXED` AUC on `raw_v2`).
+- Phase 11D: Domain-Adversarial 5-Band CNN (`DANN`, $\lambda_{\text{grl}}=0.25$) on `raw_v2`.
+- `raw_v3` audit, manifest, HDF5 conversion, splits, E1/CNN baselines, and domain-shift diagnostics (E1 pipeline AUC `0.9600`; CNN-4 embedding `0.9993`).
+- `raw_v3` physics-informed multi-band features (115 features) plus masked extraction for all `80,947` incomplete-band objects, all-object splits, and the lens benchmark/ablations (see [`LENS_PHYSICS_REPORT.md`](reports/lens_physics_v3/LENS_PHYSICS_REPORT.md)):
+  - `MIXED` HistGB AUC: `lens_115` `0.9807` vs E1 `0.9558` (paired `+0.0248`, CI `+0.0227..+0.0267`); `e1_lens_171` `0.9820`.
+  - Cross-pipeline HistGB AUC: `lens_115` `0.7446` (`D1_TO_D2`) and `0.8946` (`D2_TO_D1`) vs E1 `0.6384` / `0.6550`.
+  - All-object masked experiment: incomplete-band AUC `0.9502 -> 0.9696` (`ALL_MIXED`), `0.7089 -> 0.7249` (`ALL_D1_TO_D2`), `0.8226 -> 0.8821` (`ALL_D2_TO_D1`), at a complete-object cost of at most `0.006` AUC.
+  - Pipeline separability remains high (`lens_115` domain AUC `0.9846`), lowest for relative band ratios (`0.7427`) and multi-peak features (`0.8242`).
+  - Five-seed robustness (42/101/202/303/404): `lens_115` HistGB `MIXED` `0.9807 ± 0.0002`, `D1_TO_D2` `0.7420 ± 0.0060`, `D2_TO_D1` `0.8965 ± 0.0017`; paired gain over E1 is positive in 5/5 seeds in every setting.
+
+## Next priorities
+1. Fusion of physics-informed features with domain adaptation/calibration.
+2. Masked self-supervised pretraining across all `199,996` objects.
+3. Test-time adaptation (AdaBN/TENT) and Fourier Domain Adaptation for the CNN.
+
+## Caveats
+- Pixel values are uncalibrated: all brightness/colour statements are relative, never absolute photometry.
+- The official challenge metric and test-set composition were unavailable (`https://agnchallenge.cbpf.br/` unreachable); the frozen repo splits and standard metrics are used instead.
+- Cross-pipeline AUC stays well below in-distribution AUC; the models are not deployable across domains yet.

@@ -28,12 +28,15 @@
     - `D1_L`: `20,050` | `D1_N`: `20,241` | `D2_L`: `20,350` | `D2_N`: `20,306`
   - **Duplicate band files:** `0`
 
-## 2. Stage 2 — FITS Integrity (100,000-File Checkpointed Sample)
+## 2. Stage 2 — FITS Integrity (Complete Dataset: 901,298 Files)
 
-- **Scope:** `100,000` FITS files inspected (checkpoint saved at `reports/dataset_audit_v3/fits_checkpoint.json`; resumable for the remaining `801,298` files via `--stage fits`).
-- **Structure:** `100,000 / 100,000` have `1` Primary HDU, shape `(41, 41)`, dtype `>f8`.
-- **Headers:** `100,000 / 100,000` share `SIMPLE, BITPIX, NAXIS, NAXIS1, NAXIS2, RA_OBJ, DEC_OBJ, XCEN, YCEN, COADDYR, BAND` (`EXTEND` absent in these first `100,000` `D1` files).
-- **Quality:** `0` `BAND` mismatches, `0` NaN, `0` Inf, `0` constant, `0` all-zero, `0` empty, `0` corrupted files.
+- **Scope:** All `901,298` FITS files inspected (`sample_limit: null`; runtime `4729.6s`).
+- **Structure:** `901,298 / 901,298` have `1` Primary HDU, shape `(41, 41)`, dtype `>f8`.
+- **Headers:** `2` distinct header-key groups observed:
+  - Group 1 (`450,877` files): `SIMPLE, BITPIX, NAXIS, NAXIS1, NAXIS2, RA_OBJ, DEC_OBJ, XCEN, YCEN, COADDYR, BAND` (`EXTEND` absent in `450,877` files).
+  - Group 2 (`450,421` files): `SIMPLE, BITPIX, NAXIS, NAXIS1, NAXIS2, EXTEND, RA_OBJ, DEC_OBJ, COADDYR, BAND` (`XCEN` and `YCEN` absent in `450,421` files).
+- **Quality:** `0` `BAND` mismatches, `0` NaN, `0` Inf, `0` constant, `0` all-zero, `0` empty, `0` corrupted files, `0` duplicate band files.
+- **Scope note:** These checks verify FITS structural and pixel-array integrity only; they do not establish external photometric calibration or astrophysical validity.
 
 ## 3. Stage 3 — Cross-Version Comparison (`raw_v3` vs `raw_v2`)
 

@@ -51,13 +51,22 @@ SEED = 42
 
 def feature_group(name: str) -> str:
     """Map an E1 feature name to one of 4 scientific groups."""
-    if any(k in name for k in ("bg_median", "bg_std", "mad", "noise")):
+    if name.endswith(("_background", "_noise_mad")):
         return "background_noise"
-    if any(k in name for k in ("peak", "max", "snr_peak")):
+    if name.endswith("_peak_snr") or name in {
+        "stack_peak_snr",
+        "detected_peak_count",
+        "brightest_peak_snr",
+        "second_peak_snr",
+        "nearest_peak_to_centre_px",
+        "first_peak_pair_distance_px",
+    }:
         return "spatial_peaks"
-    if any(k in name for k in ("ellip", "r_eff", "conc", "asym", "gini")):
+    if name.endswith(("_ellipticity", "_radial_rms", "_centroid_x_offset", "_centroid_y_offset")):
         return "shape_morphology"
-    return "brightness_intensity"
+    if name.endswith(("_positive_sum", "_central_aperture_r2", "_central_aperture_r5")):
+        return "brightness_intensity"
+    raise ValueError(f"Unknown E1 feature name: {name!r}")
 
 
 def bh_fdr(pvals: np.ndarray) -> np.ndarray:

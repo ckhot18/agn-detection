@@ -1,0 +1,735 @@
+{
+  "generated_at": "2026-12-22T17:53:50.787926+00:00",
+  "runtime_seconds": 588.65,
+  "seed": 42,
+  "files_sha256": {
+    "e1_features": "9a63953c84482292aa8c02c9ad601e3f4ee58386ae3ab6ccec5493ddbf48d78b",
+    "lens_features": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947",
+    "splits": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c"
+  },
+  "provenance": {
+    "recorded_at_utc": "2026-12-22T17:53:50.526004+00:00",
+    "git_commit": "2bf5363c86cff66f5990d2e6c2ef14669963c26c",
+    "git_dirty": true,
+    "dirty_warning": "Git working tree is dirty; results may not be reproducible from commit alone.",
+    "script": {
+      "path": "D:\\Research\\agn-detection\\scripts\\analyze_lens_v3.py",
+      "sha256": "3cef933e408259a5f9f6ff660781d84ad835c4e597fad260d51fd1f1e007ea1e"
+    },
+    "source_sha256": {
+      "D:\\Research\\agn-detection\\scripts\\analyze_lens_v3.py": "3cef933e408259a5f9f6ff660781d84ad835c4e597fad260d51fd1f1e007ea1e",
+      "D:\\Research\\agn-detection\\src\\lensed_agn\\lens_datasets.py": "35e088ac08ccb6bc4c6ce2af11d471560f82d2d672744043be5ba816202d1bfa",
+      "D:\\Research\\agn-detection\\src\\lensed_agn\\lens_features.py": "c266cf5ddaed1fd196775a3de47dfbe85f0e8119d93a480d27d5a27325b8d7a1"
+    },
+    "data_sha256": {
+      "data\\processed_v3\\e1_features_v3.parquet": "9a63953c84482292aa8c02c9ad601e3f4ee58386ae3ab6ccec5493ddbf48d78b",
+      "data\\processed_v3\\lens_features_v3.parquet": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947",
+      "data\\interim_v3\\splits_v3.json": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c"
+    },
+    "config": {
+      "settings": [
+        "MIXED",
+        "D1_TO_D2",
+        "D2_TO_D1"
+      ],
+      "n_repeats_group": 10,
+      "n_repeats_feature": 5,
+      "bin_count": 10,
+      "n_boot_paired": 1000
+    },
+    "seeds": {
+      "global": 42
+    },
+    "environment": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "astropy": "8.0.3",
+      "photutils": "3.1.1",
+      "joblib": "1.6.0",
+      "torch": "2.6.0+cu124",
+      "h5py": "3.16.0"
+    }
+  },
+  "group_permutation_importance": [
+    {
+      "setting": "MIXED",
+      "group": "background_noise",
+      "n_features": 10,
+      "base_roc_auc": 0.9806488520256099,
+      "importance_mean": 0.01318054875149124,
+      "importance_std": 0.0005215886302898896,
+      "importance_min": 0.012703058316136384,
+      "importance_max": 0.014144492969397238
+    },
+    {
+      "setting": "MIXED",
+      "group": "brightness",
+      "n_features": 15,
+      "base_roc_auc": 0.9806488520256099,
+      "importance_mean": 0.007416496958369034,
+      "importance_std": 0.0001700341443023412,
+      "importance_min": 0.0069804997848019745,
+      "importance_max": 0.007586488273942926
+    },
+    {
+      "setting": "MIXED",
+      "group": "shape_morphology",
+      "n_features": 70,
+      "base_roc_auc": 0.9806488520256099,
+      "importance_mean": 0.23073641491044466,
+      "importance_std": 0.002878013798018557,
+      "importance_min": 0.22611321900197512,
+      "importance_max": 0.23740288526220799
+    },
+    {
+      "setting": "MIXED",
+      "group": "multi_band_relative",
+      "n_features": 4,
+      "base_roc_auc": 0.9806488520256099,
+      "importance_mean": 0.03345859612085604,
+      "importance_std": 0.0012358154316010435,
+      "importance_min": 0.03167510448689337,
+      "importance_max": 0.0357973913812758
+    },
+    {
+      "setting": "MIXED",
+      "group": "multi_peak",
+      "n_features": 16,
+      "base_roc_auc": 0.9806488520256099,
+      "importance_mean": 0.09254382452216788,
+      "importance_std": 0.0014473255926161603,
+      "importance_min": 0.08958913807364777,
+      "importance_max": 0.0944030838429265
+    },
+    {
+      "setting": "D1_TO_D2",
+      "group": "background_noise",
+      "n_features": 10,
+      "base_roc_auc": 0.744554749105969,
+      "importance_mean": 0.005878148289630569,
+      "importance_std": 0.0006656676181789478,
+      "importance_min": 0.004792798002280718,
+      "importance_max": 0.007077594547622024
+    },
+    {
+      "setting": "D1_TO_D2",
+      "group": "brightness",
+      "n_features": 15,
+      "base_roc_auc": 0.744554749105969,
+      "importance_mean": 0.009497818224988974,
+      "importance_std": 0.0016892812661229615,
+      "importance_min": 0.006988857723879249,
+      "importance_max": 0.012348602258740904
+    },
+    {
+      "setting": "D1_TO_D2",
+      "group": "shape_morphology",
+      "n_features": 70,
+      "base_roc_auc": 0.744554749105969,
+      "importance_mean": 0.10108577428582508,
+      "importance_std": 0.004635710394583424,
+      "importance_min": 0.09385872532328887,
+      "importance_max": 0.11133018820686613
+    },
+    {
+      "setting": "D1_TO_D2",
+      "group": "multi_band_relative",
+      "n_features": 4,
+      "base_roc_auc": 0.744554749105969,
+      "importance_mean": 0.038704054717608974,
+      "importance_std": 0.003024913334235582,
+      "importance_min": 0.035424517368592756,
+      "importance_max": 0.04520262887130799
+    },
+    {
+      "setting": "D1_TO_D2",
+      "group": "multi_peak",
+      "n_features": 16,
+      "base_roc_auc": 0.744554749105969,
+      "importance_mean": 0.1037668327394663,
+      "importance_std": 0.0038293639079241344,
+      "importance_min": 0.09917748333887899,
+      "importance_max": 0.10876711742415679
+    },
+    {
+      "setting": "D2_TO_D1",
+      "group": "background_noise",
+      "n_features": 10,
+      "base_roc_auc": 0.8946125972939187,
+      "importance_mean": 0.0027076168663799026,
+      "importance_std": 0.00035366244212780033,
+      "importance_min": 0.002156879638338216,
+      "importance_max": 0.003119198961028191
+    },
+    {
+      "setting": "D2_TO_D1",
+      "group": "brightness",
+      "n_features": 15,
+      "base_roc_auc": 0.8946125972939187,
+      "importance_mean": 0.0007124333989869558,
+      "importance_std": 0.0007131351238202381,
+      "importance_min": -0.0006139578332522433,
+      "importance_max": 0.001553541670156644
+    },
+    {
+      "setting": "D2_TO_D1",
+      "group": "shape_morphology",
+      "n_features": 70,
+      "base_roc_auc": 0.8946125972939187,
+      "importance_mean": 0.3149553826063163,
+      "importance_std": 0.0030362214107513383,
+      "importance_min": 0.31090871542909837,
+      "importance_max": 0.31975675822286675
+    },
+    {
+      "setting": "D2_TO_D1",
+      "group": "multi_band_relative",
+      "n_features": 4,
+      "base_roc_auc": 0.8946125972939187,
+      "importance_mean": 0.015861461516799947,
+      "importance_std": 0.0016177448410150243,
+      "importance_min": 0.012809252465204701,
+      "importance_max": 0.018335421408212094
+    },
+    {
+      "setting": "D2_TO_D1",
+      "group": "multi_peak",
+      "n_features": 16,
+      "base_roc_auc": 0.8946125972939187,
+      "importance_mean": 0.1226970947240111,
+      "importance_std": 0.003020269974544155,
+      "importance_min": 0.1172516367555424,
+      "importance_max": 0.1266482230024083
+    }
+  ],
+  "paired_deltas_vs_cnn4": [
+    {
+      "setting": "MIXED",
+      "feature_set": "e1_56",
+      "model": "hist_gb",
+      "comparison": "e1_56_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": -0.03054,
+      "ci95_low": -0.03276,
+      "ci95_high": -0.0281,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "e1_56",
+      "model": "hist_gb",
+      "comparison": "e1_56_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": -0.03045,
+      "ci95_low": -0.03272,
+      "ci95_high": -0.02792,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "e1_56",
+      "model": "hist_gb",
+      "comparison": "e1_56_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": -0.22537,
+      "ci95_low": -0.25065,
+      "ci95_high": -0.19774,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "lens_115",
+      "model": "hist_gb",
+      "comparison": "lens_115_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": -0.00573,
+      "ci95_low": -0.00707,
+      "ci95_high": -0.00438,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "lens_115",
+      "model": "hist_gb",
+      "comparison": "lens_115_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": -0.00505,
+      "ci95_low": -0.00645,
+      "ci95_high": -0.00363,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "lens_115",
+      "model": "hist_gb",
+      "comparison": "lens_115_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": -0.03176,
+      "ci95_low": -0.06722,
+      "ci95_high": -0.00536,
+      "fraction_positive": 0.004,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "e1_lens_171",
+      "model": "hist_gb",
+      "comparison": "e1_lens_171_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": -0.00433,
+      "ci95_low": -0.00563,
+      "ci95_high": -0.00298,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "e1_lens_171",
+      "model": "hist_gb",
+      "comparison": "e1_lens_171_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": -0.0038,
+      "ci95_low": -0.0051,
+      "ci95_high": -0.00237,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "e1_lens_171",
+      "model": "hist_gb",
+      "comparison": "e1_lens_171_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": -0.03534,
+      "ci95_low": -0.06331,
+      "ci95_high": -0.00526,
+      "fraction_positive": 0.01,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "lens_physics_core",
+      "model": "hist_gb",
+      "comparison": "lens_physics_core_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": -0.00702,
+      "ci95_low": -0.00848,
+      "ci95_high": -0.00563,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "lens_physics_core",
+      "model": "hist_gb",
+      "comparison": "lens_physics_core_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": -0.00638,
+      "ci95_low": -0.00788,
+      "ci95_high": -0.00486,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "feature_set": "lens_physics_core",
+      "model": "hist_gb",
+      "comparison": "lens_physics_core_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": -0.04731,
+      "ci95_low": -0.0774,
+      "ci95_high": -0.0189,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "e1_56",
+      "model": "hist_gb",
+      "comparison": "e1_56_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": -0.07188,
+      "ci95_low": -0.08225,
+      "ci95_high": -0.06138,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "e1_56",
+      "model": "hist_gb",
+      "comparison": "e1_56_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": -0.06972,
+      "ci95_low": -0.08336,
+      "ci95_high": -0.05584,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "e1_56",
+      "model": "hist_gb",
+      "comparison": "e1_56_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": -0.05238,
+      "ci95_low": -0.07352,
+      "ci95_high": -0.01551,
+      "fraction_positive": 0.002,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "lens_115",
+      "model": "hist_gb",
+      "comparison": "lens_115_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": 0.03424,
+      "ci95_low": 0.02362,
+      "ci95_high": 0.04557,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "lens_115",
+      "model": "hist_gb",
+      "comparison": "lens_115_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": 0.02304,
+      "ci95_low": 0.00984,
+      "ci95_high": 0.03691,
+      "fraction_positive": 0.999,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "lens_115",
+      "model": "hist_gb",
+      "comparison": "lens_115_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": -0.01416,
+      "ci95_low": -0.04047,
+      "ci95_high": 0.02767,
+      "fraction_positive": 0.254,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "e1_lens_171",
+      "model": "hist_gb",
+      "comparison": "e1_lens_171_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": 0.00691,
+      "ci95_low": -0.0034,
+      "ci95_high": 0.01795,
+      "fraction_positive": 0.905,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "e1_lens_171",
+      "model": "hist_gb",
+      "comparison": "e1_lens_171_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": -0.00215,
+      "ci95_low": -0.01549,
+      "ci95_high": 0.01162,
+      "fraction_positive": 0.387,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "e1_lens_171",
+      "model": "hist_gb",
+      "comparison": "e1_lens_171_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": -0.03282,
+      "ci95_low": -0.05823,
+      "ci95_high": 0.01104,
+      "fraction_positive": 0.073,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "lens_physics_core",
+      "model": "hist_gb",
+      "comparison": "lens_physics_core_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": 0.05234,
+      "ci95_low": 0.04179,
+      "ci95_high": 0.06334,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "lens_physics_core",
+      "model": "hist_gb",
+      "comparison": "lens_physics_core_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": 0.04092,
+      "ci95_low": 0.02866,
+      "ci95_high": 0.05498,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "feature_set": "lens_physics_core",
+      "model": "hist_gb",
+      "comparison": "lens_physics_core_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": 0.00877,
+      "ci95_low": -0.01485,
+      "ci95_high": 0.04834,
+      "fraction_positive": 0.804,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "e1_56",
+      "model": "hist_gb",
+      "comparison": "e1_56_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": 0.06257,
+      "ci95_low": 0.05202,
+      "ci95_high": 0.07353,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "e1_56",
+      "model": "hist_gb",
+      "comparison": "e1_56_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": 0.07183,
+      "ci95_low": 0.06024,
+      "ci95_high": 0.08378,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "e1_56",
+      "model": "hist_gb",
+      "comparison": "e1_56_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": 0.01669,
+      "ci95_low": 0.00088,
+      "ci95_high": 0.03183,
+      "fraction_positive": 0.976,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "lens_115",
+      "model": "hist_gb",
+      "comparison": "lens_115_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": 0.30216,
+      "ci95_low": 0.29018,
+      "ci95_high": 0.31494,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "lens_115",
+      "model": "hist_gb",
+      "comparison": "lens_115_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": 0.30877,
+      "ci95_low": 0.29679,
+      "ci95_high": 0.32112,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "lens_115",
+      "model": "hist_gb",
+      "comparison": "lens_115_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": 0.30381,
+      "ci95_low": 0.25795,
+      "ci95_high": 0.34744,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "e1_lens_171",
+      "model": "hist_gb",
+      "comparison": "e1_lens_171_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": 0.28007,
+      "ci95_low": 0.26812,
+      "ci95_high": 0.29273,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "e1_lens_171",
+      "model": "hist_gb",
+      "comparison": "e1_lens_171_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": 0.2768,
+      "ci95_low": 0.26479,
+      "ci95_high": 0.28922,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "e1_lens_171",
+      "model": "hist_gb",
+      "comparison": "e1_lens_171_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": 0.15958,
+      "ci95_low": 0.12708,
+      "ci95_high": 0.19475,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "lens_physics_core",
+      "model": "hist_gb",
+      "comparison": "lens_physics_core_minus_cnn4",
+      "metric": "roc_auc",
+      "estimate": 0.28577,
+      "ci95_low": 0.2736,
+      "ci95_high": 0.29874,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "lens_physics_core",
+      "model": "hist_gb",
+      "comparison": "lens_physics_core_minus_cnn4",
+      "metric": "average_precision",
+      "estimate": 0.29324,
+      "ci95_low": 0.28055,
+      "ci95_high": 0.30612,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "feature_set": "lens_physics_core",
+      "model": "hist_gb",
+      "comparison": "lens_physics_core_minus_cnn4",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": 0.27376,
+      "ci95_low": 0.22701,
+      "ci95_high": 0.31049,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    }
+  ],
+  "top15_feature_importance_MIXED": [
+    {
+      "feature": "r_radial_frac_2",
+      "group": "shape_morphology",
+      "importance_mean": 0.014321545099958666,
+      "importance_std": 0.00044126218041028067
+    },
+    {
+      "feature": "peak_pair_sed_corr",
+      "group": "multi_peak",
+      "importance_mean": 0.011523325308251042,
+      "importance_std": 9.710972805771612e-05
+    },
+    {
+      "feature": "peak_count",
+      "group": "multi_peak",
+      "importance_mean": 0.010931817133470157,
+      "importance_std": 0.00041385384696229326
+    },
+    {
+      "feature": "g_asymmetry",
+      "group": "shape_morphology",
+      "importance_mean": 0.007099904060706086,
+      "importance_std": 0.00015688702465778415
+    },
+    {
+      "feature": "g_centroid_offset_rel",
+      "group": "shape_morphology",
+      "importance_mean": 0.006601064379608168,
+      "importance_std": 0.00014950414036990354
+    },
+    {
+      "feature": "color_ratio_i_z",
+      "group": "multi_band_relative",
+      "importance_mean": 0.0062881436073951805,
+      "importance_std": 0.000286645845027942
+    },
+    {
+      "feature": "color_ratio_z_y",
+      "group": "multi_band_relative",
+      "importance_mean": 0.0059370869094020895,
+      "importance_std": 0.0002149103469995798
+    },
+    {
+      "feature": "y_asymmetry",
+      "group": "shape_morphology",
+      "importance_mean": 0.004924114549344894,
+      "importance_std": 0.00021874984332255335
+    },
+    {
+      "feature": "peak1_dist_center",
+      "group": "multi_peak",
+      "importance_mean": 0.00426038790737997,
+      "importance_std": 0.00017264467433519262
+    },
+    {
+      "feature": "r_radial_frac_4",
+      "group": "shape_morphology",
+      "importance_mean": 0.003255763111187182,
+      "importance_std": 0.00022262411502182116
+    },
+    {
+      "feature": "g_centroid_offset",
+      "group": "shape_morphology",
+      "importance_mean": 0.003052943395415242,
+      "importance_std": 5.641808096520395e-05
+    },
+    {
+      "feature": "color_ratio_g_r",
+      "group": "multi_band_relative",
+      "importance_mean": 0.002962223837165956,
+      "importance_std": 0.00018003842038609677
+    },
+    {
+      "feature": "color_ratio_r_i",
+      "group": "multi_band_relative",
+      "importance_mean": 0.0020820675390657906,
+      "importance_std": 0.00011151892022176223
+    },
+    {
+      "feature": "i_ellipticity",
+      "group": "shape_morphology",
+      "importance_mean": 0.0020432869847057055,
+      "importance_std": 7.767569878147327e-05
+    },
+    {
+      "feature": "g_ellipticity",
+      "group": "shape_morphology",
+      "importance_mean": 0.001911185783235947,
+      "importance_std": 5.612895199717437e-05
+    }
+  ]
+}

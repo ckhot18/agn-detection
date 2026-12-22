@@ -21,6 +21,7 @@ Research repository for detecting gravitationally lensed active galactic nuclei 
 | **`raw_v3`: Audit, Manifest & HDF5** | Complete | `901,298` FITS (`199,996` objects; `119,049` complete 5-band) audited, manifested, and converted to `3.733 GiB` chunked `float32` HDF5 (`PASSED` validation). [`audit_report.md`](reports/dataset_audit_v3/audit_report.md) |
 | **`raw_v3`: Splits & Baselines** | Complete | `119,049` complete objects split `70/15/15`; `CNN-4` reaches **`0.9864`** `MIXED` AUC (`0.7103` `D1_TO_D2`, `0.5925` `D2_TO_D1`); ExtraTrees **`0.9567`** `MIXED`. [`baseline_v3_summary.csv`](reports/baseline_v3/baseline_v3_summary.csv), [`cnn_v3_summary.csv`](reports/cnn_v3/cnn_v3_summary.csv) |
 | **`raw_v3`: Domain-Shift Diagnostics** | Complete | E1 pipeline AUC **`0.9600`** (`0.9731` lens, `0.9661` non-lens); `CNN-4` embedding domain AUC **`0.9993`**. [`DOMAIN_SHIFT_REPORT.md`](reports/domain_shift_v3/DOMAIN_SHIFT_REPORT.md) |
+| **`raw_v3`: Physics-Informed Multi-Band Features** | Complete | `lens_115` HistGB **`0.9807`** `MIXED` AUC (vs `0.9558` E1; paired **`+0.0248`**); cross-pipeline **`0.7446`** `D1_TO_D2` (**`+0.1061`**) and **`0.8946`** `D2_TO_D1` (**`+0.2396`**); masked features raise incomplete-band AUC **`0.9502 -> 0.9696`**. [`LENS_PHYSICS_REPORT.md`](reports/lens_physics_v3/LENS_PHYSICS_REPORT.md) |
 
 ---
 
@@ -72,7 +73,9 @@ python -m pytest -q
 ## Conclusions & Next-Phase Research Directions (`raw_v3`)
 
 - **Scale vs. Domain Invariance:** Scaling from `4,000` (`raw_v2`) to `119,049` complete 5-band objects (`raw_v3`) improves in-distribution `MIXED` ROC-AUC (`0.9864` `CNN-4`, `0.9567` `ExtraTrees`), but **does not resolve simulation-induced domain shift** (`CNN-4` embeddings remain `0.9993` separable by pipeline; cross-pipeline AUC drops to `0.7103` `D1_TO_D2` and `0.5925` `D2_TO_D1`).
+- **Physics-Informed Features:** Calibration-free multi-band features (`lens_115`: normalised shape/morphology, relative band ratios, achromatic multi-peak consistency) beat the historical E1 table on every model and setting: `MIXED` `0.9807` vs `0.9558`, `D1_TO_D2` `0.7446` vs `0.6384`, `D2_TO_D1` `0.8946` vs `0.6550` (HistGB, paired bootstrap CIs exclude zero). Under shift they also beat the five-band CNN (`D2_TO_D1` `+0.302` AUC). Masked features with native `NaN` handling recover most of the loss on the `80,947` incomplete-band objects (`0.9502 -> 0.9696`).
 - **Next-Phase Mitigation Priorities:**
   1. Per-image outer-annulus MAD background/noise normalization & color-difference channels.
   2. Test-time BatchNorm adaptation (AdaBN/TENT) and Fourier Domain Adaptation (FDA) on `CNN-4`.
   3. Masked self-supervised pretraining across all `199,996` objects (including the `80,947` incomplete-band objects).
+  4. Combine the physics-informed feature stack with domain adaptation and calibration work.

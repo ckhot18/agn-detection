@@ -1,0 +1,268 @@
+# Physics-Informed Multi-Band Features for Lensed-AGN Detection under Simulation Domain Shift (`raw_v3`)
+
+**Date:** 2026-12-22
+**Dataset:** `raw_v3` (199,996 objects; 119,049 with all five bands)
+**Protocol:** frozen `splits_v3.json` (complete objects), `splits_v3_all.json` (all objects)
+**Scripts:** [`train_lens_models_v3.py`](../../scripts/train_lens_models_v3.py), [`train_lens_incomplete_v3.py`](../../scripts/train_lens_incomplete_v3.py), [`analyze_lens_v3.py`](../../scripts/analyze_lens_v3.py), [`run_lens_domain_v3.py`](../../scripts/run_lens_domain_v3.py), [`train_lens_multiseed_v3.py`](../../scripts/train_lens_multiseed_v3.py)
+**Machine-readable results:** `lens_v3_summary.csv`, `lens_v3_results.json`, `paired_bootstrap_deltas.csv`, `all_objects_summary.csv`, `analysis/analysis_summary.json`, `lens_domain_diagnostics.json`, `multiseed/multiseed_auc_summary.csv`
+
+All numbers below are measured on held-out test splits and are copied from the
+saved CSV/JSON artifacts.  Pixel values are uncalibrated; every statement about
+flux, colour, or magnitude is relative, never an absolute astrophysical
+measurement.
+
+---
+
+## 1. Research question
+
+Can calibration-free, physically motivated multi-band features detect lensed
+AGN while remaining robust to the strong differences between the two
+simulation pipelines (D1 and D2), and which feature families carry the signal?
+
+Three sub-questions are addressed:
+
+1. **Do the new features help in-distribution (`MIXED`)?**
+2. **Do they transfer across pipelines (`D1_TO_D2`, `D2_TO_D1`) better than the historical E1 features?**
+3. **What is lost when an object is missing some bands, and can masked features recover it?**
+
+## 2. Data and protocol
+
+| Item | Value |
+|---|---|
+| Complete five-band objects | 119,049 |
+| Objects missing ≥1 band | 80,947 (≈10% band missingness, independent/MCAR) |
+| `MIXED` split | train 83,333 / val 17,857 / test 17,859 |
+| `D1_TO_D2` split | train 41,796 / val 8,956 / test 8,902 |
+| `D2_TO_D1` split | train 41,537 / val 8,901 / test 8,957 |
+
+The all-object experiment adds the incomplete objects with the same frozen
+assignments (ALL_MIXED test 30,003 objects, ALL_D1_TO_D2 15,001,
+ALL_D2_TO_D1 15,002).
+
+Every preprocessing step (scaling, imputation, threshold selection) is fit on
+the training split only.  Pipeline identity is used only for stratified
+resampling and evaluation breakdowns; it is never a model input.
+
+## 3. Feature families
+
+| Family | Count | Content |
+|---|---|---|
+| `e1_56` | 56 | Historical E1 table: absolute brightness, background/noise, crude per-band shape |
+| `lens_115` | 115 | New physics-informed table (see below) |
+| `e1_lens_171` | 171 | Concatenation of both |
+| `lens_physics_core` | 90 | Shape/morphology + relative ratios + multi-peak only (excludes background/noise and brightness) |
+
+`lens_115` is composed of:
+
+- **background_noise (10):** per-band outer-annulus median and robust MAD noise.
+- **brightness (15):** per-band peak S/N and summed-flux summaries.
+- **shape_morphology (70):** radial light fractions, half-light radius (absolute
+  and normalised), ellipticity, RMS radius, centroid offset, asymmetry,
+  azimuthal sector concentration — all dimensionless where possible.
+- **multi_band_relative (4):** dimensionless flux ratios between bands
+  (not calibrated colours).
+- **multi_peak (16):** peak count, top-two peak geometry, and per-band
+  flux-ratio consistency of the two peaks.  Achromatic lensing predicts the
+  same image flux ratio in every band, which is invariant to per-band zero
+  points and global magnification.
+
+For incomplete objects the same code is used with an explicit band mask:
+features that need a missing band become `NaN` (never imputed from pixels).
+`combined_masked` lets HistGradientBoosting handle `NaN` natively;
+`complete_only` trains on complete objects only and median-imputes at test time.
+
+## 4. Models and metrics
+
+Classical models: Logistic Regression (standardised), Extra Trees (400 trees),
+HistGradientBoosting.  Reported metrics: ROC-AUC and average precision with 95%
+stratified bootstrap CIs (1000 resamples), recall at 1% and 0.1% FPR, precision
+at 90% recall, balanced accuracy/F1 at the validation-selected F1 threshold,
+Brier score, log loss, and 10-bin ECE.
+
+## 5. Main results on complete objects (`MIXED`, seed 42)
+
+ROC-AUC (95% CI) on the held-out test split:
+
+| Feature set | LogReg | Extra Trees | HistGB |
+|---|---|---|---|
+| `e1_56` | 0.8804 (0.8759–0.8856) | 0.9567 (0.9543–0.9593) | 0.9558 (0.9535–0.9586) |
+| `lens_115` | 0.9326 (0.9291–0.9360) | 0.9771 (0.9755–0.9788) | **0.9807 (0.9792–0.9821)** |
+| `e1_lens_171` | 0.9464 (0.9435–0.9495) | 0.9777 (0.9761–0.9794) | **0.9820 (0.9808–0.9836)** |
+| `lens_physics_core` | 0.9209 | — | 0.9794 (0.9779–0.9808) |
+
+Operational metrics for HistGB:
+
+| Feature set | AP | R@1% FPR | R@0.1% FPR | P@90% recall | BalAcc@val-th | Brier | ECE |
+|---|---|---|---|---|---|---|---|
+| `e1_56` | 0.9559 | 0.5415 | 0.2653 | 0.8699 | 0.8824 | 0.0849 | 0.0287 |
+| `lens_115` | 0.9813 | 0.7351 | 0.5052 | 0.9428 | 0.9260 | 0.0548 | 0.0237 |
+| `e1_lens_171` | 0.9826 | 0.7316 | 0.5109 | 0.9504 | 0.9297 | 0.0526 | 0.0248 |
+| `lens_physics_core` | 0.9800 | 0.7196 | 0.4857 | 0.9381 | 0.9226 | 0.0568 | 0.0243 |
+
+Paired stratified bootstrap deltas (AUC, HistGB): `lens_115 − e1_56`
+**+0.0248 (0.0227, 0.0267)**, `e1_lens_171 − e1_56` **+0.0262 (0.0243, 0.0279)**,
+`lens_115 − e1_lens_171` **−0.0014 (−0.0019, −0.0009)**, and
+`lens_physics_core − e1_56` **+0.0235 (0.0213, 0.0254)**.  Adding the E1 table on
+top of `lens_115` gives only a small but consistent gain.
+
+## 6. Cross-pipeline transfer
+
+| Setting | `e1_56` HistGB | `lens_115` HistGB | `e1_lens_171` HistGB | `lens_physics_core` HistGB |
+|---|---|---|---|---|
+| `D1_TO_D2` | 0.6384 | 0.7446 | 0.7172 | **0.7627 (0.7523–0.7720)** |
+| `D2_TO_D1` | 0.6550 | **0.8946 (0.8873–0.9012)** | 0.8725 | 0.8782 (0.8707–0.8851) |
+
+Paired deltas (AUC, HistGB) relative to `e1_56`:
+
+| Setting | `lens_115` | `e1_lens_171` | `lens_physics_core` |
+|---|---|---|---|
+| `D1_TO_D2` | +0.1061 (0.0957, 0.1160) | +0.0788 (0.0700, 0.0877) | **+0.1242 (0.1146, 0.1345)** |
+| `D2_TO_D1` | **+0.2396 (0.2288, 0.2500)** | +0.2175 (0.2074, 0.2270) | +0.2232 (0.2119, 0.2338) |
+
+Transfer remains far below in-distribution accuracy in both directions, but the
+physics-informed features close a large part of the gap.  In the harder
+`D1_TO_D2` direction the core subset (no absolute brightness/background) is the
+best single family.
+
+Within `MIXED`, per-pipeline AUC shows D2 is harder than D1 for every model:
+`e1_56` HistGB D1 0.9813 / D2 0.9176; `lens_115` HistGB D1 0.9948 / D2 0.9565.
+
+## 7. Feature-group ablations (HistGB test AUC)
+
+| Group | MIXED | D1_TO_D2 | D2_TO_D1 |
+|---|---|---|---|
+| background_noise (10) | 0.7310 | 0.5693 | 0.3827 |
+| brightness (15) | 0.8953 | 0.5554 | 0.7059 |
+| shape_morphology (70) | 0.9628 | 0.6412 | 0.8414 |
+| multi_band_relative (4) | 0.8153 | 0.5584 | 0.7372 |
+| multi_peak (16) | 0.8975 | 0.7480 | 0.7450 |
+| lens_physics_core (90) | 0.9794 | 0.7627 | 0.8782 |
+
+Shape/morphology is the strongest single family in every setting.  Multi-peak
+evidence is the most transfer-stable small family in `D1_TO_D2` (0.7480) and
+background/noise is the least transferable (0.3827 in `D2_TO_D1`, i.e. below
+chance), consistent with the pipelines differing mainly in their noise and
+background models.
+
+## 8. Pipeline separability of the features
+
+A linear pipeline classifier (D1 vs D2) on the `MIXED` test objects:
+
+| Feature set | overall AUC | lens-only AUC | non-lens AUC |
+|---|---|---|---|
+| `e1_56` | 0.9598 | 0.9730 | 0.9661 |
+| `lens_115` | 0.9846 | 0.9940 | 0.9912 |
+| `lens_physics_core` | 0.9692 | 0.9857 | 0.9852 |
+| `e1_lens_171` | 0.9863 | 0.9954 | 0.9917 |
+
+By group (overall AUC): multi_band_relative 0.7427, multi_peak 0.8242,
+background_noise 0.9223, shape_morphology 0.9393, brightness 0.9452.  The
+relative ratios and multi-peak consistency are the least pipeline-separable
+families, which matches their transfer behaviour.
+
+Permutation importance for the pipeline classifier (AUC drop, HistGB on
+`lens_115`) shows that in-domain lens detection is dominated by shape and
+multi-peak information: in `MIXED` shape 0.2307, multi_peak 0.0925,
+multi_band_relative 0.0335, background 0.0132, brightness 0.0074.  In
+`D2_TO_D1` brightness contributes 0.0007 ± 0.0007.
+
+The most important individual features for lens detection (`MIXED`, HistGB)
+are `r_radial_frac_2` (0.0143), `peak_pair_sed_corr` (0.0115), `peak_count`
+(0.0109), `g_asymmetry` (0.0071), `g_centroid_offset_rel` (0.0066), and the
+inter-band ratio features `color_ratio_i_z` (0.0063) and `color_ratio_z_y`
+(0.0059).
+
+## 9. Incomplete-band objects (all 199,996 objects)
+
+| Setting | Variant | all AUC | complete AUC | incomplete AUC |
+|---|---|---|---|---|
+| ALL_MIXED | complete_only | 0.9700 | 0.9806 | 0.9502 |
+| ALL_MIXED | combined_masked | **0.9759** | 0.9798 | **0.9696** |
+| ALL_D1_TO_D2 | complete_only | 0.7297 | 0.7446 | 0.7089 |
+| ALL_D1_TO_D2 | combined_masked | **0.7330** | 0.7387 | **0.7249** |
+| ALL_D2_TO_D1 | complete_only | 0.8660 | 0.8946 | 0.8226 |
+| ALL_D2_TO_D1 | combined_masked | **0.8930** | 0.9003 | **0.8821** |
+
+Paired deltas (`combined_masked − complete_only`):
+
+| Setting | all | complete | incomplete |
+|---|---|---|---|
+| ALL_MIXED | +0.0060 (0.0053, 0.0067) | −0.0008 (−0.0012, −0.0004) | +0.0193 (0.0173, 0.0212) |
+| ALL_D1_TO_D2 | +0.0033 (−0.0002, 0.0070) | −0.0058 (−0.0094, −0.0021) | +0.0160 (0.0084, 0.0228) |
+| ALL_D2_TO_D1 | +0.0270 (0.0243, 0.0301) | +0.0057 (0.0040, 0.0075) | +0.0595 (0.0533, 0.0659) |
+
+Masked features with native `NaN` handling clearly help incomplete objects and
+cost at most 0.006 AUC on complete ones.  Performance degrades gracefully with
+the number of present bands (`ALL_MIXED`, `combined_masked`): 4 bands 0.9723,
+3 bands 0.9605, 2 bands 0.9370 (n = 9,645 / 2,224 / 264).  By pipeline, the
+incomplete-object AUC improves from 0.9762 to 0.9897 on D1 and from 0.9153 to
+0.9373 on D2 (`ALL_MIXED`); `ALL_D2_TO_D1` incomplete D1 test objects improve
+from 0.8226 to 0.8821.
+
+As an integrity check, the complete-object subset here reproduces the main
+benchmark exactly: `lens_115` HistGB `MIXED` 0.9806.
+
+## 10. Comparison with the five-band CNN (CNN-4)
+
+Paired deltas (`HistGB feature model − CNN-4`, seed-42 CNN predictions):
+
+| Setting | `e1_56` | `lens_115` | `e1_lens_171` | `lens_physics_core` |
+|---|---|---|---|---|
+| MIXED | −0.0305 | −0.0057 | −0.0043 | −0.0070 |
+| D1_TO_D2 | −0.0719 | +0.0342 | +0.0069 | **+0.0523** |
+| D2_TO_D1 | +0.0626 | **+0.3022** | +0.2801 | +0.2858 |
+
+The CNN remains best in-distribution (0.9864), where the best feature model is
+0.9820.  Under pipeline shift the feature models are dramatically better than
+the CNN, especially `D2_TO_D1` (+0.30 AUC).  The one non-significant cell is
+`e1_lens_171` in `D1_TO_D2` (+0.0069, CI crosses zero, 90.5% of resamples positive).
+
+## 11. Multi-seed robustness
+
+Five seeds (42, 101, 202, 303, 404) of HistGB per feature set and setting
+(`multiseed_auc_summary.csv`):
+
+| Setting | `e1_56` | `lens_115` | `e1_lens_171` | `lens_physics_core` |
+|---|---|---|---|---|
+| MIXED | 0.9558 ± 0.0002 | 0.9807 ± 0.0002 | **0.9820 ± 0.0001** | 0.9794 ± 0.0001 |
+| D1_TO_D2 | 0.6393 ± 0.0014 | 0.7420 ± 0.0060 | 0.7148 ± 0.0043 | **0.7620 ± 0.0021** |
+| D2_TO_D1 | 0.6722 ± 0.0102 | **0.8965 ± 0.0017** | 0.8714 ± 0.0033 | 0.8799 ± 0.0038 |
+
+(mean ± SD over seeds).  Paired per-seed deltas (`multiseed_delta_summary.csv`):
+
+| Setting | `lens_115 − e1_56` | `lens_physics_core − e1_56` | `lens_physics_core − lens_115` |
+|---|---|---|---|
+| MIXED | +0.0248 ± 0.0004 (5/5) | +0.0235 ± 0.0002 (5/5) | −0.0013 ± 0.0003 (0/5) |
+| D1_TO_D2 | +0.1028 ± 0.0060 (5/5) | **+0.1227 ± 0.0023 (5/5)** | +0.0200 ± 0.0047 (5/5) |
+| D2_TO_D1 | **+0.2243 ± 0.0095 (5/5)** | +0.2077 ± 0.0087 (5/5) | −0.0166 ± 0.0041 (0/5) |
+
+The seed spread is small (≤0.01 AUC) and the direction of every comparison is
+consistent across all five seeds.  Which feature set is best under shift
+depends on the target pipeline: the physics core without absolute brightness
+wins `D1_TO_D2`, while the full `lens_115` wins `D2_TO_D1`.
+
+## 12. Limitations and claim boundaries
+
+- Pixel values are uncalibrated; "brightness", "colour ratio", and "flux" are
+  relative to the cutout's own zero point.  No absolute magnitudes, physical
+  sizes, or calibrated colours are claimed.
+- The official challenge metric and test-set composition were not available
+  (`https://agnchallenge.cbpf.br/` unreachable), so the repo's frozen protocol
+  and standard metrics are used.
+- Cross-pipeline AUC remains low (≈0.73–0.89); these models are not yet
+  deployable across domains.
+- Band missingness in `raw_v3` is simulated as independent (MCAR); real survey
+  missingness may be correlated with brightness and would need re-validation.
+- `combined_masked` is a stronger learner as well as seeing more data; the
+  complete-object delta (−0.0008 in MIXED) bounds the masking cost, but part of
+  the incomplete-object gain is extra training data.
+
+## 13. Reproduce
+
+```powershell
+python scripts/train_lens_models_v3.py --n-boot 1000
+python scripts/train_lens_incomplete_v3.py --seeds 42 --n-boot 1000
+python scripts/analyze_lens_v3.py --n-boot-paired 1000
+python scripts/run_lens_domain_v3.py --n-boot 1000
+python scripts/train_lens_multiseed_v3.py --seeds 42 101 202 303 404 --n-boot 1000
+```

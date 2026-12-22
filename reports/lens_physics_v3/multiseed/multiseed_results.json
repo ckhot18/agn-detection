@@ -1,0 +1,231 @@
+{
+  "generated_at": "2026-12-22T18:04:35.470550+00:00",
+  "runtime_seconds": 423.55,
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "n_boot": 1000,
+  "feature_files": {
+    "e1": {
+      "path": "data\\processed_v3\\e1_features_v3.parquet",
+      "sha256": "9a63953c84482292aa8c02c9ad601e3f4ee58386ae3ab6ccec5493ddbf48d78b"
+    },
+    "lens": {
+      "path": "data\\processed_v3\\lens_features_v3.parquet",
+      "sha256": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947"
+    },
+    "splits": {
+      "path": "data\\interim_v3\\splits_v3.json",
+      "sha256": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c"
+    }
+  },
+  "provenance": {
+    "recorded_at_utc": "2026-12-22T18:04:35.022871+00:00",
+    "git_commit": "2bf5363c86cff66f5990d2e6c2ef14669963c26c",
+    "git_dirty": true,
+    "dirty_warning": "Git working tree is dirty; results may not be reproducible from commit alone.",
+    "script": {
+      "path": "D:\\Research\\agn-detection\\scripts\\train_lens_multiseed_v3.py",
+      "sha256": "03ab28aaec24e5a65f95650325ad9e753edf19c835b70193b18be7c01f8c6ab9"
+    },
+    "source_sha256": {
+      "D:\\Research\\agn-detection\\src\\lensed_agn\\lens_features.py": "c266cf5ddaed1fd196775a3de47dfbe85f0e8119d93a480d27d5a27325b8d7a1",
+      "D:\\Research\\agn-detection\\src\\lensed_agn\\lens_evaluation.py": "e4bdfbbf03d454508f849421a5a427229fbb0307dbfc78b751a26ab1f16cb68c",
+      "D:\\Research\\agn-detection\\scripts\\train_lens_multiseed_v3.py": "03ab28aaec24e5a65f95650325ad9e753edf19c835b70193b18be7c01f8c6ab9",
+      "D:\\Research\\agn-detection\\scripts\\train_baselines_v2.py": "6d738611ac76374d24030066f65424a1af14e8d80ba69f83b86580f3b602ba35"
+    },
+    "data_sha256": {
+      "data\\processed_v3\\e1_features_v3.parquet": "9a63953c84482292aa8c02c9ad601e3f4ee58386ae3ab6ccec5493ddbf48d78b",
+      "data\\processed_v3\\lens_features_v3.parquet": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947",
+      "data\\interim_v3\\splits_v3.json": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c"
+    },
+    "config": {
+      "settings": [
+        "MIXED",
+        "D1_TO_D2",
+        "D2_TO_D1"
+      ],
+      "feature_sets": [
+        "e1_56",
+        "lens_115",
+        "e1_lens_171",
+        "lens_physics_core"
+      ],
+      "model": "hist_gb",
+      "n_boot": 1000
+    },
+    "seeds": {
+      "global": 42,
+      "run_seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ]
+    },
+    "environment": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "astropy": "8.0.3",
+      "photutils": "3.1.1",
+      "joblib": "1.6.0",
+      "torch": "2.6.0+cu124",
+      "h5py": "3.16.0"
+    }
+  },
+  "delta_summary": [
+    {
+      "setting": "D1_TO_D2",
+      "reference": "e1_56",
+      "candidate": "e1_lens_171",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": 0.07554899999999998,
+      "sd_delta": 0.005480416954940553,
+      "min_delta": 0.06643399999999999,
+      "max_delta": 0.08042799999999994,
+      "fraction_positive": 1.0
+    },
+    {
+      "setting": "D1_TO_D2",
+      "reference": "e1_56",
+      "candidate": "lens_115",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": 0.1027602,
+      "sd_delta": 0.006047158812202642,
+      "min_delta": 0.09230899999999997,
+      "max_delta": 0.10642399999999996,
+      "fraction_positive": 1.0
+    },
+    {
+      "setting": "D1_TO_D2",
+      "reference": "e1_56",
+      "candidate": "lens_physics_core",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": 0.12273880000000001,
+      "sd_delta": 0.00228891321373263,
+      "min_delta": 0.11936800000000003,
+      "max_delta": 0.12462899999999999,
+      "fraction_positive": 1.0
+    },
+    {
+      "setting": "D1_TO_D2",
+      "reference": "lens_115",
+      "candidate": "lens_physics_core",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": 0.019978600000000023,
+      "sd_delta": 0.004656249220134165,
+      "min_delta": 0.01508200000000004,
+      "max_delta": 0.027059000000000055,
+      "fraction_positive": 1.0
+    },
+    {
+      "setting": "D2_TO_D1",
+      "reference": "e1_56",
+      "candidate": "e1_lens_171",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": 0.1991872,
+      "sd_delta": 0.010295979831953853,
+      "min_delta": 0.193616,
+      "max_delta": 0.21750100000000006,
+      "fraction_positive": 1.0
+    },
+    {
+      "setting": "D2_TO_D1",
+      "reference": "e1_56",
+      "candidate": "lens_115",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": 0.2242924,
+      "sd_delta": 0.009515653146263816,
+      "min_delta": 0.21557099999999996,
+      "max_delta": 0.23959200000000003,
+      "fraction_positive": 1.0
+    },
+    {
+      "setting": "D2_TO_D1",
+      "reference": "e1_56",
+      "candidate": "lens_physics_core",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": 0.20773640000000002,
+      "sd_delta": 0.008679236590852962,
+      "min_delta": 0.20255099999999993,
+      "max_delta": 0.2231970000000001,
+      "fraction_positive": 1.0
+    },
+    {
+      "setting": "D2_TO_D1",
+      "reference": "lens_115",
+      "candidate": "lens_physics_core",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": -0.016555999999999994,
+      "sd_delta": 0.004051332805386378,
+      "min_delta": -0.02254199999999995,
+      "max_delta": -0.01114599999999999,
+      "fraction_positive": 0.0
+    },
+    {
+      "setting": "MIXED",
+      "reference": "e1_56",
+      "candidate": "e1_lens_171",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": 0.026121600000000033,
+      "sd_delta": 0.00030084680486918325,
+      "min_delta": 0.02563700000000002,
+      "max_delta": 0.02646599999999999,
+      "fraction_positive": 1.0
+    },
+    {
+      "setting": "MIXED",
+      "reference": "e1_56",
+      "candidate": "lens_115",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": 0.0248248,
+      "sd_delta": 0.00037661080706742796,
+      "min_delta": 0.024468000000000045,
+      "max_delta": 0.025421999999999945,
+      "fraction_positive": 1.0
+    },
+    {
+      "setting": "MIXED",
+      "reference": "e1_56",
+      "candidate": "lens_physics_core",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": 0.02354900000000002,
+      "sd_delta": 0.00023913908087135462,
+      "min_delta": 0.023201000000000027,
+      "max_delta": 0.02380899999999997,
+      "fraction_positive": 1.0
+    },
+    {
+      "setting": "MIXED",
+      "reference": "lens_115",
+      "candidate": "lens_physics_core",
+      "metric": "test_roc_auc",
+      "n_seeds": 5,
+      "mean_delta": -0.0012757999999999825,
+      "sd_delta": 0.0002953585956088243,
+      "min_delta": -0.0016129999999999756,
+      "max_delta": -0.0008079999999999199,
+      "fraction_positive": 0.0
+    }
+  ]
+}

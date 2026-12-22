@@ -1,0 +1,10 @@
+setting,comparison,metric,estimate,ci95_low,ci95_high,fraction_positive,n_boot
+MIXED,background_subtracted_minus_none,roc_auc,-0.00559,-0.00636,-0.00484,0.0,1000
+MIXED,background_subtracted_minus_none,average_precision,-0.00566,-0.00649,-0.00486,0.0,1000
+MIXED,background_subtracted_minus_none,recall_at_fpr_1pct,-0.05861,-0.0783,-0.03601,0.0,1000
+D1_TO_D2,background_subtracted_minus_none,roc_auc,0.00437,0.00315,0.00551,1.0,1000
+D1_TO_D2,background_subtracted_minus_none,average_precision,0.00542,0.00352,0.0072,1.0,1000
+D1_TO_D2,background_subtracted_minus_none,recall_at_fpr_1pct,0.0045,-0.00697,0.01821,0.78,1000
+D2_TO_D1,background_subtracted_minus_none,roc_auc,-0.00219,-0.00272,-0.00172,0.0,1000
+D2_TO_D1,background_subtracted_minus_none,average_precision,-0.00146,-0.00204,-0.00097,0.0,1000
+D2_TO_D1,background_subtracted_minus_none,recall_at_fpr_1pct,-0.00824,-0.02026,0.01602,0.564,1000

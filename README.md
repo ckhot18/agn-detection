@@ -4,7 +4,9 @@ Research repository for detecting gravitationally lensed active galactic nuclei 
 
 ---
 
-## Project Status (`raw_v2` Revised Dataset)
+## Project Status (all phases)
+
+`raw_v3` is the active dataset (it is the challenge training data: `199,996` simsets, `D1` = SLSim, `D2` = SIMCT); `raw_v2` results are kept as history. No third pipeline or real observations are available, so every transfer conclusion is restricted to D1/D2.
 
 | Phase | Status | Key Findings & Report |
 |---|---|---|
@@ -75,8 +77,9 @@ python -m pytest -q
 - **Scale vs. Domain Invariance:** Scaling from `4,000` (`raw_v2`) to `119,049` complete 5-band objects (`raw_v3`) improves in-distribution `MIXED` ROC-AUC (`0.9864` `CNN-4`, `0.9567` `ExtraTrees`), but **does not resolve simulation-induced domain shift** (`CNN-4` embeddings remain `0.9993` separable by pipeline; cross-pipeline AUC drops to `0.7103` `D1_TO_D2` and `0.5925` `D2_TO_D1`).
 - **Physics-Informed Features:** Calibration-free multi-band features (`lens_115`: normalised shape/morphology, relative band ratios, achromatic multi-peak consistency) beat the historical E1 table on every model and setting: `MIXED` `0.9807` vs `0.9558`, `D1_TO_D2` `0.7446` vs `0.6384`, `D2_TO_D1` `0.8946` vs `0.6550` (HistGB, paired bootstrap CIs exclude zero). Under shift they also beat the five-band CNN (`D2_TO_D1` `+0.302` AUC). Masked features with native `NaN` handling recover most of the loss on the `80,947` incomplete-band objects (`0.9502 -> 0.9696`).
 - **Cross-phase synthesis:** [`reports/EVIDENCE_SYNTHESIS.md`](reports/EVIDENCE_SYNTHESIS.md) maps every committed experiment onto RQ1–RQ10 with supported/partial/not-tested status, and lists the open questions for the next phase.
+- **Claim boundaries:** all conclusions are restricted to the two simulated pipelines `D1` and `D2`; there is no third simulator and no real observational validation. CNN results are a single seed (`42`), while feature-model results are five-seed means. The official challenge scoring metric and test set are not published yet; the challenge context we do have is summarised in [`reports/CHALLENGE_CONTEXT.md`](reports/CHALLENGE_CONTEXT.md).
 - **Next-Phase Mitigation Priorities:**
   1. Per-image outer-annulus MAD background/noise normalization & color-difference channels.
-  2. Test-time BatchNorm adaptation (AdaBN/TENT) and Fourier Domain Adaptation (FDA) on `CNN-4`.
+  2. TENT-style entropy minimisation and Fourier Domain Adaptation on `CNN-4` (AdaBN was already tested and rejected: `-0.077` `D1_TO_D2`, `-0.015` `D2_TO_D1` AUC).
   3. Masked self-supervised pretraining across all `199,996` objects (including the `80,947` incomplete-band objects).
   4. Combine the physics-informed feature stack with domain adaptation and calibration work.

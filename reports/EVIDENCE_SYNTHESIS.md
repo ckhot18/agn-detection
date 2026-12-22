@@ -126,14 +126,21 @@ prefers the full set. There is no single best subset for both directions.
 
 ## RQ7 - Can controlled interventions test the suspected mechanisms?
 
-**Status: partial (done on `raw_v2`, not repeated on `raw_v3`).**
+**Status: partial (run on `raw_v2` and, for background removal, on `raw_v3`).**
 
 The `raw_v2` image-intervention and paired-bootstrap phases found that
 background/noise normalization reduces pipeline separability (0.994 → 0.975)
 with asymmetric transfer effects (`D2_TO_D1` +0.057, `D1_TO_D2` -0.068,
-significant in the paired bootstrap). This supports a nuisance role for
-background/noise, while showing that the fix is direction-dependent. Equivalent
-controlled interventions on `raw_v3` remain open.
+significant in the paired bootstrap).
+
+On `raw_v3`, subtracting each band's outer-annulus median from the test images
+of the frozen `lens_115` HistGB model changes test AUC by **−0.0056** (`MIXED`),
+**+0.0044** (`D1_TO_D2`) and **−0.0022** (`D2_TO_D1`), all paired-significant but
+small (`reports/lens_physics_v3/interventions/`).  The model does not collapse
+without the sky level, so background alone is not the dominant driver of the
+transfer gap; the direction-dependent sign agrees with the `raw_v2` conclusion.
+Interventions on noise level, PSF/blur, and brightness scale for `raw_v3`
+remain open.
 
 ## RQ8 - Which mitigation methods improve generalisation?
 

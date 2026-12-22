@@ -376,14 +376,42 @@ the very high pipeline separability of the CNN embeddings: matching first-order
 BN statistics is not enough when the target representations differ this much.
 A negative result, reported as such.
 
-## 16. Limitations and claim boundaries
+## 16. Controlled background intervention (`raw_v3`)
+
+Frozen `lens_115` HistGB; test images are transformed per band by subtracting
+the outer-annulus median (`r >= 16 px`, the same annulus the feature extractor
+uses) while the central morphology is untouched
+(`interventions/intervention_summary.csv`).
+
+| Setting | Intervention | AUC | AP | R@1% FPR | Brier | ECE |
+|---|---|---|---|---|---|---|
+| MIXED | none (control) | **0.9806** | **0.9813** | **0.7355** | **0.0548** | **0.0236** |
+| MIXED | background subtracted | 0.9750 | 0.9757 | 0.6769 | 0.0673 | 0.0475 |
+| D1_TO_D2 | none | 0.7446 | 0.7478 | 0.1178 | **0.2403** | **0.1708** |
+| D1_TO_D2 | background subtracted | **0.7489** | **0.7532** | **0.1223** | 0.2470 | 0.1880 |
+| D2_TO_D1 | none | **0.8948** | **0.9048** | **0.3456** | **0.1324** | **0.0555** |
+| D2_TO_D1 | background subtracted | 0.8926 | 0.9033 | 0.3374 | 0.1339 | 0.0597 |
+
+Paired AUC deltas (background subtracted − none): `MIXED` **−0.0056**
+(−0.0064, −0.0048), `D1_TO_D2` **+0.0044** (0.0032, 0.0055), `D2_TO_D1`
+**−0.0022** (−0.0027, −0.0017).  The control reproduces the benchmark exactly
+for `MIXED` and to `2e-4` for `D2_TO_D1` (HDF5 vs FITS round-off).
+
+The effects are small: the model does not collapse when the sky level is
+removed, so background alone is not the dominant driver of the transfer gap.
+The sign is again direction-dependent (slightly positive in the hardest
+`D1_TO_D2` direction, negative elsewhere), consistent with the asymmetry seen
+in the ablations and the `raw_v2` intervention phases.
+
+## 17. Limitations and claim boundaries
 
 - Pixel values are uncalibrated; "brightness", "colour ratio", and "flux" are
   relative to the cutout's own zero point.  No absolute magnitudes, physical
   sizes, or calibrated colours are claimed.
-- The official challenge metric and test-set composition were not available
-  (`https://agnchallenge.cbpf.br/` unreachable), so the repo's frozen protocol
-  and standard metrics are used.
+- The official challenge metric and test-set composition are still unpublished;
+  the available challenge context is summarised in
+  [`reports/CHALLENGE_CONTEXT.md`](../CHALLENGE_CONTEXT.md), and the repo's
+  frozen protocol and standard metrics are used in the meantime.
 - Cross-pipeline AUC remains low (≈0.73–0.89); these models are not yet
   deployable across domains.
 - Band missingness in `raw_v3` is simulated as independent (MCAR); real survey
@@ -399,7 +427,7 @@ A negative result, reported as such.
 - The classic pipeline-report limitations of `raw_v3` (two simulators, no real
   observations) bound every transfer conclusion.
 
-## 17. Reproduce
+## 18. Reproduce
 
 ```powershell
 python scripts/train_lens_models_v3.py --n-boot 1000
@@ -411,4 +439,5 @@ python scripts/ensemble_lens_cnn_v3.py --n-boot 1000
 python scripts/calibrate_lens_v3.py
 python scripts/select_robust_features_v3.py
 python scripts/adapt_cnn_v3.py --n-boot 1000
+python scripts/run_image_interventions_v3.py --n-boot 1000
 ```

@@ -20,16 +20,20 @@
   - Calibration transfer: source-validation Platt/isotonic fixes in-distribution ECE (`0.0237 -> 0.0051`) but does not transfer across pipelines (ECE `0.1709 -> 0.1862` in `D1_TO_D2`; `0.0554 -> 0.0673` in `D2_TO_D1`), so post-hoc calibration is not a substitute for domain adaptation.
   - Domain-robust feature selection (stability `2*|AUC-0.5|*(1-KS)` fit on MIXED train only) beats random subsets of the same size under shift (`+0.087` AUC at `k=10` in `D2_TO_D1`) but not the full 115-feature model except marginally in `D1_TO_D2` (`0.7493` vs `0.7446` at `k=20`), and is slightly worse than random in-distribution.
   - AdaBN test-time adaptation of the CNN does not rescue cross-pipeline performance: neutral in `MIXED` (`+0.0001` AUC), significantly harmful in `D1_TO_D2` (`-0.0772`, CI `-0.0834..-0.0713`) and `D2_TO_D1` (`-0.0147`, CI `-0.0185..-0.0106`).
+  - Controlled background intervention on the frozen feature model: subtracting each band's outer-annulus median changes AUC by `-0.0056` (`MIXED`), `+0.0044` (`D1_TO_D2`), `-0.0022` (`D2_TO_D1`) - significant but small, so background alone does not explain the transfer gap.
 
 ## Next priorities
-1. Fusion of physics-informed features with domain adaptation/calibration.
+1. Shift-aware fusion of physics-informed features with the CNN (fixed equal weights were unsafe in `D2_TO_D1`).
 2. Masked self-supervised pretraining across all `199,996` objects.
-3. Test-time adaptation (AdaBN/TENT) and Fourier Domain Adaptation for the CNN.
+3. TENT-style entropy minimisation and Fourier Domain Adaptation for the CNN (AdaBN was tested and rejected).
+4. Multi-seed CNN retraining, which needs several GPU-hours and was not run in this phase.
 
 A full evidence map against RQ1–RQ10, including what is supported vs. still
 open, is in [`reports/EVIDENCE_SYNTHESIS.md`](reports/EVIDENCE_SYNTHESIS.md).
 
 ## Caveats
 - Pixel values are uncalibrated: all brightness/colour statements are relative, never absolute photometry.
-- The official challenge metric and test-set composition were unavailable (`https://agnchallenge.cbpf.br/` unreachable); the frozen repo splits and standard metrics are used instead.
+- All conclusions are restricted to the two simulated pipelines `D1` and `D2`; no third simulator or real observations are available.
+- CNN results are a single seed (`42`); feature-model results are five-seed means.
+- The official challenge description is now documented in [`reports/CHALLENGE_CONTEXT.md`](reports/CHALLENGE_CONTEXT.md), but the scoring metric, test set, and submission schema are still unpublished.
 - Cross-pipeline AUC stays well below in-distribution AUC; the models are not deployable across domains yet.

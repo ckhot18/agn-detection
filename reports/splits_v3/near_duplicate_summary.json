@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-12-22T21:21:48.613864+00:00",
+  "runtime_seconds": 141.58,
+  "n_complete": 119049,
+  "candidate_threshold": 0.99,
+  "high_pass_threshold": 0.9,
+  "n_candidate_pairs": 267229,
+  "n_accepted_pairs": 267209,
+  "n_objects_in_groups": 13305,
+  "n_groups": 860,
+  "group_size_counts": {
+    "2": 520,
+    "3": 132,
+    "4": 84,
+    "5": 34,
+    "6": 23,
+    "7": 14,
+    "10": 10,
+    "8": 10,
+    "9": 4,
+    "13": 4,
+    "11": 4,
+    "19": 3,
+    "22": 3,
+    "18": 2,
+    "16": 2,
+    "12": 2,
+    "10361": 1,
+    "43": 1,
+    "26": 1,
+    "39": 1,
+    "25": 1,
+    "28": 1,
+    "17": 1,
+    "47": 1,
+    "14": 1
+  },
+  "pipeline_composition": {
+    "D1|D1": 265280,
+    "D1|D2": 1740,
+    "D2|D2": 189
+  },
+  "n_cross_pipeline_pairs": 1740,
+  "n_cross_class_pairs": 6885,
+  "provenance": {
+    "recorded_at_utc": "2026-12-22T21:21:48.738702+00:00",
+    "git_commit": "d0f321bc380507fdc302c8d93424382334505d86",
+    "git_dirty": true,
+    "dirty_warning": "Git working tree is dirty; results may not be reproducible from commit alone.",
+    "script": {
+      "path": "D:\\Research\\agn-detection\\scripts\\find_near_duplicates_v3.py",
+      "sha256": "e0941ba187a02196355e9ff5de01b99de99be8f753ca65014f84036e6581dbcb"
+    },
+    "source_sha256": {
+      "D:\\Research\\agn-detection\\scripts\\find_near_duplicates_v3.py": "e0941ba187a02196355e9ff5de01b99de99be8f753ca65014f84036e6581dbcb"
+    },
+    "data_sha256": {
+      "data\\processed_v3\\images_v3.h5": "3ac37cd471e7e036bb2f11a027bf361c7f591c7b6b440c86ada9efee64dd3dcb",
+      "data\\interim_v3\\manifest_v3.parquet": "66194bbb6635d49d275b9f7e5c7456d4533b567ce6d4fd1586967cda9280353f"
+    },
+    "config": {
+      "candidate_threshold": 0.99,
+      "high_pass_threshold": 0.9,
+      "chunk_rows": 2000,
+      "band": "g"
+    },
+    "seeds": {
+      "global": 42
+    },
+    "environment": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "astropy": "8.0.3",
+      "photutils": "3.1.1",
+      "joblib": "1.6.0",
+      "torch": "2.6.0+cu124",
+      "h5py": "3.16.0"
+    }
+  }
+}

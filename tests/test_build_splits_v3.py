@@ -5,7 +5,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from scripts.create_splits_v3 import build_splits_v3_dict
+from scripts.create_splits_v3 import build_grouped_splits_v3_dict, build_splits_v3_dict
 
 
 def _make_manifest(n_per_stratum: int = 20, include_incomplete: bool = True) -> pd.DataFrame:
@@ -69,3 +69,25 @@ def test_splits_v3_invalid_manifests_raise() -> None:
     none_complete["is_complete_5band"] = False
     with pytest.raises(ValueError, match="No complete 5-band objects"):
         build_splits_v3_dict(none_complete)
+
+def test_grouped_splits_v3_keep_groups_together() -> None:
+    """Grouped mode never places one leakage group in two partitions."""
+    df = _make_manifest(n_per_stratum=20, include_incomplete=False)
+    df["label"] = df["class_code"].eq("L").astype(int)
+    df["leakage_group_id"] = df["object_id"]
+    # Force a cross-stratum duplicate group (D1_L and D2_N rows).
+    df.loc[1, "leakage_group_id"] = df.loc[0, "leakage_group_id"]
+    df.loc[61, "leakage_group_id"] = df.loc[0, "leakage_group_id"]
+
+    grouped = build_grouped_splits_v3_dict(df, seed=42)
+    assert grouped["grouping"] == "leakage_group_id"
+    assert grouped["complete_5band_objects"] == len(df)
+    for name, cfg in grouped["settings"].items():
+        all_ids = cfg["train"] + cfg["val"] + cfg["test"]
+        assert len(all_ids) == len(set(all_ids))
+        partition = {oid: part for part in ("train", "val", "test") for oid in cfg[part]}
+        subset = df[df["object_id"].isin(partition)].copy()
+        subset["partition"] = subset["object_id"].map(partition)
+        spans = subset.groupby("leakage_group_id")["partition"].nunique()
+        assert (spans <= 1).all(), f"Group spans partitions in {name}"
+    assert all(oid.startswith("D2_") for oid in grouped["settings"]["D1_TO_D2"]["test"])

@@ -18,12 +18,19 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import sys
 import time
 from typing import Any
 
 from astropy.io import fits
 import numpy as np
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from lensed_agn.leakage import attach_leakage_groups  # noqa: E402
 
 from scripts.inspect_raw_v3 import (
     BAND_BIT,
@@ -45,6 +52,7 @@ def build_manifest_and_audits(
     project_root: Path,
     v2_manifest_path: Path | None = None,
     verify_headers: bool = False,
+    duplicate_groups_path: Path | None = None,
 ) -> dict[str, Any]:
     """Scan raw_dir and build manifest_v3, file_audit_v3, and Tasks B/C reports.
 
@@ -55,6 +63,9 @@ def build_manifest_and_audits(
         project_root: Repository root for portable relative paths.
         v2_manifest_path: Optional path to manifest_v2.parquet for Task C comparison.
         verify_headers: If True, open every FITS header to verify BAND, RA_OBJ, DEC_OBJ.
+        duplicate_groups_path: Optional CSV with ``object_id`` and
+            ``leakage_group_id`` columns (near-duplicate groups).  When given,
+            ``leakage_group_id`` is replaced by the duplicate-aware grouping.
 
     Returns:
         Summary dictionary with counts and output paths.
@@ -189,6 +200,11 @@ def build_manifest_and_audits(
         )
 
     manifest_df = pd.DataFrame(manifest_rows)
+    leakage_group_source = "object_id"
+    if duplicate_groups_path is not None and duplicate_groups_path.exists():
+        groups_df = pd.read_csv(duplicate_groups_path)
+        manifest_df = attach_leakage_groups(manifest_df, groups_df)
+        leakage_group_source = f"duplicate_groups:{duplicate_groups_path}"
     file_audit_df = pd.DataFrame(file_rows)
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -306,6 +322,7 @@ def build_manifest_and_audits(
         "manifest_parquet": str(manifest_parquet),
         "manifest_csv": str(manifest_csv),
         "file_audit_parquet": str(file_audit_parquet),
+        "leakage_group_source": leakage_group_source,
         "cross_version_summary": cross_report,
     }
 
@@ -324,6 +341,12 @@ def main() -> None:
         action="store_true",
         help="Open every FITS header to verify BAND, RA_OBJ, DEC_OBJ (slower).",
     )
+    parser.add_argument(
+        "--duplicate-groups",
+        type=Path,
+        default=None,
+        help="Optional CSV (object_id, leakage_group_id) to make leakage_group_id duplicate-aware.",
+    )
     args = parser.parse_args()
 
     summary = build_manifest_and_audits(
@@ -333,6 +356,7 @@ def main() -> None:
         project_root=Path.cwd(),
         v2_manifest_path=args.v2_manifest,
         verify_headers=args.verify_headers,
+        duplicate_groups_path=args.duplicate_groups,
     )
     print(json.dumps(summary, indent=2))
 

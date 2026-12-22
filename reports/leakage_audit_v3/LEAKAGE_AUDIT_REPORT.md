@@ -101,15 +101,43 @@ sample, independent of ID structure.
   the complete set.
 - The similarity is a continuum, not a bimodal duplicate/no-duplicate split:
   among pairs with raw correlation 0.95-0.98 the high-pass correlation has a
-  median of 0.87.  Grouping everything above a loose threshold would merge
-  much of the dataset, so only strict duplicates (raw >= 0.99 and high-pass
-  >= 0.9) are defensible as a grouping unit.
+  median of 0.87.  A full scan of all complete objects (see section 6a) confirms
+  that this cannot be reduced to a small set of duplicates.
 
-**Implication:** the numeric-ID scheme is not the leakage channel, but a small
-fraction of objects are near-duplicates that object-level splits can separate.
-A duplicate-aware grouping stage is the appropriate correction.  The broader
-partial similarity is a property of the simulation family and limits how
-independent any split can be; it is documented rather than "fixed".
+## 6a. Full near-duplicate scan (supersedes the sample estimate)
+
+A full `g`-band scan of all 119,049 complete objects
+([`scripts/find_near_duplicates_v3.py`](../../scripts/find_near_duplicates_v3.py),
+`reports/splits_v3/`) found **267,209 pairs** with raw correlation >= 0.99 and
+high-pass correlation >= 0.9, involving **13,305 objects (11.2%)** in 860
+connected components.  The component sizes are heavy-tailed at every threshold:
+
+| Threshold | Pairs | Objects | Groups | Largest group |
+|---|---|---|---|---|
+| 0.990 | 267,209 | 13,305 | 860 | 10,361 |
+| 0.995 | 74,676 | 6,698 | 819 | 4,129 |
+| 0.999 | 3,157 | 1,343 | 212 | 498 |
+| 0.9995 | 759 | 614 | 143 | 105 |
+| 0.9999 | 19 | 37 | 18 | 3 |
+
+There is no threshold that yields clean small duplicate pairs.  The giant
+component is a chaining artefact of a continuous similarity graph, and most
+pairs are `D1`-`D1` (265,280 vs 1,740 `D1`-`D2` and 189 `D2`-`D2`).
+
+**Decision:** the near-duplicate relationship is not a usable grouping unit.
+No split can make these objects independent without collapsing the dataset, and
+any threshold would be arbitrary.  The existing object-level splits are
+retained.  The grouping implementation (`src/lensed_agn/leakage.py`,
+`create_splits_v3.py --group-column`, `build_manifest_v3.py
+--duplicate-groups`, `regroup_splits_v3.py`) is tested and available if a
+defensible group definition appears (for example official cutout metadata).
+The pervasive similarity is recorded as a limitation: in-distribution scores
+measure performance within this simulation family, not on independent fields.
+See [`reports/splits_v3/GROUPING_DECISION.md`](../splits_v3/GROUPING_DECISION.md).
+
+**Implication:** the numeric-ID scheme is not the leakage channel, but the
+simulation family itself is highly self-similar.  This limits how much any
+object-level split can claim about independent-field generalisation.
 
 ## 7. Reproduce
 

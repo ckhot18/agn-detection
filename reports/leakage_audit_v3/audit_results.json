@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-22T21:07:25.724689+00:00",
-  "runtime_seconds": 7.07,
+  "generated_at": "2026-12-22T21:27:33.958812+00:00",
+  "runtime_seconds": 14.22,
   "seed": 42,
   "provenance": {
-    "recorded_at_utc": "2026-12-22T21:07:25.596650+00:00",
-    "git_commit": "2e2a0aff93de2128b969ae69cb172580b8287fb5",
+    "recorded_at_utc": "2026-12-22T21:27:33.769274+00:00",
+    "git_commit": "d0f321bc380507fdc302c8d93424382334505d86",
     "git_dirty": true,
     "dirty_warning": "Git working tree is dirty; results may not be reproducible from commit alone.",
     "script": {
       "path": "D:\\Research\\agn-detection\\scripts\\audit_cutout_pairing_v3.py",
-      "sha256": "0860d3dfaecf53875d5b98da6ce10b87edf2630c594829e99d343cab72750fff"
+      "sha256": "0acb9eae589b5a9f642168110d0df28d6ace48314692863f6ca26fc01a4d4a95"
     },
     "source_sha256": {
-      "D:\\Research\\agn-detection\\scripts\\audit_cutout_pairing_v3.py": "0860d3dfaecf53875d5b98da6ce10b87edf2630c594829e99d343cab72750fff"
+      "D:\\Research\\agn-detection\\scripts\\audit_cutout_pairing_v3.py": "0acb9eae589b5a9f642168110d0df28d6ace48314692863f6ca26fc01a4d4a95"
     },
     "data_sha256": {
       "data\\interim_v3\\manifest_v3.parquet": "66194bbb6635d49d275b9f7e5c7456d4533b567ce6d4fd1586967cda9280353f",
@@ -326,7 +326,6 @@
       "D1_TO_D2": 1,
       "D2_TO_D1": 0
     },
-    "pair_rate_extrapolated_to_complete": 6e-06,
-    "n_pairs_expected_in_complete_set": 298
+    "pair_rate_extrapolated_to_complete": 6e-06
   }
 }

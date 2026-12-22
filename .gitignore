@@ -22,6 +22,9 @@ reports/logs/
 # configurations and reports remain trackable.
 experiments/**/model.joblib
 
+# Large regenerable intermediate tables (run the producing script to rebuild).
+reports/splits_v3/near_duplicate_pairs.csv
+
 # Local execution traces and incomplete superseded runs. Final versioned
 # experiment artefacts are committed explicitly for reproducibility.
 experiments/**/logs/

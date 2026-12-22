@@ -11,9 +11,16 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import sys
 from typing import Any
 
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from lensed_agn.leakage import build_grouped_settings  # noqa: E402
 
 from scripts.create_splits_v2 import split_stratum, summarize_and_validate_splits
 
@@ -105,6 +112,41 @@ def build_splits_v3_dict(manifest_df: pd.DataFrame, seed: int = DEFAULT_SEED) ->
     }
 
 
+def build_grouped_splits_v3_dict(
+    manifest_df: pd.DataFrame, seed: int = DEFAULT_SEED
+) -> dict[str, Any]:
+    """Create splits that keep every ``leakage_group_id`` in one partition.
+
+    This is the duplicate-aware counterpart of :func:`build_splits_v3_dict`.
+    The manifest must already carry a meaningful ``leakage_group_id`` (for
+    example produced by ``build_manifest_v3.py --duplicate-groups``).
+
+    Args:
+        manifest_df: Object-level manifest with ``leakage_group_id``.
+        seed: Deterministic random seed.
+
+    Returns:
+        JSON-serializable dictionary with the grouped ``MIXED``,
+        ``D1_TO_D2``, and ``D2_TO_D1`` settings plus per-setting details.
+    """
+    if "leakage_group_id" not in manifest_df.columns:
+        raise ValueError("Manifest is missing leakage_group_id")
+    complete_df = manifest_df[manifest_df["is_complete_5band"] == True].copy()  # noqa: E712
+    if complete_df.empty:
+        raise ValueError("No complete 5-band objects found")
+    settings, details = build_grouped_settings(complete_df, seed=seed)
+    return {
+        "dataset_version": "raw_v3",
+        "seed": seed,
+        "grouping": "leakage_group_id",
+        "total_manifest_objects": int(len(manifest_df)),
+        "complete_5band_objects": int(len(complete_df)),
+        "split_ratios": {"train": 0.70, "val": 0.15, "test": 0.15},
+        "settings": settings,
+        "details": details,
+    }
+
+
 def main() -> None:
     """CLI entry point to create and validate data/interim_v3/splits_v3.json."""
     parser = argparse.ArgumentParser(description="Create fixed object-level v3 splits.")
@@ -120,17 +162,32 @@ def main() -> None:
         default=Path("data/interim_v3/splits_v3.json"),
         help="Output path for splits_v3.json.",
     )
+    parser.add_argument(
+        "--group-column",
+        type=str,
+        default=None,
+        help="If set (e.g. leakage_group_id), build duplicate-aware grouped splits.",
+    )
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED, help="Deterministic seed.")
     args = parser.parse_args()
 
     manifest_df = pd.read_parquet(args.manifest)
-    splits_data = build_splits_v3_dict(manifest_df, seed=args.seed)
+    if args.group_column is not None:
+        if args.group_column not in manifest_df.columns:
+            raise ValueError(f"Manifest has no column {args.group_column!r}")
+        manifest_df = manifest_df.rename(columns={args.group_column: "leakage_group_id"})
+        splits_data = build_grouped_splits_v3_dict(manifest_df, seed=args.seed)
+    else:
+        splits_data = build_splits_v3_dict(manifest_df, seed=args.seed)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(splits_data, indent=2), encoding="utf-8")
 
     print(f"Saved validated v3 splits to {args.output} (seed={args.seed})")
-    print(json.dumps(splits_data["counts_summary"], indent=2))
+    if "counts_summary" in splits_data:
+        print(json.dumps(splits_data["counts_summary"], indent=2))
+    else:
+        print(json.dumps({name: {p: len(v[p]) for p in ("train", "val", "test")} for name, v in splits_data["settings"].items()}, indent=2))
 
 
 if __name__ == "__main__":

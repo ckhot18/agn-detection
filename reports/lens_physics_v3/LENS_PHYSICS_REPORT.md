@@ -127,6 +127,14 @@ best single family.
 Within `MIXED`, per-pipeline AUC shows D2 is harder than D1 for every model:
 `e1_56` HistGB D1 0.9813 / D2 0.9176; `lens_115` HistGB D1 0.9948 / D2 0.9565.
 
+**Operating-point portability.** At the validation-selected F1 threshold, the
+`lens_115` HistGB model has a 4.2% false-positive rate on `MIXED` D1
+non-lenses but 11.0% on D2 non-lenses; when trained on D1 and applied to D2 the
+target false-positive rate rises to 47.5% (true-positive rate 80.5%).  In the
+other direction the target D1 false-positive rate is 23.4% (true-positive rate
+86.1%).  A single probability threshold therefore does not transfer between
+pipelines, even though ranking quality does (`operating_points_by_stratum.csv`).
+
 ## 7. Feature-group ablations (HistGB test AUC)
 
 | Group | MIXED | D1_TO_D2 | D2_TO_D1 |
@@ -300,7 +308,40 @@ source-fitted Platt/isotonic makes both Brier and ECE slightly worse, because
 the target distortion is not the source distortion.  Post-hoc calibration is
 therefore not a substitute for domain adaptation here.
 
-## 14. Limitations and claim boundaries
+## 14. Domain-robust feature selection
+
+A stability score `2*|AUC-0.5|*(1-KS)` was computed for every feature on the
+**MIXED training split only** (univariate lens AUC and D1-vs-D2 KS), and the
+top-`k` features were retrained and evaluated on all settings
+(`robust_selection/robust_selection_summary.csv`).  The control is the mean of
+three random subsets of the same size.
+
+| Setting | k | Selected AUC | Random AUC (mean ± SD) | Full `lens_115` |
+|---|---|---|---|---|
+| MIXED | 10 | 0.9253 | 0.9267 ± 0.0241 | **0.9806** |
+| MIXED | 20 | 0.9529 | 0.9548 ± 0.0056 | **0.9806** |
+| MIXED | 40 | 0.9639 | 0.9720 ± 0.0016 | **0.9806** |
+| MIXED | 80 | 0.9758 | 0.9788 ± 0.0003 | **0.9806** |
+| D1_TO_D2 | 10 | 0.6990 | 0.6522 ± 0.0979 | 0.7446 |
+| D1_TO_D2 | 20 | **0.7493** | 0.6906 ± 0.0464 | 0.7446 |
+| D1_TO_D2 | 40 | 0.7354 | 0.7299 ± 0.0086 | 0.7446 |
+| D1_TO_D2 | 80 | 0.7290 | 0.7377 ± 0.0014 | 0.7446 |
+| D2_TO_D1 | 10 | 0.8639 | 0.7769 ± 0.0969 | **0.8946** |
+| D2_TO_D1 | 20 | 0.8726 | 0.8214 ± 0.0276 | **0.8946** |
+| D2_TO_D1 | 40 | 0.8596 | 0.8795 ± 0.0036 | **0.8946** |
+| D2_TO_D1 | 80 | 0.8644 | 0.8893 ± 0.0125 | **0.8946** |
+
+The score identifies transfer-friendly features at small `k` (it beats the
+random control by up to 0.087 AUC under shift), but it never beats using all
+115 features except marginally in `D1_TO_D2` at `k = 20`.  In-distribution it
+is slightly *worse* than random subsets at every `k`, so the score trades
+discriminative power for pipeline invariance rather than improving both.  The
+top-ranked features are per-band asymmetry, second radial light fractions,
+relative half-light radii, `peak_pair_sed_corr`, and log flux ratios; the
+bottom-ranked include ellipticity, third radial fractions, and per-band noise,
+which are either weakly discriminative or strongly pipeline-dependent.
+
+## 15. Limitations and claim boundaries
 
 - Pixel values are uncalibrated; "brightness", "colour ratio", and "flux" are
   relative to the cutout's own zero point.  No absolute magnitudes, physical
@@ -316,7 +357,7 @@ therefore not a substitute for domain adaptation here.
   complete-object delta (−0.0008 in MIXED) bounds the masking cost, but part of
   the incomplete-object gain is extra training data.
 
-## 15. Reproduce
+## 16. Reproduce
 
 ```powershell
 python scripts/train_lens_models_v3.py --n-boot 1000
@@ -326,4 +367,5 @@ python scripts/run_lens_domain_v3.py --n-boot 1000
 python scripts/train_lens_multiseed_v3.py --seeds 42 101 202 303 404 --n-boot 1000
 python scripts/ensemble_lens_cnn_v3.py --n-boot 1000
 python scripts/calibrate_lens_v3.py
+python scripts/select_robust_features_v3.py
 ```

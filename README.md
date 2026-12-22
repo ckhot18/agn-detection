@@ -74,6 +74,7 @@ python -m pytest -q
 
 - **Scale vs. Domain Invariance:** Scaling from `4,000` (`raw_v2`) to `119,049` complete 5-band objects (`raw_v3`) improves in-distribution `MIXED` ROC-AUC (`0.9864` `CNN-4`, `0.9567` `ExtraTrees`), but **does not resolve simulation-induced domain shift** (`CNN-4` embeddings remain `0.9993` separable by pipeline; cross-pipeline AUC drops to `0.7103` `D1_TO_D2` and `0.5925` `D2_TO_D1`).
 - **Physics-Informed Features:** Calibration-free multi-band features (`lens_115`: normalised shape/morphology, relative band ratios, achromatic multi-peak consistency) beat the historical E1 table on every model and setting: `MIXED` `0.9807` vs `0.9558`, `D1_TO_D2` `0.7446` vs `0.6384`, `D2_TO_D1` `0.8946` vs `0.6550` (HistGB, paired bootstrap CIs exclude zero). Under shift they also beat the five-band CNN (`D2_TO_D1` `+0.302` AUC). Masked features with native `NaN` handling recover most of the loss on the `80,947` incomplete-band objects (`0.9502 -> 0.9696`).
+- **Cross-phase synthesis:** [`reports/EVIDENCE_SYNTHESIS.md`](reports/EVIDENCE_SYNTHESIS.md) maps every committed experiment onto RQ1–RQ10 with supported/partial/not-tested status, and lists the open questions for the next phase.
 - **Next-Phase Mitigation Priorities:**
   1. Per-image outer-annulus MAD background/noise normalization & color-difference channels.
   2. Test-time BatchNorm adaptation (AdaBN/TENT) and Fourier Domain Adaptation (FDA) on `CNN-4`.

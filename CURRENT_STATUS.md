@@ -26,6 +26,9 @@
 2. Masked self-supervised pretraining across all `199,996` objects.
 3. Test-time adaptation (AdaBN/TENT) and Fourier Domain Adaptation for the CNN.
 
+A full evidence map against RQ1–RQ10, including what is supported vs. still
+open, is in [`reports/EVIDENCE_SYNTHESIS.md`](reports/EVIDENCE_SYNTHESIS.md).
+
 ## Caveats
 - Pixel values are uncalibrated: all brightness/colour statements are relative, never absolute photometry.
 - The official challenge metric and test-set composition were unavailable (`https://agnchallenge.cbpf.br/` unreachable); the frozen repo splits and standard metrics are used instead.

@@ -48,8 +48,8 @@ agn-detection/
 ├── AGENT_INSTRUCTIONS.md      # Coding, documentation, and scientific guardrails
 ├── RESEARCH_QUESTIONS.md      # Primary & supporting research questions (RQ1–RQ10)
 ├── src/lensed_agn/            # Core reusable Python package (features, FITS I/O, CNN)
-├── scripts/                   # Reproducible v2 pipeline scripts (Phases 1–9)
-├── tests/                     # Automated unit & integration tests (27 passed)
+├── scripts/                   # Reproducible pipeline scripts (v2 and v3 phases)
+├── tests/                     # Automated unit & integration tests (96 passed)
 ├── notebooks/                 # Exploratory notebooks
 ├── data/                      # Gitignored raw, interim, and processed data
 ├── experiments/               # Versioned experiment configs, predictions, metrics, plots

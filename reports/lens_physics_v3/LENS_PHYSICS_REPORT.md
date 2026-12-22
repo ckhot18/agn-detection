@@ -241,7 +241,38 @@ consistent across all five seeds.  Which feature set is best under shift
 depends on the target pipeline: the physics core without absolute brightness
 wins `D1_TO_D2`, while the full `lens_115` wins `D2_TO_D1`.
 
-## 12. Limitations and claim boundaries
+## 12. Fusing the CNN and the physics-informed features
+
+Rank-average fusion, `w * rank(lens_115 HistGB) + (1-w) * rank(CNN-4)` with
+`w = 0.5` (`ensemble/ensemble_summary.csv`, `ensemble_paired_deltas.csv`,
+`ensemble_weight_sweep.csv`).  Fused scores are ranks, not probabilities, so
+only rank-based metrics (AUC, AP, recall@FPR) are interpreted for them.
+
+| Setting | CNN-4 AUC | `lens_115` AUC | Fusion AUC | Fusion − CNN | Fusion − features |
+|---|---|---|---|---|---|
+| MIXED | 0.9864 | 0.9806 | **0.9902** | +0.0038 (0.0032, 0.0046) | +0.0096 (0.0087, 0.0104) |
+| D1_TO_D2 | 0.7103 | 0.7446 | **0.7583** | +0.0480 (0.0426, 0.0537) | +0.0137 (0.0081, 0.0195) |
+| D2_TO_D1 | 0.5925 | **0.8946** | 0.8049 | +0.2124 (0.2053, 0.2195) | −0.0897 (−0.0965, −0.0833) |
+
+The weight sweep shows the fusion is only as good as its weakest member under
+shift:
+
+| `w` (feature weight) | MIXED | D1_TO_D2 | D2_TO_D1 |
+|---|---|---|---|
+| 0.0 (CNN only) | 0.9864 | 0.7103 | 0.5925 |
+| 0.4 | **0.9905** | 0.7526 | 0.7596 |
+| 0.5 | 0.9902 | 0.7583 | 0.8049 |
+| 0.6 | 0.9895 | **0.7607** | 0.8426 |
+| 0.8 | 0.9864 | 0.7566 | 0.8831 |
+| 1.0 (features only) | 0.9806 | 0.7446 | **0.8946** |
+
+Equal-weight fusion is the best of both worlds in-distribution and in
+`D1_TO_D2`, where both members still carry signal.  In `D2_TO_D1` the CNN is
+near chance (0.5925) and every unit of weight given to it hurts; the optimal
+weight is 1.0.  A deployment would therefore need a shift-aware weighting
+rule, not a fixed blend.
+
+## 13. Limitations and claim boundaries
 
 - Pixel values are uncalibrated; "brightness", "colour ratio", and "flux" are
   relative to the cutout's own zero point.  No absolute magnitudes, physical
@@ -257,7 +288,7 @@ wins `D1_TO_D2`, while the full `lens_115` wins `D2_TO_D1`.
   complete-object delta (−0.0008 in MIXED) bounds the masking cost, but part of
   the incomplete-object gain is extra training data.
 
-## 13. Reproduce
+## 14. Reproduce
 
 ```powershell
 python scripts/train_lens_models_v3.py --n-boot 1000
@@ -265,4 +296,5 @@ python scripts/train_lens_incomplete_v3.py --seeds 42 --n-boot 1000
 python scripts/analyze_lens_v3.py --n-boot-paired 1000
 python scripts/run_lens_domain_v3.py --n-boot 1000
 python scripts/train_lens_multiseed_v3.py --seeds 42 101 202 303 404 --n-boot 1000
+python scripts/ensemble_lens_cnn_v3.py --n-boot 1000
 ```

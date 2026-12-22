@@ -16,6 +16,7 @@
   - All-object masked experiment: incomplete-band AUC `0.9502 -> 0.9696` (`ALL_MIXED`), `0.7089 -> 0.7249` (`ALL_D1_TO_D2`), `0.8226 -> 0.8821` (`ALL_D2_TO_D1`), at a complete-object cost of at most `0.006` AUC.
   - Pipeline separability remains high (`lens_115` domain AUC `0.9846`), lowest for relative band ratios (`0.7427`) and multi-peak features (`0.8242`).
   - Five-seed robustness (42/101/202/303/404): `lens_115` HistGB `MIXED` `0.9807 ± 0.0002`, `D1_TO_D2` `0.7420 ± 0.0060`, `D2_TO_D1` `0.8965 ± 0.0017`; paired gain over E1 is positive in 5/5 seeds in every setting.
+  - CNN + feature rank fusion (`w=0.5`): `MIXED` `0.9902` (`+0.0038` vs CNN, `+0.0096` vs features), `D1_TO_D2` `0.7583` (`+0.0480` / `+0.0137`), but `D2_TO_D1` `0.8049` is worse than features alone (`-0.0897`) because the CNN collapses there (`0.5925`), so a fixed blend is not a safe default.
 
 ## Next priorities
 1. Fusion of physics-informed features with domain adaptation/calibration.

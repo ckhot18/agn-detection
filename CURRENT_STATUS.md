@@ -28,10 +28,15 @@
   - External validation (`EXTERNAL_VALIDATION.md`): blocked - no official test release, third simulator, or real data; conclusions stay restricted to `D1`/`D2`.
 
 ## Next priorities
-1. Shift-aware fusion of physics-informed features with the CNN (fixed equal weights were unsafe in `D2_TO_D1`).
-2. Masked self-supervised pretraining across all `199,996` objects.
-3. TENT-style entropy minimisation and Fourier Domain Adaptation for the CNN (AdaBN was tested and rejected).
-4. Multi-seed CNN retraining, which needs several GPU-hours and was not run in this phase.
+1. Resolve the cutout-level leakage question (lens/non-lens simsets of one cutout share a simulation ID) and re-validate on grouped splits.
+2. Shift-aware fusion of physics-informed features with the CNN (fixed equal weights were unsafe in `D2_TO_D1`).
+3. Masked self-supervised pretraining across all `199,996` objects.
+4. TENT-style entropy minimisation and Fourier Domain Adaptation for the CNN (AdaBN was tested and rejected).
+5. Multi-seed CNN retraining, which needs several GPU-hours and was not run in this phase.
+
+The full plan for the two current objectives (lens finding and a publishable
+paper with the challenge team) is in
+[`reports/RESEARCH_PLAN_JAN.md`](reports/RESEARCH_PLAN_JAN.md).
 
 A full evidence map against RQ1–RQ10, including what is supported vs. still
 open, is in [`reports/EVIDENCE_SYNTHESIS.md`](reports/EVIDENCE_SYNTHESIS.md).

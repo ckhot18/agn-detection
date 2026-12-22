@@ -1,0 +1,3 @@
+object_a,object_b,pipeline_a,pipeline_b,class_a,class_b,corr,corr_high_pass,same_numeric_id,MIXED_partition_a,MIXED_partition_b,MIXED_cross_split,D1_TO_D2_partition_a,D1_TO_D2_partition_b,D1_TO_D2_cross_split,D2_TO_D1_partition_a,D2_TO_D1_partition_b,D2_TO_D1_cross_split
+D1_L00034140,D1_L00026524,D1,D1,L,L,0.9945,0.9707,False,train,test,True,train,,False,,test,False
+D1_N00036699,D1_N00049968,D1,D1,N,N,0.9927,0.9803,False,train,val,True,train,val,True,,,False

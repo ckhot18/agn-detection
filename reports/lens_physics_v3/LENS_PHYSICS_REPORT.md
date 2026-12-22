@@ -341,7 +341,42 @@ relative half-light radii, `peak_pair_sed_corr`, and log flux ratios; the
 bottom-ranked include ellipticity, third radial fractions, and per-band noise,
 which are either weakly discriminative or strongly pipeline-dependent.
 
-## 15. Limitations and claim boundaries
+## 15. Test-time BatchNorm adaptation (AdaBN) of the CNN
+
+AdaBN re-estimates the CNN's BatchNorm statistics on unlabeled target images
+without changing weights.  `adabn_target` adapts on the target test images
+(transductive, no labels); `adabn_source` is a control that adapts on source
+validation images instead (`adabn/adabn_summary.csv`).
+
+| Setting | Arm | AUC | AP | R@1% FPR | Brier | ECE |
+|---|---|---|---|---|---|---|
+| MIXED | source | 0.9864 | 0.9864 | 0.7669 | 0.0464 | 0.0213 |
+| MIXED | AdaBN target | 0.9865 | 0.9865 | 0.7712 | 0.0460 | 0.0179 |
+| MIXED | AdaBN source (control) | 0.9864 | 0.9864 | 0.7684 | 0.0461 | 0.0179 |
+| D1_TO_D2 | source | **0.7103** | **0.7248** | **0.1320** | **0.2811** | 0.2385 |
+| D1_TO_D2 | AdaBN target | 0.6331 | 0.6607 | 0.0884 | 0.3288 | 0.2892 |
+| D1_TO_D2 | AdaBN source (control) | 0.6779 | 0.6945 | 0.0915 | 0.3156 | 0.2876 |
+| D2_TO_D1 | source | **0.5925** | **0.5958** | **0.0418** | **0.3356** | **0.2901** |
+| D2_TO_D1 | AdaBN target | 0.5778 | 0.5785 | 0.0387 | 0.3573 | 0.3235 |
+| D2_TO_D1 | AdaBN source (control) | 0.5853 | 0.5890 | 0.0401 | 0.3479 | 0.3063 |
+
+Paired bootstrap AUC deltas (`adabn/adabn_paired_deltas.csv`):
+
+| Setting | AdaBN target − source | AdaBN target − AdaBN source |
+|---|---|---|
+| MIXED | +0.0001 (−0.0001, 0.0003) | +0.0001 (0.0000, 0.0001) |
+| D1_TO_D2 | **−0.0772 (−0.0834, −0.0713)** | −0.0448 (−0.0496, −0.0401) |
+| D2_TO_D1 | **−0.0147 (−0.0185, −0.0106)** | −0.0076 (−0.0117, −0.0033) |
+
+AdaBN does not rescue the CNN under pipeline shift: it is neutral
+in-distribution and significantly harmful on the other pipeline, and adapting
+on target images is worse than the source-adaptation control in `D1_TO_D2`.
+This is consistent with the earlier mitigation results (CORAL, DANN) and with
+the very high pipeline separability of the CNN embeddings: matching first-order
+BN statistics is not enough when the target representations differ this much.
+A negative result, reported as such.
+
+## 16. Limitations and claim boundaries
 
 - Pixel values are uncalibrated; "brightness", "colour ratio", and "flux" are
   relative to the cutout's own zero point.  No absolute magnitudes, physical
@@ -357,7 +392,7 @@ which are either weakly discriminative or strongly pipeline-dependent.
   complete-object delta (−0.0008 in MIXED) bounds the masking cost, but part of
   the incomplete-object gain is extra training data.
 
-## 16. Reproduce
+## 17. Reproduce
 
 ```powershell
 python scripts/train_lens_models_v3.py --n-boot 1000
@@ -368,4 +403,5 @@ python scripts/train_lens_multiseed_v3.py --seeds 42 101 202 303 404 --n-boot 10
 python scripts/ensemble_lens_cnn_v3.py --n-boot 1000
 python scripts/calibrate_lens_v3.py
 python scripts/select_robust_features_v3.py
+python scripts/adapt_cnn_v3.py --n-boot 1000
 ```

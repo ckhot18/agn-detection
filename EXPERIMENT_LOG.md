@@ -75,7 +75,31 @@
 - **`reports/CHALLENGE_CONTEXT.md`:** new summary of the official challenge description (data, labels, pipelines, contaminants, test set, submission, co-authorship) and the open questions (metric, prevalence, pipeline mix, incomplete-band test simsets, doubles/quads scoring).
 - **Not done in this window:** multi-seed CNN retraining (needs several GPU-hours); recorded as a planned item instead.
 
-## 2026-12-23 - `raw_v3` Controlled Background Intervention (`run_image_interventions_v3.py`)
-- **Command:** `python scripts/run_image_interventions_v3.py --n-boot 1000` (`175.2s`) -> `reports/lens_physics_v3/interventions/`.
-- **Design:** frozen `lens_115` HistGB; per-band outer-annulus median (`r >= 16 px`) subtracted from test images; `none` control reproduces the benchmark AUC (`MIXED` `0.9806` exactly, `D2_TO_D1` `0.8948` vs `0.8946` from HDF5/FITS round-off).
-- **Results:** AUC `MIXED` `0.9806 -> 0.9750`, `D1_TO_D2` `0.7446 -> 0.7489`, `D2_TO_D1` `0.8948 -> 0.8926`; paired deltas `-0.0056` (`-0.0064, -0.0048`), `+0.0044` (`0.0032, 0.0055`), `-0.0022` (`-0.0027, -0.0017`). Significant but small: sky removal does not close the transfer gap, and the sign is direction-dependent.
+## 2026-12-23 - `raw_v3` Controlled Image Interventions (`run_image_interventions_v3.py`)
+- **Command:** `python scripts/run_image_interventions_v3.py --n-boot 1000` (`1289.1s`) -> `reports/lens_physics_v3/interventions/`.
+- **Design:** frozen `lens_115` HistGB; one image property changed at a time on the test images (control `none`, outer-annulus background subtraction, background + noise normalisation, Gaussian blur σ=1 px, brightness ×0.5, upward noise matching to the per-band median noise of the complete sample). `none` reproduces the benchmark (`MIXED` `0.9806` exactly; `D2_TO_D1` `0.8948` vs `0.8946` from HDF5/FITS round-off).
+- **AUC by arm (MIXED / D1_TO_D2 / D2_TO_D1):** none `0.9806`/`0.7446`/`0.8948`; background subtracted `0.9750`/`0.7489`/`0.8926`; background+noise normalised `0.8966`/`0.7038`/`0.8269`; blurred `0.9718`/`0.7527`/`0.8693`; brightness ×0.5 `0.9742`/`0.7094`/`0.8985`; noise matched `0.9802`/`0.7419`/`0.8946`.
+- **Paired delta notes:** background+noise normalisation is the most harmful (`-0.084`/`-0.041`/`-0.068`; it also rescales flux, a stated confound); blur helps `D1_TO_D2` (`+0.008`) but hurts `D2_TO_D1` (`-0.026`); brightness scaling is direction-dependent; noise matching is ~neutral (`D2_TO_D1` CI crosses zero). No single-property intervention closes the transfer gap.
+
+## 2026-12-23 - Priority 1: Definitive Results & Protocol Audit
+- **New scripts:** `scripts/assemble_definitive_results_v3.py` (with tests), plus per-arm bootstrap CIs now saved by `ensemble_lens_cnn_v3.py`.
+- **Definitive table:** `reports/lens_physics_v3/definitive/DEFINITIVE_RESULTS.md` (+ `definitive_results.csv`). Feature models: five-seed mean ± SD and 95% t-interval; CNN and fusion: seed-42 AUC with stratified bootstrap CI. E.g. `MIXED`: physics full `0.9807 ± 0.0002` (0.9804-0.9810), E1+physics `0.9820 ± 0.0001`, CNN `0.9864` (0.9851-0.9876), fusion `0.9902` (0.9893-0.9912); `D1_TO_D2`: physics core `0.7620 ± 0.0021`; `D2_TO_D1`: physics full `0.8965 ± 0.0017`.
+- **Protocol audit:** `reports/lens_physics_v3/PROTOCOL_AUDIT.md` - zero train/val/test overlap in every setting, class balance 0.4996-0.5016, object-level splits preserved, and a step-by-step table of what is fit where (nothing uses held-out target labels; the fusion weight sweep is explicitly a diagnostic only).
+- **Fusion explanation:** member-score Spearman ρ = 0.907 (`MIXED`), 0.544 (`D1_TO_D2`), 0.285 (`D2_TO_D1`). Fusion needs both members informative *and* complementary; in `D2_TO_D1` the CNN is near chance (0.5925), so its diversity is noise. Best worst-case fixed weight across shift directions: `w=0.6` (0.7607).
+
+## 2026-12-23 - Priority 2: Per-Feature Evidence (`feature_evidence_v3.py`)
+- **Command:** `python scripts/feature_evidence_v3.py` (`165.9s`) -> `reports/lens_physics_v3/feature_evidence/` (CSV, ECDF plots, report).
+- **Question 1 (discrimination):** univariate AUC on `MIXED` test and within D1/D2; `peak_pair_sed_corr` `0.727`, `peak_count` `0.698`, `r_radial_frac_2` `0.712`.
+- **Question 2 (distribution change):** KS from the domain diagnostics; `y_background` is the most separated single feature (KS `0.658`).
+- **Question 3 (both directions):** direction from source train, directed AUC on target test. Group medians of the minimum transfer: multi_peak `0.597`, shape `0.523`, brightness `0.510`, background/noise `0.508`, relative band ratios `0.349`. 33/115 features are below chance on at least one target; 32/115 flip direction between D1 and D2 (22 shape, 4/4 relative ratios).
+- **Question 4 (seed stability):** permutation importance across seeds 42/101/202 has pairwise Spearman `0.947`/`0.943`/`0.941`.
+- **Interpretation:** achromatic multi-peak geometry/SED consistency and asymmetry transfer; relative band ratios and centroid offsets are important in-distribution but simulation-dependent; KS alone does not predict transfer loss (correlation `0.25`).
+
+## 2026-12-23 - Priority 4: Operational Evaluation (`operational_evaluation_v3.py`)
+- **Command:** `python scripts/operational_evaluation_v3.py` (`3.0s`) -> `reports/lens_physics_v3/operational/` (prevalence table, threshold table, PR plots, report).
+- **Threshold degradation:** at the source-selected threshold, target FPR is `0.475` (`D1_TO_D2`, `lens_115`) and `0.234` (`D2_TO_D1`), versus `0.076` in `MIXED`.
+- **Precision at 5% prevalence:** source-threshold precision `0.392` (`MIXED` fusion `0.489`), `0.082` (`D1_TO_D2`), `0.162` (`D2_TO_D1`); i.e. 2-12 candidates per true lens.
+- **Label-free top-1% mode:** purity remains high even cross-pipeline (fusion `1.000` in both directions at 5% and 1% prevalence; `lens_115` `1.000` in `D2_TO_D1`, `0.605` in `D1_TO_D2` at 5%) at the cost of only ~2% recall.  High-purity low-recall candidate selection is feasible; high-recall stable-threshold detection is not.
+
+## 2026-12-23 - Priority 5: External Validation Status
+- **Document:** `reports/lens_physics_v3/EXTERNAL_VALIDATION.md`. Available: frozen held-out splits, cross-pipeline transfer, five seeds, masked-object population. Not available: official challenge test set (not released), a third simulator, real observational data. Conclusions remain restricted to D1/D2; nothing was claimed beyond that.

@@ -81,6 +81,11 @@ Brier score, log loss, and 10-bin ECE.
 
 ## 5. Main results on complete objects (`MIXED`, seed 42)
 
+A consolidated table with uncertainty for every model family (five-seed
+t-intervals for feature models, bootstrap intervals for CNN and fusion) is in
+[`definitive/DEFINITIVE_RESULTS.md`](definitive/DEFINITIVE_RESULTS.md), and the
+protocol audit is in [`PROTOCOL_AUDIT.md`](PROTOCOL_AUDIT.md).
+
 ROC-AUC (95% CI) on the held-out test split:
 
 | Feature set | LogReg | Extra Trees | HistGB |
@@ -134,6 +139,9 @@ target false-positive rate rises to 47.5% (true-positive rate 80.5%).  In the
 other direction the target D1 false-positive rate is 23.4% (true-positive rate
 86.1%).  A single probability threshold therefore does not transfer between
 pipelines, even though ranking quality does (`operating_points_by_stratum.csv`).
+The prevalence-aware consequences (precision, candidates per lens, and a
+label-free top-X% operating mode) are quantified in
+[`operational/OPERATIONAL_REPORT.md`](operational/OPERATIONAL_REPORT.md).
 
 ## 7. Feature-group ablations (HistGB test AUC)
 
@@ -179,6 +187,14 @@ are `r_radial_frac_2` (0.0143), `peak_pair_sed_corr` (0.0115), `peak_count`
 (0.0109), `g_asymmetry` (0.0071), `g_centroid_offset_rel` (0.0066), and the
 inter-band ratio features `color_ratio_i_z` (0.0063) and `color_ratio_z_y`
 (0.0059).
+
+A per-feature transfer analysis (univariate AUC, KS, directed AUC in both
+pipeline directions, and seed stability of the importance) is in
+[`feature_evidence/FEATURE_EVIDENCE_REPORT.md`](feature_evidence/FEATURE_EVIDENCE_REPORT.md).
+The short version: multi-peak geometry and SED consistency plus asymmetry keep
+their lens signal in both directions, while the relative band ratios and
+centroid-offset features are important in-distribution but reverse across
+pipelines.
 
 ## 9. Incomplete-band objects (all 199,996 objects)
 
@@ -280,6 +296,18 @@ near chance (0.5925) and every unit of weight given to it hurts; the optimal
 weight is 1.0.  A deployment would therefore need a shift-aware weighting
 rule, not a fixed blend.
 
+**Why the asymmetry?**  Fusion gains require both members to be informative
+*and* complementary.  The Spearman correlation between member scores is 0.907
+in `MIXED`, 0.544 in `D1_TO_D2`, and 0.285 in `D2_TO_D1`
+(`definitive/fusion_diagnostics.csv`).  `D2_TO_D1` has the most complementary
+pair, but the CNN there is barely better than chance (AUC 0.5925), so its
+"diversity" is mostly noise and the blend loses monotone AUC as CNN weight
+grows.  `D1_TO_D2` combines moderate complementarity with two usable members
+(0.7103 and 0.7446), which is the only regime where blending wins.  `MIXED` has
+two strong but redundant members.  The best worst-case fixed weight across both
+shift directions is `w = 0.6` (worst-case AUC 0.7607, vs 0.7583 at `w = 0.5`),
+which is a compromise, not a solution.
+
 ## 13. Does source-fitted calibration transfer across pipelines?
 
 Calibrators (Platt, isotonic) were fit on the **source validation** split and
@@ -376,32 +404,42 @@ the very high pipeline separability of the CNN embeddings: matching first-order
 BN statistics is not enough when the target representations differ this much.
 A negative result, reported as such.
 
-## 16. Controlled background intervention (`raw_v3`)
+## 16. Controlled image interventions (`raw_v3`)
 
-Frozen `lens_115` HistGB; test images are transformed per band by subtracting
-the outer-annulus median (`r >= 16 px`, the same annulus the feature extractor
-uses) while the central morphology is untouched
-(`interventions/intervention_summary.csv`).
+Frozen `lens_115` HistGB; one image property is changed at a time on the test
+images, and the paired stratified bootstrap compares each arm with the
+untransformed control (`interventions/intervention_summary.csv`,
+`intervention_paired_deltas.csv`).
 
-| Setting | Intervention | AUC | AP | R@1% FPR | Brier | ECE |
+| Setting | none | background subtracted | background + noise normalised | blurred σ=1 | brightness ×0.5 | noise matched |
 |---|---|---|---|---|---|---|
-| MIXED | none (control) | **0.9806** | **0.9813** | **0.7355** | **0.0548** | **0.0236** |
-| MIXED | background subtracted | 0.9750 | 0.9757 | 0.6769 | 0.0673 | 0.0475 |
-| D1_TO_D2 | none | 0.7446 | 0.7478 | 0.1178 | **0.2403** | **0.1708** |
-| D1_TO_D2 | background subtracted | **0.7489** | **0.7532** | **0.1223** | 0.2470 | 0.1880 |
-| D2_TO_D1 | none | **0.8948** | **0.9048** | **0.3456** | **0.1324** | **0.0555** |
-| D2_TO_D1 | background subtracted | 0.8926 | 0.9033 | 0.3374 | 0.1339 | 0.0597 |
+| MIXED | **0.9806** | 0.9750 | 0.8966 | 0.9718 | 0.9742 | 0.9802 |
+| D1_TO_D2 | 0.7446 | 0.7489 | 0.7038 | **0.7527** | 0.7094 | 0.7419 |
+| D2_TO_D1 | 0.8948 | 0.8926 | 0.8269 | 0.8693 | **0.8985** | 0.8946 |
 
-Paired AUC deltas (background subtracted − none): `MIXED` **−0.0056**
-(−0.0064, −0.0048), `D1_TO_D2` **+0.0044** (0.0032, 0.0055), `D2_TO_D1`
-**−0.0022** (−0.0027, −0.0017).  The control reproduces the benchmark exactly
-for `MIXED` and to `2e-4` for `D2_TO_D1` (HDF5 vs FITS round-off).
+Paired AUC deltas versus `none` (95% bootstrap CI):
 
-The effects are small: the model does not collapse when the sky level is
-removed, so background alone is not the dominant driver of the transfer gap.
-The sign is again direction-dependent (slightly positive in the hardest
-`D1_TO_D2` direction, negative elsewhere), consistent with the asymmetry seen
-in the ablations and the `raw_v2` intervention phases.
+| Intervention | MIXED | D1_TO_D2 | D2_TO_D1 |
+|---|---|---|---|
+| background subtracted | −0.0056 (−0.0064, −0.0048) | +0.0044 (0.0032, 0.0055) | −0.0022 (−0.0027, −0.0017) |
+| background + noise normalised | **−0.0840** (−0.0878, −0.0800) | −0.0407 (−0.0517, −0.0305) | −0.0679 (−0.0738, −0.0623) |
+| blurred σ=1 | −0.0088 (−0.0102, −0.0075) | +0.0081 (0.0020, 0.0144) | −0.0256 (−0.0301, −0.0213) |
+| brightness ×0.5 | −0.0065 (−0.0074, −0.0057) | −0.0351 (−0.0394, −0.0309) | +0.0037 (0.0027, 0.0047) |
+| noise matched | −0.0005 (−0.0009, −0.0001) | −0.0026 (−0.0052, −0.0001) | −0.0002 (−0.0012, 0.0007) ns |
+
+The `none` control reproduces the benchmark exactly for `MIXED` and to `2e-4`
+for `D2_TO_D1` (HDF5 vs FITS round-off).
+
+**No single-property intervention closes the gap.**  The largest effect is the
+background + noise normalisation, which also rescales source flux - it shows
+that the model depends on the overall intensity scale, not that noise
+normalisation itself is harmful (a deliberate confound, stated in the script).
+Blurring helps the hardest `D1_TO_D2` direction slightly but hurts
+`D2_TO_D1`; halving brightness does the opposite; upward noise matching is
+essentially neutral.  The shift is therefore not explained by any one of sky
+level, noise scale, PSF-like smoothing, or brightness scale alone - consistent
+with the feature evidence that morphology measurements themselves differ
+between pipelines.
 
 ## 17. Limitations and claim boundaries
 

@@ -56,6 +56,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 from lensed_agn.lens_evaluation import (  # noqa: E402
     compute_binary_metrics,
     paired_stratified_bootstrap_delta,
+    stratified_bootstrap_metrics,
 )
 from lensed_agn.provenance import build_experiment_provenance  # noqa: E402
 
@@ -197,6 +198,17 @@ def evaluate_setting(
             "n_lens": int(y.sum()),
         }
         row.update(_arm_metrics(y, prob, "test"))
+        ci = stratified_bootstrap_metrics(
+            y,
+            prob,
+            strata,
+            n_boot=n_boot,
+            seed=seed,
+            metrics=("roc_auc", "average_precision", "recall_at_fpr_1pct"),
+        )
+        for metric_name, values in ci.items():
+            row[f"test_{metric_name}_ci_low"] = round(float(values["ci95_low"]), 5)
+            row[f"test_{metric_name}_ci_high"] = round(float(values["ci95_high"]), 5)
         summary.append(row)
 
     deltas: list[dict[str, Any]] = []

@@ -1,0 +1,14 @@
+{
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "n_repeats": 1,
+  "seed_pairwise_spearman": [
+    0.9465,
+    0.9428,
+    0.9413
+  ],
+  "seed_pairwise_spearman_mean": 0.9436
+}

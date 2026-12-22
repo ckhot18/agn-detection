@@ -84,7 +84,17 @@ Within `MIXED`, D2 objects are consistently harder (HistGB `lens_115`: D1
 - Shape and multi-peak features are also the most transferable groups
   (Section RQ5), so the features that drive detection are not only the most
   domain-sensitive ones.
-- The model's seed stability is good (5-seed AUC SD ≤ 0.006 in every setting).
+- The model's seed stability is good (5-seed AUC SD ≤ 0.006 in every setting),
+  and permutation importance ranks are stable across seeds (pairwise Spearman
+  ≈ 0.944).
+- Per-feature transfer (direction learned on source train, directed AUC on
+  target test) separates physical from simulation-dependent signal:
+  `multi_peak` features have the highest median two-direction transfer (0.597),
+  relative band ratios the lowest (0.349).  `peak_pair_sed_corr` is the best
+  combination of discrimination, importance, and transfer (0.727 AUC, 0.745 /
+  0.710 directed AUC); 33/115 features fall below chance on at least one target
+  and 32/115 change direction between D1 and D2.  Details in
+  [`lens_physics_v3/feature_evidence/FEATURE_EVIDENCE_REPORT.md`](lens_physics_v3/feature_evidence/FEATURE_EVIDENCE_REPORT.md).
 - CNN attention/saliency was studied in the `raw_v2` image-intervention phase,
   not repeated for the `raw_v3` checkpoint; the CNN evidence here is indirect
   (embedding separability, AdaBN, fusion behaviour).
@@ -133,13 +143,14 @@ background/noise normalization reduces pipeline separability (0.994 → 0.975)
 with asymmetric transfer effects (`D2_TO_D1` +0.057, `D1_TO_D2` -0.068,
 significant in the paired bootstrap).
 
-On `raw_v3`, subtracting each band's outer-annulus median from the test images
-of the frozen `lens_115` HistGB model changes test AUC by **−0.0056** (`MIXED`),
-**+0.0044** (`D1_TO_D2`) and **−0.0022** (`D2_TO_D1`), all paired-significant but
-small (`reports/lens_physics_v3/interventions/`).  The model does not collapse
-without the sky level, so background alone is not the dominant driver of the
-transfer gap; the direction-dependent sign agrees with the `raw_v2` conclusion.
-Interventions on noise level, PSF/blur, and brightness scale for `raw_v3`
+On `raw_v3`, single-property interventions on the test images of the frozen
+`lens_115` HistGB model give paired AUC deltas (`interventions/`): background
+subtraction −0.0056 (`MIXED`), +0.0044 (`D1_TO_D2`), −0.0022 (`D2_TO_D1`);
+background + noise normalisation (which also rescales flux) −0.084 / −0.041 /
+−0.068; Gaussian blur σ=1 −0.009 / +0.008 / −0.026; brightness ×0.5 −0.006 /
+−0.035 / +0.004; upward noise matching ≈ 0.  No single property closes the gap,
+so the shift is not explained by sky level, noise scale, PSF-like smoothing, or
+brightness alone.  Interventions on band-wise distributions and on morphology
 remain open.
 
 ## RQ8 - Which mitigation methods improve generalisation?
@@ -171,6 +182,14 @@ on this shift.
 - Fusion improves on both in `MIXED` and `D1_TO_D2`, but equal weighting is
   unsafe in `D2_TO_D1` where the CNN is near chance - combining predictions
   does not hide the CNN's weakness unless the weighting is shift-aware.
+- Member-score Spearman correlations are 0.907 (`MIXED`), 0.544 (`D1_TO_D2`),
+  and 0.285 (`D2_TO_D1`): complementarity is necessary but not sufficient for a
+  fusion gain, both members must also be informative.
+- Operational comparison at 5% prevalence (weighted AP): fusion is best in
+  `MIXED` (0.902) and `D1_TO_D2` (0.279), while `lens_115` is best in
+  `D2_TO_D1` (0.512).  A label-free top-1% flagging mode keeps high purity but
+  finds only ≈2% of lenses; see
+  [`lens_physics_v3/operational/OPERATIONAL_REPORT.md`](lens_physics_v3/operational/OPERATIONAL_REPORT.md).
 
 ## RQ10 - How far can the findings generalise?
 
@@ -180,7 +199,12 @@ on this shift.
   5/5 for every comparison).
 - CNN results are a single seed (42).
 - Only two simulated pipelines exist here; no third pipeline, and no real
-  observational validation.
+  observational validation.  The official challenge test set is not released,
+  so external validation remains blocked
+  ([`lens_physics_v3/EXTERNAL_VALIDATION.md`](lens_physics_v3/EXTERNAL_VALIDATION.md)).
+- Test sets are balanced (~50% lenses) while the challenge validation set is
+  realistic; precision-like numbers are reported per assumed prevalence and
+  ROC-AUC / recall at fixed FPR remain the prevalence-independent summaries.
 - The conclusions about relative feature groups and mitigation failures should
   be treated as specific to these two simulators until externally validated.
 

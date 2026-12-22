@@ -160,6 +160,24 @@ background/noise is the least transferable (0.3827 in `D2_TO_D1`, i.e. below
 chance), consistent with the pipelines differing mainly in their noise and
 background models.
 
+**Band-wise ablation** (leave one band's 19 per-band features out; stack-level
+ratios and multi-peak features stay in every run; `band_ablation/`):
+
+| Variant | MIXED | D1_TO_D2 | D2_TO_D1 |
+|---|---|---|---|
+| full `lens_115` | 0.9806 | 0.7446 | 0.8946 |
+| without g | 0.9779 | 0.7419 | 0.8967 |
+| without r | 0.9801 | **0.7307** | **0.8922** |
+| without i | 0.9801 | **0.7544** | **0.8985** |
+| without z | 0.9806 | 0.7520 | 0.8957 |
+| without y | 0.9800 | 0.7520 | 0.8943 |
+
+No single band is indispensable (the largest effect is 0.014 AUC): the
+stack-level features carry most of the signal.  The `r` band is the most
+consistently useful, while dropping `i` slightly *improves* both transfer
+directions, so part of the i-band information is pipeline-dependent rather than
+lens-related.
+
 ## 8. Pipeline separability of the features
 
 A linear pipeline classifier (D1 vs D2) on the `MIXED` test objects:

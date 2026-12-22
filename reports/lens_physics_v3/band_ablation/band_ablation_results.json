@@ -1,0 +1,198 @@
+{
+  "generated_at": "2026-12-22T20:33:13.237553+00:00",
+  "runtime_seconds": 129.96,
+  "seed": 42,
+  "provenance": {
+    "recorded_at_utc": "2026-12-22T20:33:12.699697+00:00",
+    "git_commit": "6bbb1b590a2d0af1fae6c1f5da473a3cda8b3650",
+    "git_dirty": true,
+    "dirty_warning": "Git working tree is dirty; results may not be reproducible from commit alone.",
+    "script": {
+      "path": "D:\\Research\\agn-detection\\scripts\\band_ablation_v3.py",
+      "sha256": "d6aa1f7e5e30eca861b618ec4c2f82d0a40b60d1585670e651757465c8fb0fa6"
+    },
+    "source_sha256": {
+      "D:\\Research\\agn-detection\\scripts\\band_ablation_v3.py": "d6aa1f7e5e30eca861b618ec4c2f82d0a40b60d1585670e651757465c8fb0fa6",
+      "D:\\Research\\agn-detection\\src\\lensed_agn\\lens_features.py": "c266cf5ddaed1fd196775a3de47dfbe85f0e8119d93a480d27d5a27325b8d7a1",
+      "D:\\Research\\agn-detection\\scripts\\train_baselines_v2.py": "6d738611ac76374d24030066f65424a1af14e8d80ba69f83b86580f3b602ba35"
+    },
+    "data_sha256": {
+      "data\\processed_v3\\e1_features_v3.parquet": "9a63953c84482292aa8c02c9ad601e3f4ee58386ae3ab6ccec5493ddbf48d78b",
+      "data\\processed_v3\\lens_features_v3.parquet": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947",
+      "data\\interim_v3\\splits_v3.json": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c"
+    },
+    "config": {
+      "variants": [
+        "full_lens_115",
+        "without_g_band",
+        "without_r_band",
+        "without_i_band",
+        "without_z_band",
+        "without_y_band"
+      ],
+      "model": "hist_gb"
+    },
+    "seeds": {
+      "global": 42
+    },
+    "environment": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "astropy": "8.0.3",
+      "photutils": "3.1.1",
+      "joblib": "1.6.0",
+      "torch": "2.6.0+cu124",
+      "h5py": "3.16.0"
+    }
+  },
+  "results": [
+    {
+      "setting": "MIXED",
+      "arm": "full_lens_115",
+      "n_features": 115,
+      "roc_auc": 0.9806488520256099,
+      "average_precision": 0.9813348026663988,
+      "recall_at_fpr_1pct": 0.7351526674868583
+    },
+    {
+      "setting": "MIXED",
+      "arm": "without_g_band",
+      "n_features": 96,
+      "roc_auc": 0.9779473189960077,
+      "average_precision": 0.9786233514985885,
+      "recall_at_fpr_1pct": 0.7077508108712672
+    },
+    {
+      "setting": "MIXED",
+      "arm": "without_r_band",
+      "n_features": 96,
+      "roc_auc": 0.9801039903788307,
+      "average_precision": 0.9807389688960858,
+      "recall_at_fpr_1pct": 0.7296722961637401
+    },
+    {
+      "setting": "MIXED",
+      "arm": "without_i_band",
+      "n_features": 96,
+      "roc_auc": 0.9800868964341982,
+      "average_precision": 0.9809611690949481,
+      "recall_at_fpr_1pct": 0.7298959847891735
+    },
+    {
+      "setting": "MIXED",
+      "arm": "without_z_band",
+      "n_features": 96,
+      "roc_auc": 0.9805626172763118,
+      "average_precision": 0.9812751292514565,
+      "recall_at_fpr_1pct": 0.7301196734146068
+    },
+    {
+      "setting": "MIXED",
+      "arm": "without_y_band",
+      "n_features": 96,
+      "roc_auc": 0.9800238131315557,
+      "average_precision": 0.9806574218027739,
+      "recall_at_fpr_1pct": 0.7243037691533386
+    },
+    {
+      "setting": "D1_TO_D2",
+      "arm": "full_lens_115",
+      "n_features": 115,
+      "roc_auc": 0.744554749105969,
+      "average_precision": 0.7478129922091179,
+      "recall_at_fpr_1pct": 0.11780575539568346
+    },
+    {
+      "setting": "D1_TO_D2",
+      "arm": "without_g_band",
+      "n_features": 96,
+      "roc_auc": 0.7418511531143294,
+      "average_precision": 0.7449921109454012,
+      "recall_at_fpr_1pct": 0.11443345323741007
+    },
+    {
+      "setting": "D1_TO_D2",
+      "arm": "without_r_band",
+      "n_features": 96,
+      "roc_auc": 0.7306525962436157,
+      "average_precision": 0.7313533173722272,
+      "recall_at_fpr_1pct": 0.10004496402877698
+    },
+    {
+      "setting": "D1_TO_D2",
+      "arm": "without_i_band",
+      "n_features": 96,
+      "roc_auc": 0.7543672852467913,
+      "average_precision": 0.762555817507886,
+      "recall_at_fpr_1pct": 0.12927158273381295
+    },
+    {
+      "setting": "D1_TO_D2",
+      "arm": "without_z_band",
+      "n_features": 96,
+      "roc_auc": 0.7519961242501284,
+      "average_precision": 0.753426442202402,
+      "recall_at_fpr_1pct": 0.11061151079136691
+    },
+    {
+      "setting": "D1_TO_D2",
+      "arm": "without_y_band",
+      "n_features": 96,
+      "roc_auc": 0.7520041499355523,
+      "average_precision": 0.7526349991737251,
+      "recall_at_fpr_1pct": 0.1164568345323741
+    },
+    {
+      "setting": "D2_TO_D1",
+      "arm": "full_lens_115",
+      "n_features": 115,
+      "roc_auc": 0.8946125972939187,
+      "average_precision": 0.9046016748123951,
+      "recall_at_fpr_1pct": 0.34564878700200313
+    },
+    {
+      "setting": "D2_TO_D1",
+      "arm": "without_g_band",
+      "n_features": 96,
+      "roc_auc": 0.8966970823590977,
+      "average_precision": 0.9033680269569523,
+      "recall_at_fpr_1pct": 0.3038059203204986
+    },
+    {
+      "setting": "D2_TO_D1",
+      "arm": "without_r_band",
+      "n_features": 96,
+      "roc_auc": 0.89221520014806,
+      "average_precision": 0.9033762596580711,
+      "recall_at_fpr_1pct": 0.3549966614734031
+    },
+    {
+      "setting": "D2_TO_D1",
+      "arm": "without_i_band",
+      "n_features": 96,
+      "roc_auc": 0.8985105863601444,
+      "average_precision": 0.9055536270384443,
+      "recall_at_fpr_1pct": 0.3356332072112175
+    },
+    {
+      "setting": "D2_TO_D1",
+      "arm": "without_z_band",
+      "n_features": 96,
+      "roc_auc": 0.8957173624124185,
+      "average_precision": 0.9043222888758795,
+      "recall_at_fpr_1pct": 0.3356332072112175
+    },
+    {
+      "setting": "D2_TO_D1",
+      "arm": "without_y_band",
+      "n_features": 96,
+      "roc_auc": 0.894298189457595,
+      "average_precision": 0.9035777643473673,
+      "recall_at_fpr_1pct": 0.32561762742043177
+    }
+  ]
+}

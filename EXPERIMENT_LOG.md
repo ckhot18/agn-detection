@@ -103,3 +103,8 @@
 
 ## 2026-12-23 - Priority 5: External Validation Status
 - **Document:** `reports/lens_physics_v3/EXTERNAL_VALIDATION.md`. Available: frozen held-out splits, cross-pipeline transfer, five seeds, masked-object population. Not available: official challenge test set (not released), a third simulator, real observational data. Conclusions remain restricted to D1/D2; nothing was claimed beyond that.
+
+## 2026-12-23 - Priority 3 addendum: Band-Wise Feature Ablation (`band_ablation_v3.py`)
+- **Command:** `python scripts/band_ablation_v3.py` (`130.0s`) -> `reports/lens_physics_v3/band_ablation/` (+ tests).
+- **Design:** leave one band's 19 per-band features out; stack-level ratios and multi-peak features stay in every run.
+- **Results (MIXED / D1_TO_D2 / D2_TO_D1):** full `0.9806`/`0.7446`/`0.8946`; without g `0.9779`/`0.7419`/`0.8967`; without r `0.9801`/`0.7307`/`0.8922`; without i `0.9801`/`0.7544`/`0.8985`; without z `0.9806`/`0.7520`/`0.8957`; without y `0.9800`/`0.7520`/`0.8943`. No band is indispensable; `r` is the most consistently useful and dropping `i` slightly improves both transfer directions.

@@ -272,7 +272,35 @@ near chance (0.5925) and every unit of weight given to it hurts; the optimal
 weight is 1.0.  A deployment would therefore need a shift-aware weighting
 rule, not a fixed blend.
 
-## 13. Limitations and claim boundaries
+## 13. Does source-fitted calibration transfer across pipelines?
+
+Calibrators (Platt, isotonic) were fit on the **source validation** split and
+applied to the **target test** split of the `lens_115` HistGB model
+(`calibration/calibration_summary.csv`).  AUC/AP/recall@1%FPR are rank-based;
+Brier, log loss, ECE, and the calibration slope `a` in
+`logit(y) ~ a * logit(p) + b` describe probability quality.  Isotonic can
+create ties in flat regions, which is why its AUC and recall move slightly.
+
+| Setting | Method | AUC | Brier | Log loss | ECE | slope | intercept |
+|---|---|---|---|---|---|---|---|
+| MIXED | none | 0.9806 | 0.0548 | 0.1860 | 0.0237 | 1.305 | −0.052 |
+| MIXED | Platt | 0.9806 | **0.0540** | **0.1788** | **0.0051** | **1.004** | −0.027 |
+| MIXED | isotonic | 0.9805 | 0.0543 | 0.1796 | 0.0045 | 0.979 | −0.021 |
+| D1_TO_D2 | none | 0.7446 | **0.2403** | **0.7453** | **0.1709** | 0.426 | −0.345 |
+| D1_TO_D2 | Platt | 0.7446 | 0.2467 | 0.8164 | 0.1862 | 0.339 | −0.269 |
+| D1_TO_D2 | isotonic | 0.7438 | 0.2421 | 0.9674 | 0.1770 | 0.278 | −0.235 |
+| D2_TO_D1 | none | 0.8946 | **0.1325** | **0.4234** | **0.0554** | 0.828 | −0.380 |
+| D2_TO_D1 | Platt | 0.8946 | 0.1351 | 0.4473 | 0.0673 | 0.658 | −0.386 |
+| D2_TO_D1 | isotonic | 0.8943 | 0.1354 | 0.5167 | 0.0639 | 0.587 | −0.415 |
+
+In-distribution, calibration works as intended: the slope moves from 1.305 to
+1.004 and ECE drops from 0.0237 to 0.0051.  **It does not transfer.**  On the
+other pipeline the uncalibrated slope is already far from 1 (0.43 and 0.83), and
+source-fitted Platt/isotonic makes both Brier and ECE slightly worse, because
+the target distortion is not the source distortion.  Post-hoc calibration is
+therefore not a substitute for domain adaptation here.
+
+## 14. Limitations and claim boundaries
 
 - Pixel values are uncalibrated; "brightness", "colour ratio", and "flux" are
   relative to the cutout's own zero point.  No absolute magnitudes, physical
@@ -288,7 +316,7 @@ rule, not a fixed blend.
   complete-object delta (−0.0008 in MIXED) bounds the masking cost, but part of
   the incomplete-object gain is extra training data.
 
-## 14. Reproduce
+## 15. Reproduce
 
 ```powershell
 python scripts/train_lens_models_v3.py --n-boot 1000
@@ -297,4 +325,5 @@ python scripts/analyze_lens_v3.py --n-boot-paired 1000
 python scripts/run_lens_domain_v3.py --n-boot 1000
 python scripts/train_lens_multiseed_v3.py --seeds 42 101 202 303 404 --n-boot 1000
 python scripts/ensemble_lens_cnn_v3.py --n-boot 1000
+python scripts/calibrate_lens_v3.py
 ```

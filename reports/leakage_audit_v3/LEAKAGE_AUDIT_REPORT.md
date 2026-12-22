@@ -144,3 +144,23 @@ object-level split can claim about independent-field generalisation.
 ```powershell
 python scripts/audit_cutout_pairing_v3.py --n-pairs 150 --n-dup-sample 800
 ```
+
+## 8. `raw_v2` audit (separate dataset)
+
+`raw_v2` was checked independently rather than assumed to inherit `raw_v3`'s
+structure.
+
+| Check | `raw_v2` result |
+|---|---|
+| Manifest objects | 4,000 |
+| Distinct numeric IDs | 2,000 (each pairs one `L` and one `N` within a pipeline) |
+| `leakage_group_id` column | Absent |
+| Same-ID pairs sharing RA/DEC | 0 of 2,000 |
+| Same-ID pairs in different `MIXED` partitions | **0** - all pairs are together (1,400 train, 300 val, 300 test) |
+
+`raw_v2`'s split generator already kept the numeric-ID pairs together, so its
+historical results are not exposed to ID-level leakage.  `raw_v2` is a subset of
+`raw_v3` (identical object IDs and coordinates, e.g. `D1_L00000000` at
+RA 62.689, Dec -35.426 in both), so the pervasive image-similarity limitation
+documented above applies to it as well.  No corrected `raw_v2` splits are
+needed for the ID question.

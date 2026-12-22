@@ -26,9 +26,10 @@
   - Operational evaluation (`operational/OPERATIONAL_REPORT.md`): at the source threshold, target FPR is `0.475` / `0.234` and precision at 5% prevalence is `0.082` / `0.162` (2-12 candidates per lens); a label-free top-1% mode keeps purity high (fusion `1.000` in both directions at 5% and 1% prevalence) but finds only ~2% of lenses.
   - Single-property interventions (`interventions/`): background subtraction, background+noise normalisation, blur σ=1, brightness ×0.5, and upward noise matching. None closes the gap; the largest effect is the flux-rescaling normalisation, and the sign of the others is direction-dependent.
   - External validation (`EXTERNAL_VALIDATION.md`): blocked - no official test release, third simulator, or real data; conclusions stay restricted to `D1`/`D2`.
+  - Leakage/grouping audit (`reports/leakage_audit_v3/LEAKAGE_AUDIT_REPORT.md`): same-ID simsets are unrelated (coordinates, outer-region correlations, background, peaks all like random pairs); a full scan finds a continuous near-duplicate relationship (267,209 strict pairs, 11.2% of objects, a 10,361-object giant component) with no usable grouping threshold, so object-level splits are retained and the limitation is documented (`reports/splits_v3/GROUPING_DECISION.md`). `raw_v2` already kept ID pairs in the same partition.
 
 ## Next priorities
-1. Resolve the cutout-level leakage question (lens/non-lens simsets of one cutout share a simulation ID) and re-validate on grouped splits.
+1. Submission writer CLI and official-validation integration when the test set and metric are released.
 2. Shift-aware fusion of physics-informed features with the CNN (fixed equal weights were unsafe in `D2_TO_D1`).
 3. Masked self-supervised pretraining across all `199,996` objects.
 4. TENT-style entropy minimisation and Fourier Domain Adaptation for the CNN (AdaBN was tested and rejected).

@@ -9,35 +9,29 @@ simulated pipelines only (`D1` SLSim, `D2` SIMCT), no real data.
 
 ---
 
-## Priority 0 - Cutout-level leakage audit (do first, this week)
+## Priority 0 - Leakage / grouping audit (resolved 2026-12-23)
 
-**Observation.** The manifest has 199,996 objects but only **100,000 distinct
-8-digit simulation IDs**. Within one pipeline every numeric ID appears exactly
-twice, once as a lens and once as a non-lens (e.g. `D1_L00000000` and
-`D1_N00000000`). `D1` IDs span `00000000-04999999` and `D2` IDs
-`02000000-02499999`, i.e. the same cutout index with a pipeline offset. The
-challenge notes describe `50,000 cutouts x 4 simsets`, so the lens/non-lens
-pair of one cutout is very likely generated from the same field.
+**Question.** Manifest objects pair into 100,000 numeric IDs (one lens and one
+non-lens per ID within a pipeline; `D2` IDs offset by 2,000,000), while
+`leakage_group_id` equals `object_id`.
 
-**Problem.** `manifest_v3.leakage_group_id` currently equals `object_id`, and
-the frozen splits are object-level. If cutout pairs are split across
-train/val/test, fields leak and in-distribution scores are optimistic. This
-affects every result, the paper, and the submission.
+**Outcome.**
+- Same-ID objects are unrelated: RA/DEC differ, and outer-region pixel
+  correlations, background levels, and peak positions are indistinguishable
+  from random pairs (`reports/leakage_audit_v3/LEAKAGE_AUDIT_REPORT.md`).
+- A separate, unrelated phenomenon: a full g-band scan finds a continuous
+  near-duplicate relationship - 267,209 strict pairs, 11.2% of objects, a
+  10,361-object giant component, and no threshold that yields clean groups.
+- `raw_v2` splits already keep the ID pairs together, so no historical
+  correction is needed.
 
-**Protocol.**
-1. Verify the pairing by comparing outer-annulus statistics and pixel
-   correlations for many `L`/`N` pairs of the same ID (and D1 vs D2 pairs with
-   the same cutout index). Decide whether the group is "ID within pipeline" or
-   "cutout index".
-2. Rebuild splits with cutout-level grouping (`GroupShuffleSplit` inside the
-   same pipeline x class strata), keeping the 70/15/15 sizes.
-3. Re-run the feature benchmark (fast, minutes) on the grouped splits and
-   compare with the current numbers. Re-train the CNN only if the drop is
-   material, since it costs GPU-hours.
-4. Update README, report, and evidence synthesis with the outcome either way.
+**Decision.** Retain the object-level splits. Similarity-based grouping is not
+a well-defined unit, and the grouping machinery stays available but inactive
+(`reports/splits_v3/GROUPING_DECISION.md`). No grouped re-run is required.
 
-**This is paper material regardless of the outcome:** a documented pitfall of
-simset-level evaluation in simulation-based lens searches.
+**Consequence.** In-distribution numbers measure performance within a
+self-similar simulation family, not on independent fields. This is stated in
+the README and the evidence synthesis.
 
 ---
 
@@ -123,15 +117,15 @@ Recommendation: **A**, with **B** as the positive-method core and **C** folded i
 
 | Week | Work |
 |---|---|
-| Week 1 (now) | Cutout leakage audit + grouped splits + feature benchmark rerun; submission writer; request subtype labels and official metric |
+| Week 1 (now) | ~~Cutout leakage audit + grouped splits~~ (resolved: no grouping change); submission writer; request subtype labels and official metric |
 | Week 2 | Multi-seed CNN + TTA; target-side feature normalisation; matched-PSF intervention |
 | Week 3 | Morphology interventions; final model selection; figures and paper outline |
 | Week 4 | Official validation integration; submission freeze; internal paper draft |
 | January | Test-set submission, then revise the paper with the final results |
 
 ## Decision points / kill criteria
-- **Grouped splits change the headline numbers materially** -> the paper becomes
-  the leakage + domain-shift study; update every report before any further tuning.
+- ~~**Grouped splits change the headline numbers materially**~~ -> resolved: no
+  grouping change; the similarity limitation is documented instead.
 - **CNN multi-seed not feasible on the GPU** -> keep one seed, state it, and
   weight the paper toward the feature model.
 - **Official metric turns out to be threshold-based** -> prioritise threshold
@@ -140,7 +134,7 @@ Recommendation: **A**, with **B** as the positive-method core and **C** folded i
   counts descriptively only.
 
 ## Immediate next actions
-1. Cutout leakage audit and grouped-split benchmark.
-2. Submission writer skeleton with tests.
-3. Email request to the organisers for (a) doubles/quads labels, (b) the
+1. Submission writer skeleton with tests.
+2. Email request to the organisers for (a) doubles/quads labels, (b) the
    official metric, (c) the validation set definition.
+3. Multi-seed CNN when GPU time allows.

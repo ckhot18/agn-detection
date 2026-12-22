@@ -107,3 +107,29 @@ are the simulation-dependent part: they can dominate in-distribution
 importance while losing their meaning across pipelines.  This is why the
 physics-core subset (which excludes brightness and background/noise) is the best
 transfer model in `D1_TO_D2`, while the full set wins in `D2_TO_D1`.
+
+## Artifact-risk check (domain sensitivity vs lens importance)
+
+Across the 115 features the Spearman correlation between permutation
+importance and pipeline KS is **-0.085**: the model does not preferentially
+rely on the most pipeline-separable features overall.  A handful of
+high-importance features are nevertheless unreliable on the target because
+their lens/non-lens direction reverses, even when their marginal distributions
+barely differ:
+
+| Feature | Importance | KS | Transfer D1→D2 | Transfer D2→D1 |
+|---|---|---|---|---|
+| `color_ratio_i_z` | 0.0063 | 0.199 | 0.463 | 0.307 |
+| `g_centroid_offset_rel` | 0.0060 | 0.053 | 0.339 | 0.453 |
+| `color_ratio_z_y` | 0.0060 | 0.167 | 0.474 | 0.392 |
+| `peak1_dist_center` | 0.0046 | 0.147 | 0.494 | 0.459 |
+| `color_ratio_g_r` | 0.0034 | 0.368 | 0.492 | 0.266 |
+
+`g_centroid_offset_rel` illustrates the key caution: its D1/D2 KS is only
+0.053, yet its directed AUC drops to 0.34/0.45.  A feature can look
+domain-invariant marginally and still lose its meaning conditionally.  By
+contrast the highest-importance transferable features (`peak_pair_sed_corr`
+0.745/0.710, `peak_count` 0.740/0.682, `g_asymmetry` 0.660/0.683,
+`r_radial_frac_2` 0.608/0.777) stay above chance in both directions.
+SHAP was not available in the environment; permutation importance is used
+instead.

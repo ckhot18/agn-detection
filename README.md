@@ -43,6 +43,7 @@ Additional findings:
 - Masked features raise incomplete-band AUC from 0.9502 to 0.9696 (`ALL_MIXED`). The cost on complete objects is at most 0.006 AUC.
 - Multi-peak features are the most transferable group (median two-direction transfer 0.597). Relative band ratios are the least (0.349).
 - No tested mitigation closes the transfer gap: CORAL, DANN, AdaBN, post-hoc calibration, and stability-based feature selection all fail to improve cross-pipeline performance.
+- The simulation family is highly self-similar. Numeric IDs do not pair related cutouts, but a full scan finds 267,209 strict near-duplicate pairs (11.2% of objects) with no usable grouping threshold. Object-level splits are retained, and independent-field generalisation is not claimed. See [`GROUPING_DECISION.md`](reports/splits_v3/GROUPING_DECISION.md).
 
 ## Repository Layout
 
@@ -105,6 +106,7 @@ python scripts/assemble_definitive_results_v3.py                # definitive unc
 ## Evaluation Protocol and Claim Boundaries
 
 - Splits are frozen and object-level. No object appears in two splits of one setting.
+- The simulation family is highly self-similar: a full scan finds near-duplicate images across unrelated IDs with no usable grouping threshold. In-distribution scores therefore measure performance within this simulation family, not generalisation to independent fields. See [`reports/splits_v3/GROUPING_DECISION.md`](reports/splits_v3/GROUPING_DECISION.md).
 - All preprocessing, imputation, thresholds, and feature selection are fitted on training or validation data only. See [`reports/lens_physics_v3/PROTOCOL_AUDIT.md`](reports/lens_physics_v3/PROTOCOL_AUDIT.md).
 - Test splits are balanced (about 50% lenses). Precision-like metrics are therefore reported per assumed prevalence. AUC and recall at a fixed false-positive rate are prevalence-independent.
 - Pixel values are uncalibrated. All brightness and colour statements are relative. No absolute photometry is claimed.

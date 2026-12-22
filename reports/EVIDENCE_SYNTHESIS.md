@@ -202,6 +202,11 @@ on this shift.
   observational validation.  The official challenge test set is not released,
   so external validation remains blocked
   ([`lens_physics_v3/EXTERNAL_VALIDATION.md`](lens_physics_v3/EXTERNAL_VALIDATION.md)).
+- The simulation family is intrinsically self-similar: same-ID simsets are
+  independent, but a full scan finds near-duplicate images across unrelated
+  IDs with no usable grouping threshold, so object-level splits cannot
+  guarantee independent fields
+  ([`splits_v3/GROUPING_DECISION.md`](splits_v3/GROUPING_DECISION.md)).
 - Test sets are balanced (~50% lenses) while the challenge validation set is
   realistic; precision-like numbers are reported per assumed prevalence and
   ROC-AUC / recall at fixed FPR remain the prevalence-independent summaries.

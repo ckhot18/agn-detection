@@ -239,3 +239,30 @@ Only test methods connected to observed problems or explicit hypotheses.
 - [ ] Update this plan only when new evidence or challenge requirements justify a change.
 
 **First action when the data arrives:** inspect and validate it. Do not assume the old file structure, old sample counts or old performance results still apply.
+
+---
+
+# 9. Post-plan addendum - `raw_v3` execution record (2026-12)
+
+The phases above were written before the `raw_v3` data arrived. This addendum
+records the work actually completed and supersedes the open checklist items
+where evidence exists.
+
+- [x] Audit, manifest, HDF5 conversion, and frozen object-level splits for `raw_v3`.
+- [x] E1/CNN baselines and pipeline-separability diagnostics.
+- [x] Physics-informed multi-band features (115), masked extraction for incomplete objects, all-object splits.
+- [x] Feature-group and band ablations, five-seed robustness, paired bootstrap, definitive uncertainty table, protocol audit.
+- [x] Incomplete-band masked training (incomplete-object AUC 0.9502 -> 0.9696).
+- [x] CNN/feature rank fusion, calibration transfer, stability-based selection, AdaBN, single-property image interventions.
+- [x] Per-feature transfer evidence and prevalence-aware operational evaluation.
+- [x] Cutout-pairing/leakage audit: numeric IDs do not pair related cutouts; pervasive near-duplicate similarity has no usable grouping threshold, so object-level splits are retained and the limitation documented.
+
+Remaining, blocked, or explicitly out of scope for now:
+
+- [ ] Official challenge test-set integration and submission pipeline (test set not released; metric unpublished).
+- [ ] Multi-seed CNN retraining (GPU-hours).
+- [ ] Matched-PSF and morphology interventions.
+- [ ] Doubles/quads sub-classification (subtype labels not available).
+- [ ] External validation with a third simulator or real observations.
+
+The current research plan is maintained in `reports/RESEARCH_PLAN_JAN.md`.

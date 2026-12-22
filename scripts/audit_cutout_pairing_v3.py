@@ -396,12 +396,6 @@ def duplicate_relationship_audit(
         "n_cross_split_pairs": cross,
         "n_cross_split_strict_pairs": cross_strict,
         "pair_rate_extrapolated_to_complete": round(detected / n_possible, 6),
-        # Conservative one-partner-per-object model: half the affected objects
-        # are pairs.  (Multiplying the pair rate by C(N, 2) would instead assume
-        # every object could pair with every other, which is not supported.)
-        "n_pairs_expected_in_complete_set": int(
-            round((2 * detected / max(n, 1)) * len(complete) / 2)
-        ),
     }
     return pair_df, summary
 

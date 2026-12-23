@@ -7,6 +7,7 @@ Scientific reports and machine-readable results for this project. Documents mark
 | Document | Purpose |
 |---|---|
 | [`CHALLENGE_CONTEXT.md`](CHALLENGE_CONTEXT.md) | Official challenge description, data format, and open questions |
+| [`physics_vs_fingerprint/`](physics_vs_fingerprint/) | **New.** Does the model recognise lensing or simulator style? Style-stratified and overlap-matched decomposition of HistGB and CNN predictions |
 | [`EVIDENCE_SYNTHESIS.md`](EVIDENCE_SYNTHESIS.md) | All evidence mapped to research questions RQ1-RQ10 |
 | [`RESEARCH_PLAN_JAN.md`](RESEARCH_PLAN_JAN.md) | Research plan until the January test set |
 | [`PROJECT_HANDOFF.md`](PROJECT_HANDOFF.md) | Handoff notes |
@@ -20,9 +21,10 @@ Scientific reports and machine-readable results for this project. Documents mark
 | [`dataset_audit_v3/`](dataset_audit_v3/) | Dataset audit and manifest validation |
 | [`baseline_v3/`](baseline_v3/) | Classical baselines (E1 features) |
 | [`cnn_v3/`](cnn_v3/) | Five-band CNN baselines |
+| [`cnn_v3_multiseed/`](cnn_v3_multiseed/) | **New.** Three-seed CNN evaluation (mean ± SD, seed ensemble) |
 | [`domain_shift_v3/`](domain_shift_v3/) | Pipeline separability diagnostics |
 | [`phase12_physics_features/`](phase12_physics_features/) | Physics-informed feature provenance |
-| [`lens_physics_v3/`](lens_physics_v3/) | **Main study.** Features, ablations, uncertainty, fusion, calibration, selection, AdaBN, interventions, feature evidence, operations. Start with [`LENS_PHYSICS_REPORT.md`](lens_physics_v3/LENS_PHYSICS_REPORT.md). See also [`PROTOCOL_AUDIT.md`](lens_physics_v3/PROTOCOL_AUDIT.md) and [`EXTERNAL_VALIDATION.md`](lens_physics_v3/EXTERNAL_VALIDATION.md). |
+| [`lens_physics_v3/`](lens_physics_v3/) | **Main study.** Features, ablations, uncertainty, fusion, calibration, selection, AdaBN, interventions, feature evidence, operations. Start with [`LENS_PHYSICS_REPORT.md`](lens_physics_v3/LENS_PHYSICS_REPORT.md). New 2026-12-23 sub-experiments: [`psf_matching/`](lens_physics_v3/psf_matching/), [`morphology_interventions/`](lens_physics_v3/morphology_interventions/), [`target_normalization/`](lens_physics_v3/target_normalization/), [`shift_aware_fusion/`](lens_physics_v3/shift_aware_fusion/), [`extended_features/`](lens_physics_v3/extended_features/), [`cnn_tta/`](lens_physics_v3/cnn_tta/). See also [`PROTOCOL_AUDIT.md`](lens_physics_v3/PROTOCOL_AUDIT.md) and [`EXTERNAL_VALIDATION.md`](lens_physics_v3/EXTERNAL_VALIDATION.md). |
 
 ## `raw_v2` (earlier development dataset)
 

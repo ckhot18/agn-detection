@@ -225,6 +225,7 @@ def train_and_eval_cnn(
     batch_size: int = 256,
     lr: float = 1e-3,
     n_boot: int = 1000,
+    num_workers: int = 0,
 ) -> dict[str, Any]:
     """Train and evaluate one CNN configuration on one setting and seed."""
     set_seed(seed)
@@ -255,9 +256,15 @@ def train_and_eval_cnn(
         h5_path, te_idx, te_df["target"].to_numpy(), mean, std, arcsinh_scale, dihedral=False, seed=seed
     )
 
-    tr_loader = DataLoader(tr_ds, batch_size=batch_size, shuffle=True, num_workers=0)
-    va_loader = DataLoader(va_ds, batch_size=batch_size, shuffle=False, num_workers=0)
-    te_loader = DataLoader(te_ds, batch_size=batch_size, shuffle=False, num_workers=0)
+    tr_loader = DataLoader(
+        tr_ds, batch_size=batch_size, shuffle=True, num_workers=num_workers, pin_memory=device.type == "cuda"
+    )
+    va_loader = DataLoader(
+        va_ds, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=device.type == "cuda"
+    )
+    te_loader = DataLoader(
+        te_ds, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=device.type == "cuda"
+    )
 
     model: nn.Module = (
         CompactFiveBandCNN() if config_name == "cnn4" else FiveBandCNN()
@@ -370,8 +377,21 @@ def main() -> None:
     parser.add_argument("--report-dir", type=Path, default=Path("reports/cnn_v3"))
     parser.add_argument("--configs", nargs="+", default=["baseline", "cnn4"])
     parser.add_argument("--seeds", nargs="+", type=int, default=[42])
+    parser.add_argument(
+        "--settings",
+        nargs="+",
+        default=list(SETTINGS),
+        choices=list(SETTINGS),
+        help="Restrict training to these split settings.",
+    )
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--batch-size", type=int, default=256)
+    parser.add_argument(
+        "--num-workers",
+        type=int,
+        default=0,
+        help="DataLoader worker processes; HDF5 reads dominate runtime, so >0 is much faster.",
+    )
     args = parser.parse_args()
 
     manifest_df = pd.read_parquet(args.manifest)
@@ -386,7 +406,7 @@ def main() -> None:
     args.report_dir.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
     for cfg_name in args.configs:
-        for setting in SETTINGS:
+        for setting in args.settings:
             for seed in args.seeds:
                 res = train_and_eval_cnn(
                     config_name=cfg_name,
@@ -399,6 +419,7 @@ def main() -> None:
                     exp_dir=args.exp_dir,
                     epochs=args.epochs,
                     batch_size=args.batch_size,
+                    num_workers=args.num_workers,
                 )
                 results.append(res)
 

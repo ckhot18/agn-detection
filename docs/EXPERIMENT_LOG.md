@@ -108,3 +108,49 @@
 - **Command:** `python scripts/band_ablation_v3.py` (`130.0s`) -> `reports/lens_physics_v3/band_ablation/` (+ tests).
 - **Design:** leave one band's 19 per-band features out; stack-level ratios and multi-peak features stay in every run.
 - **Results (MIXED / D1_TO_D2 / D2_TO_D1):** full `0.9806`/`0.7446`/`0.8946`; without g `0.9779`/`0.7419`/`0.8967`; without r `0.9801`/`0.7307`/`0.8922`; without i `0.9801`/`0.7544`/`0.8985`; without z `0.9806`/`0.7520`/`0.8957`; without y `0.9800`/`0.7520`/`0.8943`. No band is indispensable; `r` is the most consistently useful and dropping `i` slightly improves both transfer directions.
+
+## 2026-12-23 - Physics vs. Simulator Fingerprint (physics_vs_fingerprint_v3.py)
+- **Command:** python scripts/physics_vs_fingerprint_v3.py (23.3s) -> `reports/physics_vs_fingerprint/` (+ `src/lensed_agn/fingerprint.py`, 14 tests). Style score `P(D2 | x)` from the 115 features on MIXED train; evaluated on saved HistGB and CNN-4 test predictions.
+- **Method:** within-style lens AUC (10 bins), overlap-matched target AUC (target reweighted to the source training style), style-only lens AUC (1-D model fitted on MIXED validation), and an explained fraction.
+- **Results (overall / within-style / matched):** feature model MIXED `0.9806`/`0.9754`/`0.9503`, D1_TO_D2 `0.7446`/`0.7448`/`0.7674`, D2_TO_D1 `0.8946`/`0.8938`/`0.8853`; CNN-4 MIXED `0.9864`/`0.9848`/`0.9701`, D1_TO_D2 `0.7103`/`0.7172`/`0.7054`, D2_TO_D1 `0.5925`/`0.5957`/`0.6117`. Style-only lens AUC is `0.475-0.489` (chance) in every setting.
+- **Interpretation:** the simple "models rank by the global simulator style axis" hypothesis is **not supported** - conditioning on style barely changes lens AUC and style alone cannot predict the label. But transfer failure is real (CNN at chance in D2_TO_D1), and the per-feature evidence (32/115 direction reversals) shows the pipeline-dependent information is local and feature-specific rather than a single global direction.
+
+## 2026-12-23 - Matched-PSF Intervention (un_psf_matching_v3.py)
+- **Command:** python scripts/run_psf_matching_v3.py --n-boot 500 (127.8s) -> `reports/lens_physics_v3/psf_matching/` (+ 9 tests).
+- **PSF estimates (sigma px, D1/D2):** `g` 3.00/3.51, `r` 2.98/3.52, `i` 3.01/3.53, `z` 3.18/3.58, `y` 3.38/3.61 - D2 is broader in every band, so only D1 can be blurred to match (no deconvolution).
+- **Results:** MIXED D1 `0.9948 -> 0.9511` (paired `-0.0437`, CI `-0.0475..-0.0399`); D2_TO_D1 target D1 `0.8948 -> 0.7038` (paired `-0.1911`, CI `-0.2018..-0.1818`). Pipeline-probe AUC is unchanged by the matching (`0.9845 -> 0.9869`).
+- **Interpretation:** PSF difference is real but is **not** the fingerprint axis, and matching it destroys lens morphology. Another negative result for single-property explanations.
+
+## 2026-12-23 - Morphology Interventions (un_morphology_interventions_v3.py)
+- **Command:** python scripts/run_morphology_interventions_v3.py --n-boot 500 --max-objects 4000 (208.1s) -> `reports/lens_physics_v3/morphology_interventions/` (+ 10 tests). Arms: rot90, second-image flux x0.25/x2, peak-separation warp x0.75/x1.25.
+- **Results (MIXED / D1_TO_D2 / D2_TO_D1, AUC):** none `0.9814`/`0.7457`/`0.8974`; rot90 `-0.0002`/`+0.0008`/`-0.0003` (ns in every setting); peak2 x0.25 `-0.0118`/`+0.0071`/`-0.0127`; peak2 x2 `-0.0018`/`-0.0228`/`-0.0049`; separation x0.75 `-0.0833`/`-0.0685`/`-0.1135`; separation x1.25 `-0.0332`/`-0.0473`/`-0.0923`.
+- **Interpretation:** the ranking is rotation invariant (a positive, physically expected property) and strongly sensitive to multi-image geometry, but the response to second-image flux changes is direction-inconsistent across pipelines - flux-based reasoning is not stable across simulators.
+
+## 2026-12-23 - Target-Side Feature Normalisation (	arget_normalization_v3.py)
+- **Command:** python scripts/target_normalization_v3.py --n-boot 500 (73.1s) -> `reports/lens_physics_v3/target_normalization/` (+ 7 tests). LogReg trained per setting; target-only transforms fitted without labels. Tree models are invariant to every per-feature monotone transform, so this is tested on a scale-sensitive model.
+- **Results (AUC none -> moment match):** MIXED `0.9326 -> 0.9324`; D1_TO_D2 `0.5937 -> 0.6028` (`+0.0092`, CI `+0.0003..+0.0172`); D2_TO_D1 `0.7589 -> 0.7785` (`+0.0196`, CI `+0.0114..+0.0285`). Target z-score / robust / quantile transforms significantly **hurt** everywhere.
+- **Interpretation:** the first adaptation positive in both transfer directions: matching target moments to the source is cheap and consistent, but closes only ~4-8% of the gap.
+
+## 2026-12-23 - Shift-Aware Fusion (shift_aware_fusion_v3.py)
+- **Command:** python scripts/shift_aware_fusion_v3.py --n-boot 500 (63.1s) -> `reports/lens_physics_v3/shift_aware_fusion/` (+ 11 tests).
+- **Results (AUC, feature/CNN/fixed 0.5/agreement):** MIXED `0.9806`/`0.9864`/`0.9902`/`0.9893`; D1_TO_D2 `0.7446`/`0.7103`/`0.7583`/`0.7501`; D2_TO_D1 `0.8946`/`0.5925`/`0.8049`/`0.8142`.
+- **Interpretation:** agreement weighting improves the worst direction over fixed 0.5 (`+0.009`) but remains far below feature-only; agreement is a weak proxy for member reliability.
+
+## 2026-12-23 - Extended Invariant Features (	rain_lens_extended_v3.py)
+- **Command:** extraction python scripts/extract_lens_features_v2.py (93s, 119,049 objects) then python scripts/train_lens_extended_v3.py --n-boot 500 (43.0s) -> `reports/lens_physics_v3/extended_features/` (+ `src/lensed_agn/lens_features_v2.py`, 10 tests). Five new features: SED slope, band detection fraction, ring fraction, radial colour gradient, Einstein proxy; frozen 115 schema unchanged.
+- **Results (base 115 -> extended 120):** MIXED `0.9806 -> 0.9809` (`+0.0002`), D1_TO_D2 `0.7446 -> 0.7388` (`-0.0058`), D2_TO_D1 `0.8946 -> 0.8965` (`+0.0019`).
+- **Interpretation:** hand-crafted invariant features have saturated; improvement must come from representation learning, domain randomisation, or better data.
+
+## 2026-12-23 - CNN Dihedral TTA (evaluate_cnn_tta_v3.py)
+- **Command:** python scripts/evaluate_cnn_tta_v3.py --n-boot 500 (258.1s, CPU) -> `reports/lens_physics_v3/cnn_tta/` (+ 6 tests). Plain pass reproduces the saved predictions (max `|dp|` 0.0015, AUC equal to 1e-4).
+- **Results (plain -> TTA):** MIXED `0.9864 -> 0.9882` (`+0.0018`, CI `+0.0015..+0.0022`); D1_TO_D2 `0.7103 -> 0.7164` (`+0.0060`); D2_TO_D1 `0.5925 -> 0.5876` (`-0.0049`).
+- **Multi-seed:** not run - CPU-only PyTorch here; three to five full-data CNNs need GPU-days. The single-seed caveat remains.
+
+## 2026-12-23 - Submission Writer (write_submission_v3.py)
+- **New:** `src/lensed_agn/submission.py` + CLI `scripts/write_submission_v3.py` (+ 16 tests). Schema-agnostic: configurable input/output columns, score transform (identity/rank/probability), clipping, binarisation, constant extra columns, and an optional required-ID list that fixes coverage and order. CSV/TSV/parquet output. Exercised with a fake schema (`candidate_id, lens_score, survey`); when the official schema is published only flags change.
+
+## 2026-12-23 - Multi-Seed CNN (	rain_cnn_v3.py + ggregate_cnn_multiseed_v3.py)
+- **Environment:** installed 	orch 2.14.1+cu130 (CUDA build) on the RTX 2050 4 GB; added --num-workers (HDF5 reads were ~20x the GPU compute per batch) and --settings to the training script.
+- **Runs:** cnn4, seeds 42/101/202, all three settings -> `reports/cnn_v3_multiseed/` (+ 6 aggregation tests).
+- **Results (mean +/- SD over seeds; ensemble):** MIXED `0.9879 +/- 0.0013` (ensemble `0.9901`); D1_TO_D2 `0.6659 +/- 0.0440` (`0.6815`); D2_TO_D1 `0.5661 +/- 0.0264` (`0.5691`). Per-seed D1_TO_D2 range `0.6224-0.7103`.
+- **Interpretation:** the in-distribution CNN claim survives and the ensemble adds `+0.0014` AUC; under shift the single seed was optimistic and the seed spread (`0.044`) exceeds any CNN mitigation effect. The ensemble is significantly worse than the luckiest seed in both transfer directions. The CNN single-seed caveat in the README is replaced by three-seed means.

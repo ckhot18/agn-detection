@@ -1,0 +1,10 @@
+setting,comparison,metric,estimate,ci95_low,ci95_high,fraction_positive,n_boot
+MIXED,seed_ensemble_minus_best_seed_202,roc_auc,0.00139,0.00101,0.0018,1.0,1000
+MIXED,seed_ensemble_minus_best_seed_202,average_precision,0.00131,0.00094,0.00171,1.0,1000
+MIXED,seed_ensemble_minus_best_seed_202,recall_at_fpr_1pct,0.02796,0.00514,0.0387,0.995,1000
+D1_TO_D2,seed_ensemble_minus_best_seed_42,roc_auc,-0.02879,-0.03188,-0.02572,0.0,1000
+D1_TO_D2,seed_ensemble_minus_best_seed_42,average_precision,-0.02866,-0.0343,-0.02354,0.0,1000
+D1_TO_D2,seed_ensemble_minus_best_seed_42,recall_at_fpr_1pct,-0.03889,-0.05058,-0.0128,0.002,1000
+D2_TO_D1,seed_ensemble_minus_best_seed_42,roc_auc,-0.02338,-0.02616,-0.02061,0.0,1000
+D2_TO_D1,seed_ensemble_minus_best_seed_42,average_precision,-0.00623,-0.00907,-0.00332,0.0,1000
+D2_TO_D1,seed_ensemble_minus_best_seed_42,recall_at_fpr_1pct,0.00156,-0.0049,0.00868,0.697,1000

@@ -1,13 +1,13 @@
 # CURRENT STATUS
 
-**Last updated:** 2026-12-22
-**Current phase:** `raw_v3` Physics-Informed Multi-Band Features Complete (`lens_115` HistGB `MIXED` AUC `0.9807`, `D1_TO_D2` `0.7446`, `D2_TO_D1` `0.8946`)
+**Last updated:** 2026-12-23
+**Current phase:** `raw_v3` Fingerprint Decomposition + Morphology/PSF Interventions + Adaptation Positives
+**Headline new results:** style axis does not explain lens detection (`reports/physics_vs_fingerprint/`); matched PSF is not the fingerprint and harms AUC; target moment matching is the first adaptation that helps both transfer directions; submission writer is ready for the January schema.
 **Latest dataset version:** `raw_v3` (`data/raw/all_data`, `901,298` FITS files / `199,996` objects / `119,049` complete 5-band objects)
 **Current Git branch:** `main`
 
 ## Completed
-- Phases 1–10: Dataset audit, manifest/splits/EDA, classical baselines, domain-shift diagnostics, feature-group ablation, image interventions, paired bootstrap, and CORAL.
-- Phase 11: Improved 5-Band CNN (`CNN-4`: `0.9601 ± 0.0042` `MIXED` AUC on `raw_v2`).
+- Phases 1–10: Dataset audit, manifest/splits/EDA, classical baselines, domain-shift diagnostics, feature-group ablation, image interventions, paired bootstrap, and CORAL.- Phase 11: Improved 5-Band CNN (`CNN-4`: `0.9601 ± 0.0042` `MIXED` AUC on `raw_v2`).
 - Phase 11D: Domain-Adversarial 5-Band CNN (`DANN`, $\lambda_{\text{grl}}=0.25$) on `raw_v2`.
 - `raw_v3` audit, manifest, HDF5 conversion, splits, E1/CNN baselines, and domain-shift diagnostics (E1 pipeline AUC `0.9600`; CNN-4 embedding `0.9993`).
 - `raw_v3` physics-informed multi-band features (115 features) plus masked extraction for all `80,947` incomplete-band objects, all-object splits, and the lens benchmark/ablations (see [`LENS_PHYSICS_REPORT.md`](../reports/lens_physics_v3/LENS_PHYSICS_REPORT.md)):
@@ -27,13 +27,24 @@
   - Single-property interventions (`interventions/`): background subtraction, background+noise normalisation, blur σ=1, brightness ×0.5, and upward noise matching. None closes the gap; the largest effect is the flux-rescaling normalisation, and the sign of the others is direction-dependent.
   - External validation (`EXTERNAL_VALIDATION.md`): blocked - no official test release, third simulator, or real data; conclusions stay restricted to `D1`/`D2`.
   - Leakage/grouping audit (`reports/leakage_audit_v3/LEAKAGE_AUDIT_REPORT.md`): same-ID simsets are unrelated (coordinates, outer-region correlations, background, peaks all like random pairs); a full scan finds a continuous near-duplicate relationship (267,209 strict pairs, 11.2% of objects, a 10,361-object giant component) with no usable grouping threshold, so object-level splits are retained and the limitation is documented (`reports/splits_v3/GROUPING_DECISION.md`). `raw_v2` already kept ID pairs in the same partition.
+- 2026-12-23 fingerprint/robustness block (all with tests and reports):
+  - **Physics vs. simulator fingerprint** (`reports/physics_vs_fingerprint/`): within-style and overlap-matched lens AUC stay within ~0.03 of the overall AUC for both HistGB and CNN-4, and the style score alone predicts the lens label at chance (0.475-0.489). The simple "models rank by global simulator style" hypothesis is not supported; the pipeline-dependent information is local (32/115 features reverse direction).
+  - **Matched-PSF intervention** (`reports/lens_physics_v3/psf_matching/`): D2 is broader than D1 in every band; blurring D1 to match significantly hurts (MIXED D1 `-0.0437`, D2_TO_D1 `-0.1911`) and does not reduce pipeline separability (`0.9845 -> 0.9869`).
+  - **Morphology interventions** (`reports/lens_physics_v3/morphology_interventions/`): ranking is rotation invariant (rot90 deltas <=0.0008), strongly sensitive to peak-separation warps, and direction-inconsistent under second-image flux changes.
+  - **Target moment matching** (`reports/lens_physics_v3/target_normalization/`): the only adaptation positive in both transfer directions (`+0.0092` D1_TO_D2, `+0.0196` D2_TO_D1 AUC on LogReg); target z-score/robust/quantile transforms hurt.
+  - **Shift-aware fusion** (`reports/lens_physics_v3/shift_aware_fusion/`): agreement weighting improves on fixed 0.5 in the worst direction (`0.8049 -> 0.8142`) but not on feature-only (`0.8946`).
+  - **Extended invariant features** (`reports/lens_physics_v3/extended_features/`): five new features are neutral (`+0.0002` MIXED, `-0.0058` D1_TO_D2, `+0.0019` D2_TO_D1) - hand-crafted features have saturated.
+  - **CNN dihedral TTA** (`reports/lens_physics_v3/cnn_tta/`): `+0.0018` MIXED, `+0.0060` D1_TO_D2, `-0.0049` D2_TO_D1.
+  - **Multi-seed CNN** (`reports/cnn_v3_multiseed/`): three seeds (42/101/202) give `0.9879 ± 0.0013` MIXED (ensemble `0.9901`), `0.6659 ± 0.0440` D1_TO_D2 and `0.5661 ± 0.0264` D2_TO_D1. The single seed was optimistic under shift; the seed ensemble is significantly worse than the luckiest seed in both transfer directions.
+  - **Submission writer** (`src/lensed_agn/submission.py`, `scripts/write_submission_v3.py`): schema-agnostic CLI with transforms, clipping, binarisation, required-ID coverage, and constant columns; 16 tests with a fake schema.
 
 ## Next priorities
-1. Submission writer CLI and official-validation integration when the test set and metric are released.
-2. Shift-aware fusion of physics-informed features with the CNN (fixed equal weights were unsafe in `D2_TO_D1`).
-3. Masked self-supervised pretraining across all `199,996` objects.
+1. Integrate the official validation set, metric and schema when released; run `scripts/write_submission_v3.py` against the real schema.
+2. Domain-randomised training (PSF/noise/background augmentation across both simulators) - the evidence says alignment tricks and single-property matching fail, so change what the model can use during training instead.
+3. Masked self-supervised pretraining across all `199,996` objects, then fine-tune.
 4. TENT-style entropy minimisation and Fourier Domain Adaptation for the CNN (AdaBN was tested and rejected).
-5. Multi-seed CNN retraining, which needs several GPU-hours and was not run in this phase.
+5. Combine TTA with the multi-seed ensemble and re-run fusion with the seed-averaged CNN (the plain 3-seed evaluation is done).
+6. Optional: carry target moment matching into the final pipeline (small but positive in both directions).
 
 The full plan for the two current objectives (lens finding and a publishable
 paper with the challenge team) is in

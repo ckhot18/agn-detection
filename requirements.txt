@@ -9,3 +9,4 @@ jupyterlab
 ipykernel
 tqdm
 pyarrow
+h5py

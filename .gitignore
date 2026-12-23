@@ -21,6 +21,7 @@ reports/logs/
 # Regenerable model checkpoints are kept locally; experiment predictions,
 # configurations and reports remain trackable.
 experiments/**/model.joblib
+experiments/**/best_model.pt
 
 # Large regenerable intermediate tables (run the producing script to rebuild).
 reports/splits_v3/near_duplicate_pairs.csv

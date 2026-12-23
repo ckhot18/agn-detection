@@ -34,8 +34,8 @@ HistGradientBoosting unless noted. `MIXED` is in-distribution. The other columns
 | E1 features (56) | 0.9558 | 0.6384 | 0.6550 |
 | Physics-informed (115) | 0.9807 ± 0.0002 | 0.7446 | 0.8946 ± 0.0017 |
 | Physics core (90) | 0.9794 | **0.7627** | 0.8782 |
-| CNN-4 | **0.9864** | 0.7103 | 0.5925 |
-| CNN + physics fusion | **0.9902** | **0.7583** | 0.8049 |
+| CNN-4 (3-seed mean) | **0.9879 ± 0.0013** | 0.6659 ± 0.0440 | 0.5661 ± 0.0264 |
+| CNN + physics fusion (seed 42) | **0.9902** | **0.7583** | 0.8049 |
 
 Additional findings:
 
@@ -44,6 +44,10 @@ Additional findings:
 - Multi-peak features are the most transferable group (median two-direction transfer 0.597). Relative band ratios are the least (0.349).
 - No tested mitigation closes the transfer gap: CORAL, DANN, AdaBN, post-hoc calibration, and stability-based feature selection all fail to improve cross-pipeline performance.
 - The simulation family is highly self-similar. Numeric IDs do not pair related cutouts, but a full scan finds 267,209 strict near-duplicate pairs (11.2% of objects) with no usable grouping threshold. Object-level splits are retained, and independent-field generalisation is not claimed. See [`GROUPING_DECISION.md`](reports/splits_v3/GROUPING_DECISION.md).
+- The global simulator-style axis does not explain lens detection: within-style and overlap-matched AUC stay within ~0.03 of the overall AUC, and a style score alone predicts the lens label at chance. The pipeline-dependent information is local and feature-specific. See [`physics_vs_fingerprint/`](reports/physics_vs_fingerprint/).
+- No single-property intervention closes the transfer gap. Matched-PSF blurring significantly hurts AUC and leaves pipeline separability unchanged; rotation of the cutouts leaves the ranking unchanged; second-image flux changes have direction-inconsistent effects.
+- Target moment matching is the only adaptation positive in both transfer directions (+0.009 `D1_TO_D2`, +0.020 `D2_TO_D1` AUC for logistic regression); five additional invariant features and dihedral CNN TTA are neutral-to-mixed. A schema-agnostic submission writer is ready for the January schema.
+- Multi-seed CNN (3 seeds): 0.9879 ± 0.0013 (`MIXED`), 0.6659 ± 0.0440 (`D1_TO_D2`), 0.5661 ± 0.0264 (`D2_TO_D1`). The single seed was optimistic under shift; the seed ensemble helps only in-distribution.
 
 ## Repository Layout
 
@@ -53,7 +57,7 @@ agn-detection/
 ├── docs/                     # Project documentation (status, log, plan, handbooks)
 ├── src/lensed_agn/           # Reusable package (features, evaluation, CNN, data)
 ├── scripts/                  # Reproducible experiment entry points
-├── tests/                    # Unit and integration tests (124 passing)
+├── tests/                    # Unit and integration tests (230 passing)
 ├── reports/                  # Scientific reports and machine-readable results
 ├── experiments/              # Saved predictions and small model artifacts
 ├── notebooks/                # Exploratory notebooks
@@ -68,6 +72,8 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m pip install -r requirements-dev.txt
 ```
+
+For the CNN scripts, install PyTorch for your hardware (CPU or the CUDA build matching your driver) from <https://pytorch.org>; it is not pinned in the lock because the right wheel depends on the GPU. `scikit-learn==1.8.0` is pinned in the lock because the saved model artifacts were pickled with it (newer versions fail to unpickle them).
 
 ## Reproducing the Results
 
@@ -86,6 +92,17 @@ python scripts/band_ablation_v3.py                              # leave-one-band
 python scripts/feature_evidence_v3.py                           # per-feature evidence
 python scripts/operational_evaluation_v3.py                     # prevalence-aware operations
 python scripts/assemble_definitive_results_v3.py                # definitive uncertainty table
+python scripts/physics_vs_fingerprint_v3.py                     # style vs. lens-signal decomposition
+python scripts/run_psf_matching_v3.py --n-boot 1000             # matched-PSF intervention
+python scripts/run_morphology_interventions_v3.py --n-boot 1000 # morphology interventions
+python scripts/target_normalization_v3.py --n-boot 1000         # label-free target adaptation
+python scripts/shift_aware_fusion_v3.py --n-boot 1000           # agreement-weighted fusion
+python scripts/extract_lens_features_v2.py                      # five extended invariant features
+python scripts/train_lens_extended_v3.py --n-boot 1000          # 115 vs. 120 features
+python scripts/evaluate_cnn_tta_v3.py --n-boot 1000             # CNN dihedral TTA
+python scripts/train_cnn_v3.py --configs cnn4 --seeds 42 101 202 --num-workers 4
+python scripts/aggregate_cnn_multiseed_v3.py --n-boot 1000      # multi-seed CNN summary
+python scripts/write_submission_v3.py --predictions <preds> --out submissions/submission.csv
 ```
 
 ## Documentation
@@ -111,4 +128,4 @@ python scripts/assemble_definitive_results_v3.py                # definitive unc
 - Test splits are balanced (about 50% lenses). Precision-like metrics are therefore reported per assumed prevalence. AUC and recall at a fixed false-positive rate are prevalence-independent.
 - Pixel values are uncalibrated. All brightness and colour statements are relative. No absolute photometry is claimed.
 - All conclusions are restricted to the two simulated pipelines `D1` and `D2`. No third simulator, real observations, or official test set is available locally.
-- CNN results are single-seed. Feature-model results are five-seed means.
+- CNN results are three-seed means ± SD for the plain CNN (seeds 42/101/202); TTA and fusion results remain seed 42. Feature-model results are five-seed means.

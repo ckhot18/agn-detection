@@ -197,7 +197,7 @@ on this shift.
 
 - Feature-model results are stable across five seeds (direction consistent in
   5/5 for every comparison).
-- CNN results are a single seed (42).
+- CNN results are three-seed means (42/101/202): `0.9879 ± 0.0013` MIXED, `0.6659 ± 0.0440` D1_TO_D2, `0.5661 ± 0.0264` D2_TO_D1. TTA and fusion remain seed 42.
 - Only two simulated pipelines exist here; no third pipeline, and no real
   observational validation.  The official challenge test set is not released,
   so external validation remains blocked

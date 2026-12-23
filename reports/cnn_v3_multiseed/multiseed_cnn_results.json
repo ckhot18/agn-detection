@@ -1,0 +1,147 @@
+{
+  "generated_at": "2026-12-23T11:54:00.729547+00:00",
+  "runtime_seconds": 31.96,
+  "config": "cnn4",
+  "settings": {
+    "MIXED": {
+      "setting": "MIXED",
+      "n_seeds": 3,
+      "seeds": "42 101 202",
+      "roc_auc_mean": 0.9878595118044661,
+      "roc_auc_sd": 0.0012872953973661187,
+      "roc_auc_min": 0.9863811552341119,
+      "roc_auc_max": 0.9887327640552294,
+      "average_precision_mean": 0.9878774397571695,
+      "average_precision_sd": 0.0012969705163032106,
+      "recall_at_fpr_1pct_mean": 0.7850352309585057,
+      "recall_at_fpr_1pct_sd": 0.01590078443355139,
+      "ensemble_roc_auc": 0.9901237007128464,
+      "ensemble_average_precision": 0.9900469477962873,
+      "ensemble_recall_at_fpr_1pct": 0.8194832792752489
+    },
+    "D1_TO_D2": {
+      "setting": "D1_TO_D2",
+      "n_seeds": 3,
+      "seeds": "42 101 202",
+      "roc_auc_mean": 0.6658628362240607,
+      "roc_auc_sd": 0.043989647677482126,
+      "roc_auc_min": 0.6223538204685466,
+      "roc_auc_max": 0.7103178565140702,
+      "average_precision_mean": 0.6900640730326341,
+      "average_precision_sd": 0.030872825088124556,
+      "recall_at_fpr_1pct_mean": 0.10364208633093526,
+      "recall_at_fpr_1pct_sd": 0.02494085409455108,
+      "ensemble_roc_auc": 0.6815318681292056,
+      "ensemble_average_precision": 0.6961079045284138,
+      "ensemble_recall_at_fpr_1pct": 0.09307553956834533
+    },
+    "D2_TO_D1": {
+      "setting": "D2_TO_D1",
+      "n_seeds": 3,
+      "seeds": "42 101 202",
+      "roc_auc_mean": 0.5661481978737135,
+      "roc_auc_sd": 0.026437552849312186,
+      "roc_auc_min": 0.5395792648779822,
+      "roc_auc_max": 0.5924523821204949,
+      "average_precision_mean": 0.5895008504404526,
+      "average_precision_sd": 0.009492592165832535,
+      "recall_at_fpr_1pct_mean": 0.0454781511981601,
+      "recall_at_fpr_1pct_sd": 0.0059151863685073525,
+      "ensemble_roc_auc": 0.5690681871122503,
+      "ensemble_average_precision": 0.5896004291963423,
+      "ensemble_recall_at_fpr_1pct": 0.04340084576007122
+    }
+  },
+  "ensemble_deltas": [
+    {
+      "setting": "MIXED",
+      "comparison": "seed_ensemble_minus_best_seed_202",
+      "metric": "roc_auc",
+      "estimate": 0.00139,
+      "ci95_low": 0.00101,
+      "ci95_high": 0.0018,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "comparison": "seed_ensemble_minus_best_seed_202",
+      "metric": "average_precision",
+      "estimate": 0.00131,
+      "ci95_low": 0.00094,
+      "ci95_high": 0.00171,
+      "fraction_positive": 1.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "MIXED",
+      "comparison": "seed_ensemble_minus_best_seed_202",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": 0.02796,
+      "ci95_low": 0.00514,
+      "ci95_high": 0.0387,
+      "fraction_positive": 0.995,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "comparison": "seed_ensemble_minus_best_seed_42",
+      "metric": "roc_auc",
+      "estimate": -0.02879,
+      "ci95_low": -0.03188,
+      "ci95_high": -0.02572,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "comparison": "seed_ensemble_minus_best_seed_42",
+      "metric": "average_precision",
+      "estimate": -0.02866,
+      "ci95_low": -0.0343,
+      "ci95_high": -0.02354,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D1_TO_D2",
+      "comparison": "seed_ensemble_minus_best_seed_42",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": -0.03889,
+      "ci95_low": -0.05058,
+      "ci95_high": -0.0128,
+      "fraction_positive": 0.002,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "comparison": "seed_ensemble_minus_best_seed_42",
+      "metric": "roc_auc",
+      "estimate": -0.02338,
+      "ci95_low": -0.02616,
+      "ci95_high": -0.02061,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "comparison": "seed_ensemble_minus_best_seed_42",
+      "metric": "average_precision",
+      "estimate": -0.00623,
+      "ci95_low": -0.00907,
+      "ci95_high": -0.00332,
+      "fraction_positive": 0.0,
+      "n_boot": 1000
+    },
+    {
+      "setting": "D2_TO_D1",
+      "comparison": "seed_ensemble_minus_best_seed_42",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": 0.00156,
+      "ci95_low": -0.0049,
+      "ci95_high": 0.00868,
+      "fraction_positive": 0.697,
+      "n_boot": 1000
+    }
+  ]
+}

@@ -256,13 +256,17 @@ where evidence exists.
 - [x] CNN/feature rank fusion, calibration transfer, stability-based selection, AdaBN, single-property image interventions.
 - [x] Per-feature transfer evidence and prevalence-aware operational evaluation.
 - [x] Cutout-pairing/leakage audit: numeric IDs do not pair related cutouts; pervasive near-duplicate similarity has no usable grouping threshold, so object-level splits are retained and the limitation documented.
+- [x] Physics-vs-fingerprint decomposition: the global style axis does not explain lens detection; pipeline-dependent information is local.
+- [x] Matched-PSF and morphology interventions (rotation controls, second-image flux, peak-separation warp).
+- [x] Label-free adaptation: target moment matching (positive in both directions), agreement-weighted fusion, five extended invariant features, CNN dihedral TTA.
+- [x] Submission writer CLI with tests (schema-agnostic; official schema integration still blocked).
 
 Remaining, blocked, or explicitly out of scope for now:
 
-- [ ] Official challenge test-set integration and submission pipeline (test set not released; metric unpublished).
-- [ ] Multi-seed CNN retraining (GPU-hours).
-- [ ] Matched-PSF and morphology interventions.
+- [ ] Official challenge test-set integration and final submission (test set not released; metric unpublished).
+- [ ] Multi-seed CNN retraining (GPU-hours; CPU-only PyTorch in the current environment).
 - [ ] Doubles/quads sub-classification (subtype labels not available).
 - [ ] External validation with a third simulator or real observations.
+- [ ] Domain-randomised training and masked self-supervised pretraining (next priorities, not yet run).
 
 The current research plan is maintained in `reports/RESEARCH_PLAN_JAN.md`.

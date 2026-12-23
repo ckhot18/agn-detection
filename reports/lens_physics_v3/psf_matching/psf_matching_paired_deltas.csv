@@ -1,0 +1,7 @@
+setting,test_pipeline,comparison,no_op,metric,estimate,ci95_low,ci95_high,fraction_positive,n_boot
+MIXED,D1,match_D1_to_D2_psf_minus_none,False,roc_auc,-0.04373,-0.0475,-0.03988,0.0,500
+MIXED,D1,match_D1_to_D2_psf_minus_none,False,average_precision,-0.0502,-0.05507,-0.04535,0.0,500
+MIXED,D1,match_D1_to_D2_psf_minus_none,False,recall_at_fpr_1pct,-0.501,-0.53596,-0.43233,0.0,500
+D2_TO_D1,D1,match_D1_to_D2_psf_minus_none,False,roc_auc,-0.19107,-0.20177,-0.18176,0.0,500
+D2_TO_D1,D1,match_D1_to_D2_psf_minus_none,False,average_precision,-0.1722,-0.18193,-0.16256,0.0,500
+D2_TO_D1,D1,match_D1_to_D2_psf_minus_none,False,recall_at_fpr_1pct,-0.20031,-0.23761,-0.15322,0.0,500

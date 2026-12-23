@@ -57,12 +57,25 @@ the README and the evidence synthesis.
 | 6 | Doubles/quads sub-classifier | New capability, but **blocked**: subtype labels are not in our files; request the label tables from the organisers | blocked |
 | 7 | Larger/new CNN architecture | Diminishing returns vs the domain gap | high |
 
+**Status (2026-12-23):** dihedral TTA done (+0.0018 MIXED, +0.0060 D1_TO_D2, -0.0049 D2_TO_D1); multi-seed
+retraining done for three seeds (CNN 0.9879 ± 0.0013 MIXED, 0.6659 ± 0.0440 D1_TO_D2,
+0.5661 ± 0.0264 D2_TO_D1; the single seed was optimistic under shift). Target normalisation done: moment matching is positive in
+both directions (+0.0092 / +0.0196), aggressive target re-scaling is harmful, and tree models are invariant
+by construction. Shift-aware fusion done: agreement weighting improves the worst direction over fixed 0.5
+(0.8049 -> 0.8142) but not feature-only (0.8946).
+
 ### 1.3 Robustness
 - Matched-PSF intervention (estimate the effective PSF from point-like peaks,
   convolve the sharper pipeline to match) - the main open intervention.
 - Morphology-specific interventions (arc strength, peak separation) where
   physically meaningful.
 - Keep every intervention single-property and paired-bootstrap evaluated.
+
+**Status (2026-12-23): both run.** Matched PSF: D2 is broader in every band; blurring
+D1 to match significantly hurts (MIXED D1 -0.0437, D2_TO_D1 -0.1911) and leaves
+pipeline separability unchanged (0.9845 -> 0.9869). Morphology: the ranking is
+rotation invariant (deltas <= 0.0008), separation-sensitive, and direction-inconsistent
+for second-image flux changes. Reports under `reports/lens_physics_v3/`.
 
 ---
 
@@ -134,7 +147,9 @@ Recommendation: **A**, with **B** as the positive-method core and **C** folded i
   counts descriptively only.
 
 ## Immediate next actions
-1. Submission writer skeleton with tests.
+1. Submission writer skeleton with tests. **Done:** `scripts/write_submission_v3.py` + `src/lensed_agn/submission.py`.
 2. Email request to the organisers for (a) doubles/quads labels, (b) the
    official metric, (c) the validation set definition.
-3. Multi-seed CNN when GPU time allows.
+3. Multi-seed CNN when GPU time allows. **Blocked here:** CPU-only PyTorch.
+4. Domain-randomised training and masked self-supervised pretraining - the two
+   directions the evidence now favours.

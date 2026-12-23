@@ -170,6 +170,16 @@ def run_tta(
                 "saved_auc": float(compute_binary_metrics(y_test, saved)["roc_auc"]),
             }
         )
+        pd.DataFrame(
+            {
+                "object_id": te_ids,
+                "label": y_test,
+                "pipeline_code": te_df["pipeline_code"].to_numpy(),
+                "class_code": te_df["class_code"].to_numpy(),
+                "prob_plain": plain,
+                "prob_dihedral_tta": tta,
+            }
+        ).to_parquet(out_dir / f"predictions_{setting}.parquet", index=False)
         for name, probs in (("plain", plain), ("dihedral_tta", tta)):
             metrics = compute_binary_metrics(y_test, probs)
             summary_rows.append(

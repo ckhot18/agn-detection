@@ -1,0 +1,7 @@
+setting,comparison,metric,estimate,ci95_low,ci95_high,fraction_positive,n_boot
+MIXED,retrained_clean_minus_frozen_clean,roc_auc,0.00039,3e-05,0.0008,0.982,500
+MIXED,retrained_clean_minus_frozen_clean,average_precision,0.00029,-8e-05,0.00069,0.934,500
+D1_TO_D2,retrained_clean_minus_frozen_clean,roc_auc,-0.00646,-0.00969,-0.00356,0.0,500
+D1_TO_D2,retrained_clean_minus_frozen_clean,average_precision,-0.00155,-0.00555,0.00257,0.186,500
+D2_TO_D1,retrained_clean_minus_frozen_clean,roc_auc,0.00479,0.00331,0.00642,1.0,500
+D2_TO_D1,retrained_clean_minus_frozen_clean,average_precision,0.00406,0.00258,0.00564,1.0,500

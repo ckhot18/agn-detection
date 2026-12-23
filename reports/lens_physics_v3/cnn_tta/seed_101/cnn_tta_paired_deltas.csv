@@ -1,0 +1,10 @@
+setting,comparison,metric,estimate,ci95_low,ci95_high,fraction_positive,n_boot
+MIXED,dihedral_tta_minus_plain,roc_auc,0.00113,0.00083,0.0014,1.0,500
+MIXED,dihedral_tta_minus_plain,average_precision,0.00108,0.00076,0.00137,1.0,500
+MIXED,dihedral_tta_minus_plain,recall_at_fpr_1pct,0.01678,0.00263,0.03205,0.992,500
+D1_TO_D2,dihedral_tta_minus_plain,roc_auc,0.00297,0.00113,0.00507,0.998,500
+D1_TO_D2,dihedral_tta_minus_plain,average_precision,0.00243,0.00078,0.00438,0.998,500
+D1_TO_D2,dihedral_tta_minus_plain,recall_at_fpr_1pct,0.01147,0.00045,0.02238,0.982,500
+D2_TO_D1,dihedral_tta_minus_plain,roc_auc,0.00389,0.00216,0.00576,1.0,500
+D2_TO_D1,dihedral_tta_minus_plain,average_precision,0.00347,0.00114,0.00575,0.998,500
+D2_TO_D1,dihedral_tta_minus_plain,recall_at_fpr_1pct,0.00022,-0.00657,0.00935,0.532,500

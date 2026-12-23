@@ -48,6 +48,7 @@ Additional findings:
 - No single-property intervention closes the transfer gap. Matched-PSF blurring significantly hurts AUC and leaves pipeline separability unchanged; rotation of the cutouts leaves the ranking unchanged; second-image flux changes have direction-inconsistent effects.
 - Target moment matching is the only adaptation positive in both transfer directions (+0.009 `D1_TO_D2`, +0.020 `D2_TO_D1` AUC for logistic regression); five additional invariant features and dihedral CNN TTA are neutral-to-mixed. A schema-agnostic submission writer is ready for the January schema.
 - Multi-seed CNN (3 seeds): 0.9879 ± 0.0013 (`MIXED`), 0.6659 ± 0.0440 (`D1_TO_D2`), 0.5661 ± 0.0264 (`D2_TO_D1`). The single seed was optimistic under shift; the seed ensemble helps only in-distribution.
+- SVM baselines do not beat the boosted trees (best RBF 0.9688 / 0.7139 / 0.8580). Domain-randomised training helps only on randomised renderings. Removing all cross-split near-duplicate groups costs at most 0.010 AUC. The best in-distribution model is agreement fusion of the TTA ensemble with the feature model (0.9918), but under shift the plain feature model remains the best (0.7446 / 0.8946).
 
 ## Repository Layout
 
@@ -57,7 +58,7 @@ agn-detection/
 ├── docs/                     # Project documentation (status, log, plan, handbooks)
 ├── src/lensed_agn/           # Reusable package (features, evaluation, CNN, data)
 ├── scripts/                  # Reproducible experiment entry points
-├── tests/                    # Unit and integration tests (230 passing)
+├── tests/                    # Unit and integration tests (259 passing)
 ├── reports/                  # Scientific reports and machine-readable results
 ├── experiments/              # Saved predictions and small model artifacts
 ├── notebooks/                # Exploratory notebooks

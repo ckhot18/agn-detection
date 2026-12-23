@@ -37,6 +37,11 @@
   - **CNN dihedral TTA** (`reports/lens_physics_v3/cnn_tta/`): `+0.0018` MIXED, `+0.0060` D1_TO_D2, `-0.0049` D2_TO_D1.
   - **Multi-seed CNN** (`reports/cnn_v3_multiseed/`): three seeds (42/101/202) give `0.9879 ± 0.0013` MIXED (ensemble `0.9901`), `0.6659 ± 0.0440` D1_TO_D2 and `0.5661 ± 0.0264` D2_TO_D1. The single seed was optimistic under shift; the seed ensemble is significantly worse than the luckiest seed in both transfer directions.
   - **Submission writer** (`src/lensed_agn/submission.py`, `scripts/write_submission_v3.py`): schema-agnostic CLI with transforms, clipping, binarisation, required-ID coverage, and constant columns; 16 tests with a fake schema.
+- 2026-12-24 five-hour improvement block:
+  - **SVM baselines** (`reports/lens_physics_v3/svm/`): linear `0.9323`/`0.5826`/`0.7636`, RBF `0.9688`/`0.7139`/`0.8580` (MIXED/D1_TO_D2/D2_TO_D1). No SVM beats HistGB; RBF on 12k objects is the second-best transfer model.
+  - **Domain-randomised feature training** (`reports/lens_physics_v3/domain_randomized_features/`): robust gains on randomised renderings (`+0.02..+0.05`) but significant losses on clean transfer (`-0.003..-0.032`). The real shift is not the randomised nuisance axes.
+  - **Near-duplicate grouped sensitivity** (`reports/leakage_sensitivity_v3/`): removing every cross-split near-duplicate group costs only `0.0037`/`0.0021`/`0.0101` AUC, while the removed objects score `0.92-0.999`. Leakage is real but does not drive the conclusions.
+  - **Multi-seed TTA + combined pipeline** (`reports/lens_physics_v3/cnn_tta/`, `combined_pipeline/`): TTA is consistently positive for MIXED/D1_TO_D2; agreement fusion gives the best MIXED score (`0.9918`) but no combination beats the plain feature model under shift (`0.7438` vs `0.7446`; `0.8085` vs `0.8946`). Target moment matching hurts trees (`-0.116`/`-0.140`) because prediction-time re-scaling moves objects across bin thresholds.
 
 ## Next priorities
 1. Integrate the official validation set, metric and schema when released; run `scripts/write_submission_v3.py` against the real schema.

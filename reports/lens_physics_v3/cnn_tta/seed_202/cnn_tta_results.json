@@ -1,0 +1,223 @@
+{
+  "generated_at": "2026-12-23T20:26:44.173019+00:00",
+  "runtime_seconds": 253.09,
+  "seed": 202,
+  "n_boot": 500,
+  "provenance": {
+    "recorded_at_utc": "2026-12-23T20:26:40.210014+00:00",
+    "git_commit": "858729fed1a8787578e8a904b45337a707355648",
+    "git_dirty": true,
+    "dirty_warning": "Git working tree is dirty; results may not be reproducible from commit alone.",
+    "script": {
+      "path": "D:\\Research\\agn-detection\\scripts\\evaluate_cnn_tta_v3.py",
+      "sha256": "b56dc2976ea72df64bc2c958c516ba8b5967b30a9ba6d9055050587b4c4fbf4e"
+    },
+    "source_sha256": {
+      "D:\\Research\\agn-detection\\scripts\\evaluate_cnn_tta_v3.py": "b56dc2976ea72df64bc2c958c516ba8b5967b30a9ba6d9055050587b4c4fbf4e",
+      "D:\\Research\\agn-detection\\scripts\\train_cnn_v3.py": "b017390f77f8d7683f02cb0dec35b01c24cab957c6c83e4ba61652576fc2b492",
+      "D:\\Research\\agn-detection\\src\\lensed_agn\\cnn_model.py": "cc572217d76a2a000c5ca1332aa17bf180ad65a8d208666a27e23074131779b8",
+      "D:\\Research\\agn-detection\\src\\lensed_agn\\lens_evaluation.py": "e4bdfbbf03d454508f849421a5a427229fbb0307dbfc78b751a26ab1f16cb68c"
+    },
+    "data_sha256": {
+      "data\\processed_v3\\images_v3.h5": "3ac37cd471e7e036bb2f11a027bf361c7f591c7b6b440c86ada9efee64dd3dcb",
+      "data\\interim_v3\\manifest_v3.parquet": "66194bbb6635d49d275b9f7e5c7456d4533b567ce6d4fd1586967cda9280353f",
+      "data\\interim_v3\\splits_v3.json": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c",
+      "D:\\Research\\agn-detection\\experiments\\cnn_v3\\cnn4\\MIXED\\seed_202\\best_model.pt": "d6a9c7f5594ff53cb86fb80a8c2ac6f03f220962917f973e989ce3ed392733a3",
+      "D:\\Research\\agn-detection\\experiments\\cnn_v3\\cnn4\\D1_TO_D2\\seed_202\\best_model.pt": "7b854101ae2983946092b88c02b3257aa7927925463446a3bc9d414f94f1e9cb",
+      "D:\\Research\\agn-detection\\experiments\\cnn_v3\\cnn4\\D2_TO_D1\\seed_202\\best_model.pt": "f360b23dcc619302a57e80bdfcac20dea063db726404cd22aa4e2cd8b3a34366"
+    },
+    "config": {
+      "tta": [
+        "rot0_flip0",
+        "rot0_flip1",
+        "rot1_flip0",
+        "rot1_flip1",
+        "rot2_flip0",
+        "rot2_flip1",
+        "rot3_flip0",
+        "rot3_flip1"
+      ],
+      "n_transforms": 8,
+      "n_boot": 500,
+      "multi_seed_retraining": "not run (CPU-only environment)"
+    },
+    "seeds": {
+      "global": 202
+    },
+    "environment": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "astropy": "8.0.3",
+      "photutils": "3.1.1",
+      "joblib": "1.6.0",
+      "torch": "2.14.1+cu130",
+      "h5py": "3.16.0"
+    }
+  },
+  "reproduction_check": [
+    {
+      "setting": "MIXED",
+      "max_abs_diff_vs_saved": 0.0012316107749938965,
+      "plain_auc": 0.9887319049685035,
+      "saved_auc": 0.9887327640552294
+    },
+    {
+      "setting": "D1_TO_D2",
+      "max_abs_diff_vs_saved": 0.0016440153121948242,
+      "plain_auc": 0.6223703008854703,
+      "saved_auc": 0.6223538204685466
+    },
+    {
+      "setting": "D2_TO_D1",
+      "max_abs_diff_vs_saved": 0.0011271834373474121,
+      "plain_auc": 0.5664317682145144,
+      "saved_auc": 0.5664129466226635
+    }
+  ],
+  "summary": [
+    {
+      "setting": "MIXED",
+      "arm": "plain",
+      "n_objects": 17859,
+      "roc_auc": 0.9887319049685035,
+      "average_precision": 0.9887321654965922,
+      "recall_at_fpr_1pct": 0.7915222010960743
+    },
+    {
+      "setting": "MIXED",
+      "arm": "dihedral_tta",
+      "n_objects": 17859,
+      "roc_auc": 0.9901160880757283,
+      "average_precision": 0.9900904155761721,
+      "recall_at_fpr_1pct": 0.8155687283301644
+    },
+    {
+      "setting": "D1_TO_D2",
+      "arm": "plain",
+      "n_objects": 8902,
+      "roc_auc": 0.6223703008854703,
+      "average_precision": 0.6656692418068058,
+      "recall_at_fpr_1pct": 0.09397482014388489
+    },
+    {
+      "setting": "D1_TO_D2",
+      "arm": "dihedral_tta",
+      "n_objects": 8902,
+      "roc_auc": 0.625405726159979,
+      "average_precision": 0.6635968052526022,
+      "recall_at_fpr_1pct": 0.08992805755395683
+    },
+    {
+      "setting": "D2_TO_D1",
+      "arm": "plain",
+      "n_objects": 8957,
+      "roc_auc": 0.5664317682145144,
+      "average_precision": 0.5940973706642834,
+      "recall_at_fpr_1pct": 0.052303583351880706
+    },
+    {
+      "setting": "D2_TO_D1",
+      "arm": "dihedral_tta",
+      "n_objects": 8957,
+      "roc_auc": 0.5664934930640814,
+      "average_precision": 0.5931991253077715,
+      "recall_at_fpr_1pct": 0.04673937235699978
+    }
+  ],
+  "paired_deltas": [
+    {
+      "setting": "MIXED",
+      "comparison": "dihedral_tta_minus_plain",
+      "metric": "roc_auc",
+      "estimate": 0.00138,
+      "ci95_low": 0.00108,
+      "ci95_high": 0.00169,
+      "fraction_positive": 1.0,
+      "n_boot": 500
+    },
+    {
+      "setting": "MIXED",
+      "comparison": "dihedral_tta_minus_plain",
+      "metric": "average_precision",
+      "estimate": 0.00136,
+      "ci95_low": 0.00101,
+      "ci95_high": 0.00168,
+      "fraction_positive": 1.0,
+      "n_boot": 500
+    },
+    {
+      "setting": "MIXED",
+      "comparison": "dihedral_tta_minus_plain",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": 0.02405,
+      "ci95_low": 0.00519,
+      "ci95_high": 0.0377,
+      "fraction_positive": 0.994,
+      "n_boot": 500
+    },
+    {
+      "setting": "D1_TO_D2",
+      "comparison": "dihedral_tta_minus_plain",
+      "metric": "roc_auc",
+      "estimate": 0.00304,
+      "ci95_low": 0.00061,
+      "ci95_high": 0.0056,
+      "fraction_positive": 0.992,
+      "n_boot": 500
+    },
+    {
+      "setting": "D1_TO_D2",
+      "comparison": "dihedral_tta_minus_plain",
+      "metric": "average_precision",
+      "estimate": -0.00207,
+      "ci95_low": -0.0046,
+      "ci95_high": 0.00019,
+      "fraction_positive": 0.042,
+      "n_boot": 500
+    },
+    {
+      "setting": "D1_TO_D2",
+      "comparison": "dihedral_tta_minus_plain",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": -0.00405,
+      "ci95_low": -0.01507,
+      "ci95_high": 0.00428,
+      "fraction_positive": 0.122,
+      "n_boot": 500
+    },
+    {
+      "setting": "D2_TO_D1",
+      "comparison": "dihedral_tta_minus_plain",
+      "metric": "roc_auc",
+      "estimate": 6e-05,
+      "ci95_low": -0.00174,
+      "ci95_high": 0.00203,
+      "fraction_positive": 0.53,
+      "n_boot": 500
+    },
+    {
+      "setting": "D2_TO_D1",
+      "comparison": "dihedral_tta_minus_plain",
+      "metric": "average_precision",
+      "estimate": -0.0009,
+      "ci95_low": -0.00312,
+      "ci95_high": 0.00141,
+      "fraction_positive": 0.218,
+      "n_boot": 500
+    },
+    {
+      "setting": "D2_TO_D1",
+      "comparison": "dihedral_tta_minus_plain",
+      "metric": "recall_at_fpr_1pct",
+      "estimate": -0.00556,
+      "ci95_low": -0.01335,
+      "ci95_high": 0.00034,
+      "fraction_positive": 0.032,
+      "n_boot": 500
+    }
+  ]
+}

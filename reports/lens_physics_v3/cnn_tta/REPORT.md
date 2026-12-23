@@ -22,6 +22,17 @@ to `1e-4`), so the TTA comparison is on the same footing.
 | D1_TO_D2 | 0.7103 | **0.7164** | **+0.0060** (+0.0035..+0.0084) |
 | D2_TO_D1 | **0.5925** | 0.5876 | **−0.0049** (−0.0068..−0.0030) |
 
+Per-seed TTA AUC (seeds 42 / 101 / 202, saved under `seed_{42,101,202}/`):
+
+| Setting | Plain | TTA | TTA − plain |
+|---|---|---|---|
+| MIXED | 0.9864 / 0.9885 / 0.9887 | 0.9882 / 0.9896 / 0.9901 | +0.0018 / +0.0011 / +0.0014 |
+| D1_TO_D2 | 0.7103 / 0.6649 / 0.6224 | 0.7164 / 0.6679 / 0.6254 | +0.0060 / +0.0030 / +0.0030 |
+| D2_TO_D1 | 0.5925 / 0.5396 / 0.5664 | 0.5876 / 0.5435 / 0.5665 | −0.0049 / +0.0039 / +0.0001 |
+
+TTA is a consistent small gain for MIXED and D1_TO_D2 across seeds; D2_TO_D1 is
+mixed. The 3-seed TTA ensemble reaches 0.9907 / 0.6844 / 0.5691.
+
 ## 3. Interpretation
 
 TTA gives a small, significant gain in-domain and in the `D1_TO_D2` direction,
@@ -35,5 +46,5 @@ in-distribution submission model, not a fix for the domain gap.
 Multi-seed CNN retraining was subsequently completed (three seeds, see
 [`../../cnn_v3_multiseed/REPORT.md`](../../cnn_v3_multiseed/REPORT.md)): plain
 CNN `0.9879 ± 0.0013` MIXED, `0.6659 ± 0.0440` D1_TO_D2, `0.5661 ± 0.0264`
-D2_TO_D1. TTA itself was evaluated only for seed 42; combining TTA with the
-seed ensemble remains open.
+D2_TO_D1. TTA was evaluated for all three seeds and the TTA seed ensemble is
+used in the combined-pipeline report.

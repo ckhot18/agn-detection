@@ -154,3 +154,23 @@
 - **Runs:** cnn4, seeds 42/101/202, all three settings -> `reports/cnn_v3_multiseed/` (+ 6 aggregation tests).
 - **Results (mean +/- SD over seeds; ensemble):** MIXED `0.9879 +/- 0.0013` (ensemble `0.9901`); D1_TO_D2 `0.6659 +/- 0.0440` (`0.6815`); D2_TO_D1 `0.5661 +/- 0.0264` (`0.5691`). Per-seed D1_TO_D2 range `0.6224-0.7103`.
 - **Interpretation:** the in-distribution CNN claim survives and the ensemble adds `+0.0014` AUC; under shift the single seed was optimistic and the seed spread (`0.044`) exceeds any CNN mitigation effect. The ensemble is significantly worse than the luckiest seed in both transfer directions. The CNN single-seed caveat in the README is replaced by three-seed means.
+
+## 2026-12-24 - SVM Baselines (	rain_lens_svm_v3.py)
+- **Command:** `python scripts/train_lens_svm_v3.py --n-boot 500` (89.9s) -> `reports/lens_physics_v3/svm/` (+ 8 tests). LinearSVC on the full train split and SVC(RBF) on a 12k stratified subsample; Platt scaling from training scores.
+- **Results (AUC MIXED / D1_TO_D2 / D2_TO_D1):** linear `0.9323`/`0.5826`/`0.7636`; RBF `0.9688`/`0.7139`/`0.8580`; HistGB reference `0.9806`/`0.7446`/`0.8946`.
+- **Interpretation:** no SVM beats HistGB, but the RBF kernel on only 12k objects is the second-best transfer model - the kernel matters far more than the loss.
+
+## 2026-12-24 - Domain-Randomised Feature Training (domain_randomization.py, extract_lens_features_dr_v3.py, 	rain_lens_dr_v3.py)
+- **Commands:** extraction 219s for 119,049 objects; comparison `140.1s` -> `reports/lens_physics_v3/domain_randomized_features/` (+ 11 tests). Randomises per-band blur <=1.5 px, flux scale, background, noise contrast and extra noise; morphology untouched.
+- **Results (AUC clean / randomised rendering):** base `0.9806`/`0.9245` (MIXED), `0.7446`/`0.6930` (D1_TO_D2), `0.8946`/`0.8379` (D2_TO_D1); `base_plus_dr` `0.9780`/`0.9721`, `0.7328`/`0.7323`, `0.8726`/`0.8510`.
+- **Interpretation:** randomisation robustly improves the randomised rendering (`+0.02..+0.05`, all CIs exclude 0) but significantly *hurts* clean transfer (`-0.003..-0.032`). The D1/D2 difference is not dominated by these nuisance axes, and augmentation-family invariance is not real-domain invariance.
+
+## 2026-12-24 - Near-Duplicate Grouped Sensitivity (leakage_sensitivity_v3.py)
+- **Command:** `python scripts/leakage_sensitivity_v3.py --n-boot 500` (66.4s) -> `reports/leakage_sensitivity_v3/` (+ 5 tests). All near-duplicate groups spanning train/val/test are removed and the benchmark re-evaluated.
+- **Results (frozen full -> cleaned; removed-objects AUC; retrained cleaned):** MIXED `0.9806 -> 0.9769` (removed `0.9990`; retrained `0.9773`, 498 groups, 1,942 test objects); D1_TO_D2 `0.7446 -> 0.7425` (`0.8390`; `0.7361`, 65 objects); D2_TO_D1 `0.8946 -> 0.8845` (`0.9203`; `0.8893`, 1,587 objects).
+- **Interpretation:** near-duplicate leakage is real (removed objects are near-perfectly recognised) but costs only `0.002-0.010` AUC - it does not drive the headline conclusions.
+
+## 2026-12-24 - Multi-Seed TTA and Combined Pipeline (evaluate_cnn_tta_v3.py, combined_pipeline_v3.py)
+- **TTA per seed:** MIXED `+0.0018`/`+0.0011`/`+0.0014`; D1_TO_D2 `+0.0060`/`+0.0030`/`+0.0030`; D2_TO_D1 `-0.0049`/`+0.0039`/`+0.0001` (seeds 42/101/202). TTA ensemble `0.9907`/`0.6844`/`0.5691`.
+- **Combined pipeline** (`combined_pipeline_v3.py --n-boot 500`, 95.1s) -> `reports/lens_physics_v3/combined_pipeline/` (+ 5 tests): agreement-weighted fusion of the TTA ensemble with the feature model is the best MIXED score in the project (`0.9918`) but no combination beats the plain feature model under shift (D1_TO_D2 best fused `0.7438` vs `0.7446`; D2_TO_D1 `0.8085` vs `0.8946`).
+- **Moment matching does not transfer from LogReg to HistGB:** it lowers AUC by `0.116`/`0.140` because prediction-time monotone re-scaling moves objects across the tree's bin thresholds. Trees are invariant to monotone transforms during training, not at prediction time.

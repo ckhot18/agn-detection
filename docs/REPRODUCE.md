@@ -65,6 +65,21 @@ python scripts/extract_lens_features_dr_v3.py
 script name is historical); `extract_lens_features_dr_v3.py` extracts the
 domain-randomised variants.
 
+Second-generation v4 physics features (83 features: multi-band matched
+detection, all-pair multiplet geometry/SED consistency, lens-galaxy-subtracted
+arc/ring morphology, azimuthal structure, cross-band coherence, and
+scale/texture). Complete objects come from `images_v3.h5`; incomplete objects
+use masked FITS extraction with per-object `band_mask`:
+
+```powershell
+python scripts/extract_lens_features_v4.py --subset complete --workers 6
+python scripts/extract_lens_features_v4.py --subset incomplete --incomplete-workers 12
+```
+
+`--subset all` runs both and merges into `data/processed_v3/lens_features_v4_all.parquet`
+(masked-band rows keep NaN in `MULTIBAND_REQUIRED_NAMES`). Provenance JSONs are
+written under `reports/lens_physics_v4/`.
+
 ## 3. CNN training
 
 The three CNN seeds (42, 101, 202) supply predictions used by the paired
@@ -101,6 +116,22 @@ written by `run_lens_domain_v3.py`, so keep that order. `calibrate_lens_v3.py`
 reads the saved feature models from `experiments/lens_v3/`;
 `operational_evaluation_v3.py` and `physics_vs_fingerprint_v3.py` also read
 saved seed-42 test predictions.
+
+Second-generation v4 feature benchmark (five HistGB seeds; main sets plus
+feature-group ablations; retrieval metrics and seed-42 paired bootstrap):
+
+```powershell
+python scripts/train_lens_v4_features.py --suite main --n-boot 1000
+python scripts/train_lens_v4_features.py --suite ablation --n-boot 0
+```
+
+Predictions are saved under `experiments/lens_v4/{setting}/{feature_set}/seed_{seed}/`
+and summaries, ablations, plots, provenance, and `REPORT.md` under
+`reports/lens_physics_v4/`. v4 features use raw calibrated pixel flux for
+cross-band SED ratios and are not invariant to per-band scaling; shape,
+arc, azimuthal, and scale-texture features are affine-calibration invariant.
+v4 feature design was informed by the v3 retrieval audit, so these results are
+post-hoc and target-informed.
 
 ## 5. Fusion, adaptation, interventions, feature-set challengers, leakage, and definitive table
 

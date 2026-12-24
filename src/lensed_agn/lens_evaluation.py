@@ -34,6 +34,7 @@ from sklearn.metrics import (
 
 DEFAULT_FPR_TARGETS: tuple[float, ...] = (0.01, 0.001)
 DEFAULT_RECALL_TARGETS: tuple[float, ...] = (0.90, 0.50)
+DEFAULT_FLAG_RATES: tuple[float, ...] = (0.001, 0.01, 0.05)
 
 
 def _safe_auc(y_true: np.ndarray, prob: np.ndarray) -> float:
@@ -68,6 +69,136 @@ def precision_at_recall(y_true: np.ndarray, prob: np.ndarray, target_recall: flo
     precision, recall, _ = precision_recall_curve(y, p)
     eligible = recall[:-1] >= target_recall
     return float(precision[:-1][eligible].max()) if eligible.any() else 0.0
+
+
+def top_k_budget_metrics(
+    y_true: np.ndarray, prob: np.ndarray, budget_fraction: float
+) -> dict[str, float]:
+    """Evaluate a label-free candidate selector that flags the top score fraction.
+
+    Exactly ``k = max(1, round(budget_fraction * n))`` objects with the
+    highest scores are flagged (stable descending sort, so ties are broken by
+    input order rather than by label).  This mirrors an inspection budget where
+    an astronomer can only follow up ``k`` candidates, independent of any
+    probability threshold or prevalence assumption.
+
+    Args:
+        y_true: Binary labels (0 = non-lens, 1 = lens).
+        prob: Scores; higher means more likely to be a lens.
+        budget_fraction: Fraction of objects to flag, in ``(0, 1]``.
+
+    Returns:
+        Dictionary with ``budget_fraction``, ``n_flagged``, ``precision``,
+        ``recall``, ``false_positive_rate``, ``enrichment`` (precision divided
+        by the sample lens fraction), and ``candidates_per_true_lens``.
+    """
+    y = np.asarray(y_true, dtype=int)
+    p = np.asarray(prob, dtype=float)
+    if y.shape != p.shape or y.ndim != 1:
+        raise ValueError("y_true and prob must be one-dimensional and aligned")
+    if len(y) == 0:
+        raise ValueError("Cannot compute candidate budget metrics on empty arrays")
+    if not 0.0 < budget_fraction <= 1.0:
+        raise ValueError("budget_fraction must be in (0, 1]")
+    n = len(y)
+    k = max(1, int(round(budget_fraction * n)))
+    order = np.argsort(-p, kind="mergesort")[:k]
+    flagged = np.zeros(n, dtype=bool)
+    flagged[order] = True
+    tp = int((flagged & (y == 1)).sum())
+    fp = int((flagged & (y == 0)).sum())
+    n_pos = int(y.sum())
+    n_neg = n - n_pos
+    prevalence = n_pos / n
+    precision = tp / k
+    recall = tp / n_pos if n_pos > 0 else float("nan")
+    fpr = fp / n_neg if n_neg > 0 else float("nan")
+    enrichment = precision / prevalence if prevalence > 0 else float("nan")
+    candidates_per_true_lens = (k / tp) if tp > 0 else float("nan")
+    return {
+        "budget_fraction": float(budget_fraction),
+        "n_flagged": int(k),
+        "precision": float(precision),
+        "recall": float(recall),
+        "false_positive_rate": float(fpr),
+        "enrichment": float(enrichment),
+        "candidates_per_true_lens": float(candidates_per_true_lens),
+    }
+
+
+def precision_at_prevalence(recall: float, false_positive_rate: float, prevalence: float) -> float:
+    """Convert a (recall, FPR) operating point to precision at a prevalence.
+
+    The test splits are balanced; real candidate streams are not.  Precision is
+    ``pi * recall / (pi * recall + (1 - pi) * false_positive_rate)``.
+    """
+    if not 0.0 < prevalence < 1.0:
+        raise ValueError("prevalence must be in (0, 1)")
+    denom = prevalence * recall + (1.0 - prevalence) * false_positive_rate
+    if denom <= 0.0:
+        return float("nan")
+    return float(prevalence * recall / denom)
+
+
+def retrieval_metrics_summary(
+    y_true: np.ndarray,
+    prob: np.ndarray,
+    fpr_targets: Iterable[float] = (0.001, 0.01),
+    flag_rates: Iterable[float] = DEFAULT_FLAG_RATES,
+) -> dict[str, float]:
+    """Compute a compact candidate-retrieval metric suite for one model.
+
+    Combines ranking metrics from :func:`compute_binary_metrics` with
+    label-free top-budget metrics (precision, recall, enrichment and
+    candidates-per-lens at fixed flagged fractions).  Key names avoid dots so
+    they can be flattened into CSV columns.
+    """
+    y = np.asarray(y_true, dtype=int)
+    p = np.asarray(prob, dtype=float)
+    base = compute_binary_metrics(y, p)
+    out: dict[str, float] = {
+        "roc_auc": float(base["roc_auc"]),
+        "average_precision": float(base["average_precision"]),
+        "n_objects": float(base["n_objects"]),
+        "positive_count": float(base["positive_count"]),
+    }
+    for target in fpr_targets:
+        label = f"{target * 100:g}".replace(".", "p")
+        out[f"recall_at_fpr_{label}pct"] = float(recall_at_fpr(y, p, target))
+    for budget in flag_rates:
+        label = f"{budget * 100:g}".replace(".", "p")
+        bm = top_k_budget_metrics(y, p, budget)
+        out[f"precision_at_top_{label}pct"] = bm["precision"]
+        out[f"recall_at_top_{label}pct"] = bm["recall"]
+        out[f"fpr_at_top_{label}pct"] = bm["false_positive_rate"]
+        out[f"enrichment_at_top_{label}pct"] = bm["enrichment"]
+        out[f"candidates_per_lens_top_{label}pct"] = bm["candidates_per_true_lens"]
+    return out
+
+
+def threshold_transfer_metrics(
+    y_true: np.ndarray, prob: np.ndarray, threshold: float
+) -> dict[str, float]:
+    """Summarise applying a fixed threshold (chosen on a source split) to target data."""
+    y = np.asarray(y_true, dtype=int)
+    p = np.asarray(prob, dtype=float)
+    pred = (p >= threshold).astype(int)
+    tp = int(((pred == 1) & (y == 1)).sum())
+    fp = int(((pred == 1) & (y == 0)).sum())
+    fn = int(((pred == 0) & (y == 1)).sum())
+    tn = int(((pred == 0) & (y == 0)).sum())
+    recall = tp / (tp + fn) if (tp + fn) > 0 else float("nan")
+    fpr = fp / (fp + tn) if (fp + tn) > 0 else float("nan")
+    precision = tp / (tp + fp) if (tp + fp) > 0 else float("nan")
+    return {
+        "threshold": float(threshold),
+        "n_flagged": int(tp + fp),
+        "flag_rate": float((tp + fp) / len(y)),
+        "recall": float(recall),
+        "false_positive_rate": float(fpr),
+        "precision": float(precision),
+        "balanced_accuracy": float(0.5 * (recall + (1.0 - fpr))),
+    }
 
 
 def expected_calibration_error(
@@ -196,7 +327,7 @@ def stratified_bootstrap_metrics(
     if not (len(y) == len(p) == len(s)):
         raise ValueError("y_true, prob, and strata must have the same length")
     metric_names = tuple(metrics)
-    point = compute_binary_metrics(y, p)
+    point = {name: _metric_value(y, p, name) for name in metric_names}
     strata_indices = _make_strata_indices(s)
     rng = np.random.default_rng(seed)
     samples: dict[str, list[float]] = {name: [] for name in metric_names}
@@ -207,16 +338,7 @@ def stratified_bootstrap_metrics(
         if len(np.unique(yb)) < 2:
             continue
         for name in metric_names:
-            if name == "roc_auc":
-                value = roc_auc_score(yb, pb)
-            elif name == "average_precision":
-                value = average_precision_score(yb, pb)
-            elif name.startswith("recall_at_fpr_"):
-                target = _parse_fpr_metric(name)
-                value = recall_at_fpr(yb, pb, target)
-            else:
-                raise ValueError(f"Unsupported bootstrap metric: {name!r}")
-            samples[name].append(float(value))
+            samples[name].append(float(_metric_value(yb, pb, name)))
 
     out: dict[str, dict[str, float]] = {}
     for name in metric_names:
@@ -243,6 +365,31 @@ def _parse_fpr_metric(name: str) -> float:
     return float(token.replace("p", ".")) / 100.0
 
 
+_BUDGET_METRIC_KEYS: dict[str, str] = {
+    "precision_at_top_": "precision",
+    "recall_at_top_": "recall",
+    "fpr_at_top_": "false_positive_rate",
+    "enrichment_at_top_": "enrichment",
+    "candidates_per_lens_top_": "candidates_per_true_lens",
+}
+
+
+def _metric_value(y_true: np.ndarray, prob: np.ndarray, name: str) -> float:
+    """Evaluate one named ranking or retrieval metric on the provided arrays."""
+    if name == "roc_auc":
+        return float(roc_auc_score(y_true, prob))
+    if name == "average_precision":
+        return float(average_precision_score(y_true, prob))
+    if name.startswith("recall_at_fpr_"):
+        return recall_at_fpr(y_true, prob, _parse_fpr_metric(name))
+    for prefix, key in _BUDGET_METRIC_KEYS.items():
+        if name.startswith(prefix) and name.endswith("pct"):
+            token = name[len(prefix) : -len("pct")]
+            budget = float(token.replace("p", ".")) / 100.0
+            return float(top_k_budget_metrics(y_true, prob, budget)[key])
+    raise ValueError(f"Unsupported bootstrap metric: {name!r}")
+
+
 def paired_stratified_bootstrap_delta(
     y_true: np.ndarray,
     prob_a: np.ndarray,
@@ -265,8 +412,8 @@ def paired_stratified_bootstrap_delta(
     if not (len(y) == len(pa) == len(pb) == len(s)):
         raise ValueError("All paired-bootstrap inputs must have the same length")
     metric_names = tuple(metrics)
-    point_a = compute_binary_metrics(y, pa)
-    point_b = compute_binary_metrics(y, pb)
+    point_a = {name: _metric_value(y, pa, name) for name in metric_names}
+    point_b = {name: _metric_value(y, pb, name) for name in metric_names}
     strata_indices = _make_strata_indices(s)
     rng = np.random.default_rng(seed)
     samples: dict[str, list[float]] = {name: [] for name in metric_names}
@@ -277,15 +424,7 @@ def paired_stratified_bootstrap_delta(
         if len(np.unique(yb)) < 2:
             continue
         for name in metric_names:
-            if name == "roc_auc":
-                da = roc_auc_score(yb, pab) - roc_auc_score(yb, pbb)
-            elif name == "average_precision":
-                da = average_precision_score(yb, pab) - average_precision_score(yb, pbb)
-            elif name.startswith("recall_at_fpr_"):
-                target = _parse_fpr_metric(name)
-                da = recall_at_fpr(yb, pab, target) - recall_at_fpr(yb, pbb, target)
-            else:
-                raise ValueError(f"Unsupported paired metric: {name!r}")
+            da = _metric_value(yb, pab, name) - _metric_value(yb, pbb, name)
             samples[name].append(float(da))
 
     out: dict[str, dict[str, float]] = {}

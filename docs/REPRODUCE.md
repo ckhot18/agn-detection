@@ -153,6 +153,20 @@ The combined pipeline averages TTA probabilities over the three CNN seeds and
 uses the saved seed-42 `lens_115` HistGB member, so it requires steps 3, 4, and
 the per-seed TTA directories above.
 
+Retrieval-oriented audit of saved predictions (no retraining):
+`scripts/retrieval_failure_audit_v3.py` reads the saved HistGB test predictions
+from step 4, the three-seed TTA predictions from step 6, the frozen complete
+feature table, and `images_v3.h5` for contact sheets:
+
+```powershell
+python scripts/retrieval_failure_audit_v3.py --n-boot 1000
+```
+
+It writes retrieval summaries, paired stratified-bootstrap deltas, threshold
+transfer, failure-taxonomy bins, error-group medians, contact sheets, and
+`REPORT.md` under `reports/retrieval_audit_v3/`. The script is deterministic for
+a given frozen feature table and saved predictions (seed 42, `n_boot=1000`).
+
 ## 7. README figure and example submission writer
 
 ```powershell

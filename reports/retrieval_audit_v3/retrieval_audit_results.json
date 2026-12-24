@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-24T15:14:10.328568+00:00",
+  "runtime_seconds": 373.04,
+  "provenance": {
+    "recorded_at_utc": "2026-12-24T15:14:10.033329+00:00",
+    "git_commit": "df6745418afdd0f3e8766df529340e3ee1dd53c0",
+    "git_dirty": true,
+    "dirty_warning": "Git working tree is dirty; results may not be reproducible from commit alone.",
+    "script": {
+      "path": "D:\\Research\\agn-detection\\scripts\\retrieval_failure_audit_v3.py",
+      "sha256": "7aa517b2ab256b9ec3ad8c70636f414284809759d9997a09b33eff5621b2c02b"
+    },
+    "source_sha256": {
+      "D:\\Research\\agn-detection\\scripts\\retrieval_failure_audit_v3.py": "7aa517b2ab256b9ec3ad8c70636f414284809759d9997a09b33eff5621b2c02b",
+      "D:\\Research\\agn-detection\\scripts\\shift_aware_fusion_v3.py": "e92cd2d015a6ed3c99c8878b5190184b3d4c0d4584c57b638685732326d16bbb",
+      "D:\\Research\\agn-detection\\src\\lensed_agn\\lens_evaluation.py": "73b303d91c7c88db89c3f998b28ec90d95b3c514f6943de00b7caca39ebe043d"
+    },
+    "data_sha256": {
+      "data\\processed_v3\\lens_features_v3.parquet": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947"
+    },
+    "config": {
+      "settings": [
+        "MIXED",
+        "D1_TO_D2",
+        "D2_TO_D1"
+      ],
+      "models": [
+        "e1_histgb",
+        "lens115_histgb",
+        "physics_core_histgb",
+        "cnn4_seed42",
+        "cnn_tta_3seed",
+        "fusion_fixed_0p5",
+        "fusion_agreement"
+      ],
+      "cnn_seeds": [
+        42,
+        101,
+        202
+      ],
+      "n_boot": 1000,
+      "seed": 42
+    },
+    "seeds": {
+      "global": 42,
+      "cnn": [
+        42,
+        101,
+        202
+      ]
+    },
+    "environment": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.8.0",
+      "astropy": "8.0.3",
+      "photutils": "3.1.1",
+      "joblib": "1.6.0",
+      "torch": "2.14.1+cu130",
+      "h5py": "3.16.0"
+    }
+  },
+  "contact_sheets": {
+    "MIXED": "contact_sheet_MIXED.png",
+    "D1_TO_D2": "contact_sheet_D1_TO_D2.png",
+    "D2_TO_D1": "contact_sheet_D2_TO_D1.png"
+  },
+  "n_retrieval_rows": 21,
+  "n_taxonomy_rows": 342
+}

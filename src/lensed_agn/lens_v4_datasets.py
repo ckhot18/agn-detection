@@ -216,3 +216,192 @@ def v4_metadata_fingerprints() -> dict[str, str]:
         "v4_feature_schema_hash": feature_schema_hash_v4(),
         "v4_n_features": str(len(V4_FEATURE_NAMES)),
     }
+
+
+V4_ALL_REQUIRED_METADATA: tuple[str, ...] = (
+    "object_id",
+    "pipeline_code",
+    "class_code",
+    "label",
+    "is_complete_5band",
+    "n_bands",
+)
+
+
+def load_v4_all_object_tables(
+    complete_path: Path,
+    incomplete_path: Path,
+    manifest_path: Path,
+    splits_all_path: Path,
+) -> tuple[pd.DataFrame, np.ndarray, dict[str, Any]]:
+    """Combine complete and incomplete v4 feature tables into one object table.
+
+    Rows are ordered complete-table rows followed by incomplete-table rows.
+    Every manifest object must appear exactly once and metadata must match the
+    manifest.  Native NaN values in incomplete rows are preserved so
+    HistGradientBoosting can use missingness patterns; complete rows must be
+    fully finite.  ``splits_all_path`` is the frozen all-object split file.
+    """
+    complete_df = pd.read_parquet(complete_path)
+    incomplete_df = pd.read_parquet(incomplete_path)
+    manifest_df = pd.read_parquet(manifest_path)
+    splits = json.loads(splits_all_path.read_text(encoding="utf-8"))
+
+    feature_names = list(V4_FEATURE_NAMES)
+    required_complete = {"object_id", "pipeline_code", "class_code", "label", *feature_names}
+    required_incomplete = {
+        "object_id",
+        "pipeline_code",
+        "class_code",
+        "label",
+        "n_bands",
+        "band_mask",
+        *feature_names,
+    }
+    missing_complete = required_complete - set(complete_df.columns)
+    missing_incomplete = required_incomplete - set(incomplete_df.columns)
+    if missing_complete:
+        raise ValueError(
+            f"Complete v4 table missing columns: {sorted(missing_complete)[:5]}"
+        )
+    if missing_incomplete:
+        raise ValueError(
+            f"Incomplete v4 table missing columns: {sorted(missing_incomplete)[:5]}"
+        )
+
+    required_manifest = {
+        "object_id",
+        "target",
+        "pipeline_code",
+        "class_code",
+        "is_complete_5band",
+        "n_bands",
+        "band_mask",
+    }
+    missing_manifest = required_manifest - set(manifest_df.columns)
+    if missing_manifest:
+        raise ValueError(
+            f"Manifest missing columns: {sorted(missing_manifest)[:5]}"
+        )
+
+    for name, frame in (("complete", complete_df), ("incomplete", incomplete_df)):
+        if frame["object_id"].isna().any() or frame["object_id"].duplicated().any():
+            raise ValueError(f"{name} v4 table has null or duplicate object_id values")
+        if not set(frame["label"].astype(int).unique()).issubset({0, 1}):
+            raise ValueError(f"{name} v4 table has labels outside {{0, 1}}")
+
+    complete_mask_manifest = manifest_df["is_complete_5band"].astype(bool)
+    manifest_complete_ids = set(manifest_df.loc[complete_mask_manifest, "object_id"].astype(str))
+    manifest_incomplete_ids = set(
+        manifest_df.loc[~complete_mask_manifest, "object_id"].astype(str)
+    )
+    if set(complete_df["object_id"].astype(str)) != manifest_complete_ids:
+        raise ValueError("Complete v4 table IDs do not match manifest complete objects")
+    if set(incomplete_df["object_id"].astype(str)) != manifest_incomplete_ids:
+        raise ValueError("Incomplete v4 table IDs do not match manifest incomplete objects")
+    if len(complete_df) + len(incomplete_df) != len(manifest_df):
+        raise ValueError("Combined v4 tables do not cover manifest object count")
+
+    manifest_indexed = manifest_df.assign(_oid=manifest_df["object_id"].astype(str)).set_index(
+        "_oid"
+    )
+    for name, frame in (("complete", complete_df), ("incomplete", incomplete_df)):
+        row_ids = frame["object_id"].astype(str).to_numpy()
+        if len(set(row_ids)) != len(row_ids):
+            raise ValueError(f"{name} v4 table has duplicate object_id values")
+        expected = manifest_indexed.loc[row_ids]
+        if not np.array_equal(
+            frame["pipeline_code"].astype(str).to_numpy(),
+            expected["pipeline_code"].astype(str).to_numpy(),
+        ):
+            raise ValueError(f"{name} v4 pipeline_code disagrees with manifest")
+        if not np.array_equal(
+            frame["class_code"].astype(str).to_numpy(),
+            expected["class_code"].astype(str).to_numpy(),
+        ):
+            raise ValueError(f"{name} v4 class_code disagrees with manifest")
+        if not np.array_equal(
+            frame["label"].astype(int).to_numpy(),
+            expected["target"].astype(int).to_numpy(),
+        ):
+            raise ValueError(f"{name} v4 label disagrees with manifest")
+        if name == "incomplete":
+            if not np.array_equal(
+                frame["n_bands"].astype(int).to_numpy(),
+                expected["n_bands"].astype(int).to_numpy(),
+            ):
+                raise ValueError("Incomplete v4 n_bands disagrees with manifest")
+            if not np.array_equal(
+                frame["band_mask"].astype(int).to_numpy(),
+                expected["band_mask"].astype(int).to_numpy(),
+            ):
+                raise ValueError("Incomplete v4 band_mask disagrees with manifest")
+
+    complete_matrix = complete_df.loc[:, feature_names].to_numpy(dtype=np.float64)
+    incomplete_matrix = incomplete_df.loc[:, feature_names].to_numpy(dtype=np.float64)
+    if not np.isfinite(complete_matrix).all():
+        raise ValueError("Complete v4 feature matrix contains NaN or infinite values")
+    if np.isinf(incomplete_matrix).any():
+        raise ValueError("Incomplete v4 feature matrix contains infinite values")
+    if int(np.isnan(incomplete_matrix).sum()) == 0:
+        raise ValueError("Incomplete v4 feature matrix has no NaN entries")
+
+    meta_complete = complete_df[["object_id", "pipeline_code", "class_code", "label"]].copy()
+    meta_complete["is_complete_5band"] = True
+    meta_complete["n_bands"] = 5
+    meta_complete["band_mask"] = 31
+
+    meta_incomplete = incomplete_df[
+        ["object_id", "pipeline_code", "class_code", "label", "n_bands", "band_mask"]
+    ].copy()
+    meta_incomplete["is_complete_5band"] = False
+    meta_df = pd.concat([meta_complete, meta_incomplete], ignore_index=True)
+    if meta_df["object_id"].astype(str).duplicated().any():
+        raise ValueError("Duplicate object_id after combining v4 tables")
+    meta_df["object_id"] = meta_df["object_id"].astype(str)
+    meta_df["pipeline_code"] = meta_df["pipeline_code"].astype(str)
+    meta_df["class_code"] = meta_df["class_code"].astype(str)
+    meta_df["label"] = meta_df["label"].astype(int)
+    meta_df["is_complete_5band"] = meta_df["is_complete_5band"].astype(bool)
+    meta_df["n_bands"] = meta_df["n_bands"].astype(int)
+    meta_df["band_mask"] = meta_df["band_mask"].astype(int)
+    matrix = np.vstack([complete_matrix, incomplete_matrix])
+    return meta_df, matrix, splits
+
+
+def materialize_v4_all_split(
+    meta_df: pd.DataFrame, matrix: np.ndarray, split_cfg: dict[str, list[str]]
+) -> tuple[dict[str, np.ndarray], dict[str, dict[str, np.ndarray]]]:
+    """Index train/val/test matrices and metadata for an all-object setting."""
+    if matrix.shape[0] != len(meta_df):
+        raise ValueError("Feature matrix and metadata row count mismatch")
+    positions = pd.Series(
+        np.arange(len(meta_df), dtype=np.int64), index=meta_df["object_id"].astype(str)
+    )
+    if positions.index.has_duplicates:
+        raise ValueError("Duplicate object_id in metadata")
+    matrices: dict[str, np.ndarray] = {}
+    meta_parts: dict[str, dict[str, np.ndarray]] = {}
+    for part in ("train", "val", "test"):
+        ids = [str(value) for value in split_cfg[part]]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"Duplicate IDs in split part {part}")
+        missing = set(ids) - set(positions.index)
+        if missing:
+            raise ValueError(f"{len(missing)} split IDs missing from v4 all-object table")
+        rows = positions.loc[ids].to_numpy(dtype=np.int64)
+        matrices[part] = matrix[rows]
+        sub = meta_df.iloc[rows]
+        meta_parts[part] = {
+            "object_id": sub["object_id"].astype(str).to_numpy(),
+            "pipeline_code": sub["pipeline_code"].astype(str).to_numpy(),
+            "class_code": sub["class_code"].astype(str).to_numpy(),
+            "label": sub["label"].to_numpy(dtype=int),
+            "is_complete_5band": sub["is_complete_5band"].to_numpy(dtype=bool),
+            "n_bands": sub["n_bands"].to_numpy(dtype=int),
+            "band_mask": sub["band_mask"].to_numpy(dtype=int),
+            "strata": (
+                sub["pipeline_code"].astype(str) + "_" + sub["class_code"].astype(str)
+            ).to_numpy(),
+        }
+    return matrices, meta_parts

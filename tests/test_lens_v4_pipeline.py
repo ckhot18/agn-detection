@@ -2,22 +2,36 @@
 
 from __future__ import annotations
 
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 
-from lensed_agn.lens_features_v4 import V4_FEATURE_GROUPS, V4_FEATURE_NAMES
+from lensed_agn.lens_features_v4 import (
+    MULTIBAND_REQUIRED_NAMES,
+    V4_FEATURE_GROUPS,
+    V4_FEATURE_NAMES,
+)
 from lensed_agn.lens_v4_datasets import (
     V4_ABLATION_FEATURE_SETS,
     V4_MAIN_FEATURE_SETS,
     V4_REFERENCE_FEATURE_SETS,
     build_v4_feature_specs,
+    load_v4_all_object_tables,
+    materialize_v4_all_split,
     materialize_v4_split_matrices,
 )
 from scripts.train_lens_v4_features import (
     _paired_seed_deltas,
     _retrieval_row,
     _summarize_runs,
+)
+from scripts.train_lens_v4_incomplete import (
+    evaluate_subset,
+    fit_training_medians,
+    impute_with_medians,
+    summarize_seeds,
 )
 
 
@@ -159,3 +173,128 @@ def test_summarize_runs_and_paired_seed_deltas() -> None:
     for _, r in d.iterrows():
         assert r["n_seeds"] == 2
         assert r["fraction_positive"] == 1.0
+
+
+def test_load_v4_all_object_tables_and_materialize_split(tmp_path) -> None:
+    rng = np.random.default_rng(1)
+    n_complete, n_incomplete = 4, 3
+    complete = pd.DataFrame(
+        {
+            "object_id": [f"C{i}" for i in range(n_complete)],
+            "pipeline_code": ["D1", "D1", "D2", "D2"],
+            "class_code": ["L", "N", "L", "N"],
+            "label": [1, 0, 1, 0],
+            **{
+                name: rng.normal(size=n_complete)
+                for name in V4_FEATURE_NAMES
+            },
+        }
+    )
+    incomplete = pd.DataFrame(
+        {
+            "object_id": [f"I{i}" for i in range(n_incomplete)],
+            "pipeline_code": ["D1", "D1", "D2"],
+            "class_code": ["L", "N", "L"],
+            "label": [1, 0, 1],
+            "n_bands": [4, 3, 2],
+            "band_mask": [29, 7, 3],
+            **{name: rng.normal(size=n_incomplete) for name in V4_FEATURE_NAMES},
+        }
+    )
+    for name in sorted(MULTIBAND_REQUIRED_NAMES)[:2]:
+        incomplete[name] = np.nan
+    manifest = pd.DataFrame(
+        {
+            "object_id": list(complete["object_id"]) + list(incomplete["object_id"]),
+            "target": list(complete["label"]) + list(incomplete["label"]),
+            "pipeline_code": list(complete["pipeline_code"])
+            + list(incomplete["pipeline_code"]),
+            "class_code": list(complete["class_code"]) + list(incomplete["class_code"]),
+            "is_complete_5band": [True] * n_complete + [False] * n_incomplete,
+            "n_bands": [5] * n_complete + list(incomplete["n_bands"]),
+            "band_mask": [31] * n_complete + list(incomplete["band_mask"]),
+        }
+    )
+    split_cfg = {
+        "train": ["C0", "C1", "I0", "I1"],
+        "val": ["C2", "I2"],
+        "test": ["C3"],
+    }
+    splits_path = tmp_path / "splits.json"
+    splits_path.write_text(
+        json.dumps({"settings": {"ALL_MIXED": split_cfg}}), encoding="utf-8"
+    )
+    complete_path = tmp_path / "complete.parquet"
+    incomplete_path = tmp_path / "incomplete.parquet"
+    manifest_path = tmp_path / "manifest.parquet"
+    complete.to_parquet(complete_path, index=False)
+    incomplete.to_parquet(incomplete_path, index=False)
+    manifest.to_parquet(manifest_path, index=False)
+
+    meta, matrix, splits = load_v4_all_object_tables(
+        complete_path, incomplete_path, manifest_path, splits_path
+    )
+    assert len(meta) == 7
+    assert matrix.shape == (7, len(V4_FEATURE_NAMES))
+    assert meta["is_complete_5band"].tolist() == [True] * 4 + [False] * 3
+    assert np.isfinite(matrix[:4]).all()
+    assert np.isnan(matrix[4:]).any()
+    assert splits["settings"]["ALL_MIXED"]["test"] == ["C3"]
+
+    matrices, meta_parts = materialize_v4_all_split(meta, matrix, split_cfg)
+    assert matrices["train"].shape == (4, len(V4_FEATURE_NAMES))
+    assert meta_parts["train"]["is_complete_5band"].tolist() == [True, True, False, False]
+    assert meta_parts["val"]["n_bands"].tolist() == [5, 2]
+    assert meta_parts["test"]["strata"].tolist() == ["D2_N"]
+
+    # Metadata disagreement must be rejected.
+    bad = manifest.copy()
+    bad.loc[0, "target"] = 0
+    bad.to_parquet(manifest_path, index=False)
+    with pytest.raises(ValueError, match="label disagrees"):
+        load_v4_all_object_tables(
+            complete_path, incomplete_path, manifest_path, splits_path
+        )
+
+
+def test_medians_evaluation_and_seed_summary() -> None:
+    X = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
+    medians = fit_training_medians(X)
+    assert medians.tolist() == [3.0, 4.0]
+    imputed = impute_with_medians(np.array([[np.nan, 1.0], [2.0, np.nan]]), medians)
+    assert np.isfinite(imputed).all()
+    assert imputed.tolist() == [[3.0, 1.0], [2.0, 4.0]]
+    with pytest.raises(ValueError, match="Feature dimension"):
+        impute_with_medians(np.zeros((2, 3)), medians)
+
+    rng = np.random.default_rng(2)
+    y = np.array([1, 0] * 20)
+    prob = np.clip(0.7 * y + rng.normal(0.1, 0.2, 40), 0.0, 1.0)
+    metrics = evaluate_subset(y, prob, 0.4)
+    assert metrics["n_objects"] == 40
+    assert 0.0 <= metrics["roc_auc"] <= 1.0
+    assert 0.0 <= metrics["recall_at_fpr_1pct"] <= 1.0
+    assert 0.0 <= metrics["precision_at_top_1pct"] <= 1.0
+    assert 0.0 <= metrics["balanced_accuracy_val_th"] <= 1.0
+
+    rows = []
+    for seed, auc in ((42, 0.80), (101, 0.82)):
+        rows.append(
+            {
+                "setting": "ALL_MIXED",
+                "variant": "combined_masked",
+                "seed": seed,
+                "eval_subset": "all",
+                "n_objects": 40,
+                "roc_auc": auc,
+                "recall_at_fpr_1pct": 0.5,
+                "precision_at_top_1pct": 1.0,
+                "balanced_accuracy_val_th": 0.75,
+                "fit_seconds": 1.0,
+            }
+        )
+    summary = summarize_seeds(pd.DataFrame(rows))
+    assert len(summary) == 1
+    assert summary.iloc[0]["roc_auc_mean"] == pytest.approx(0.81)
+    assert summary.iloc[0]["roc_auc_sd"] == pytest.approx(0.0141421, rel=1e-4)
+    assert "fit_seconds_mean" not in summary.columns

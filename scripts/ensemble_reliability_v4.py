@@ -50,6 +50,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from joblib import Parallel, delayed
 from scipy.stats import rankdata
 from sklearn.metrics import roc_auc_score
 
@@ -483,6 +484,36 @@ def _fmt(value: Any, digits: int = 4) -> str:
     return f"{v:.{digits}f}" if np.isfinite(v) else "NA"
 
 
+def _bootstrap_job(job: dict[str, Any]) -> list[dict[str, Any]]:
+    """Run one paired stratified bootstrap comparison (parallel-safe)."""
+    result = paired_stratified_bootstrap_delta(
+        job["y"],
+        job["score_a"],
+        job["score_b"],
+        job["strata"],
+        n_boot=job["n_boot"],
+        seed=42,
+        metrics=PAIRED_METRICS,
+    )
+    rows: list[dict[str, Any]] = []
+    for metric, values in result.items():
+        rows.append(
+            {
+                "setting": job["setting"],
+                "comparison": job["comparison"],
+                "metric": metric,
+                "estimate": round(float(values["estimate"]), 5),
+                "ci95_low": round(float(values["ci95_low"]), 5),
+                "ci95_high": round(float(values["ci95_high"]), 5),
+                "fraction_positive": round(
+                    float(values["fraction_positive"]), 4
+                ),
+                "n_boot": job["n_boot"],
+            }
+        )
+    return rows
+
+
 def write_report(
     out_dir: Path,
     summary_df: pd.DataFrame,
@@ -662,6 +693,7 @@ def main() -> None:
         "--cnn-seeds", nargs="+", type=int, default=list(CNN_SEEDS)
     )
     parser.add_argument("--n-boot", type=int, default=1000)
+    parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     t0 = time.perf_counter()
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -671,6 +703,7 @@ def main() -> None:
     selected_weight_rows: list[dict[str, Any]] = []
     gate_rows: list[dict[str, Any]] = []
     delta_rows: list[dict[str, Any]] = []
+    bootstrap_jobs: list[dict[str, Any]] = []
     selected_by_setting: dict[str, str] = {}
     paths_used: list[Path] = []
 
@@ -830,35 +863,30 @@ def main() -> None:
                 ),
             ]
             for comp_name, score_a, score_b in comparisons:
-                result = paired_stratified_bootstrap_delta(
-                    y_test,
-                    score_a,
-                    score_b,
-                    strata,
-                    n_boot=args.n_boot,
-                    seed=42,
-                    metrics=PAIRED_METRICS,
+                bootstrap_jobs.append(
+                    {
+                        "setting": setting,
+                        "comparison": comp_name,
+                        "y": y_test,
+                        "score_a": score_a,
+                        "score_b": score_b,
+                        "strata": strata,
+                        "n_boot": args.n_boot,
+                    }
                 )
-                for metric, values in result.items():
-                    delta_rows.append(
-                        {
-                            "setting": setting,
-                            "comparison": comp_name,
-                            "metric": metric,
-                            "estimate": round(float(values["estimate"]), 5),
-                            "ci95_low": round(float(values["ci95_low"]), 5),
-                            "ci95_high": round(float(values["ci95_high"]), 5),
-                            "fraction_positive": round(
-                                float(values["fraction_positive"]), 4
-                            ),
-                            "n_boot": args.n_boot,
-                        }
-                    )
-                print(
-                    f"[ensemble][{setting}] {comp_name} "
-                    f"dAUC={result['roc_auc']['estimate']:+.4f}",
-                    flush=True,
-                )
+
+    if bootstrap_jobs:
+        results = Parallel(n_jobs=args.workers)(
+            delayed(_bootstrap_job)(job) for job in bootstrap_jobs
+        )
+        for job, rows in zip(bootstrap_jobs, results):
+            delta_rows.extend(rows)
+            auc_row = next(r for r in rows if r["metric"] == "roc_auc")
+            print(
+                f"[ensemble][{job['setting']}] {job['comparison']} "
+                f"dAUC={auc_row['estimate']:+.4f}",
+                flush=True,
+            )
 
     summary_df = pd.DataFrame(summary_rows)
     validation_df = pd.concat(validation_frames, ignore_index=True)
@@ -894,6 +922,7 @@ def main() -> None:
             "equal_groups": {k: list(v) for k, v in EQUAL_GROUPS.items()},
             "bootstrap_seed": 42,
             "n_boot": args.n_boot,
+            "bootstrap_workers": args.workers,
             "source_only_selection": (
                 "maximize worst pipeline-specific source-validation ROC-AUC; "
                 "tie by overall val AUC, fewer components, fewer features, name"

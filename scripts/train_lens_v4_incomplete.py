@@ -28,7 +28,7 @@ import sys
 import time
 from typing import Any
 
-from joblib import dump
+from joblib import Parallel, delayed, dump
 import numpy as np
 import pandas as pd
 
@@ -143,6 +143,36 @@ def _fmt(value: float, digits: int = 4) -> str:
     except (TypeError, ValueError):
         return "NA"
     return f"{v:.{digits}f}" if np.isfinite(v) else "NA"
+
+
+def _bootstrap_job(job: dict[str, Any]) -> list[dict[str, Any]]:
+    """Run one paired stratified bootstrap comparison (parallel-safe)."""
+    delta = paired_stratified_bootstrap_delta(
+        job["y"],
+        job["score_a"],
+        job["score_b"],
+        job["strata"],
+        n_boot=job["n_boot"],
+        seed=42,
+        metrics=BOOTSTRAP_METRICS,
+    )
+    rows: list[dict[str, Any]] = []
+    for metric_name, values in delta.items():
+        rows.append(
+            {
+                "setting": job["setting"],
+                "seed": 42,
+                "eval_subset": job["eval_subset"],
+                "comparison": "combined_masked_minus_complete_only",
+                "metric": metric_name,
+                "estimate": round(float(values["estimate"]), 5),
+                "ci95_low": round(float(values["ci95_low"]), 5),
+                "ci95_high": round(float(values["ci95_high"]), 5),
+                "fraction_positive": round(float(values["fraction_positive"]), 4),
+                "n_boot": job["n_boot"],
+            }
+        )
+    return rows
 
 
 def write_report(
@@ -262,6 +292,7 @@ def main() -> None:
     parser.add_argument("--report-dir", type=Path, default=Path("reports/lens_physics_v4/incomplete"))
     parser.add_argument("--seeds", nargs="+", type=int, default=list(SEEDS))
     parser.add_argument("--n-boot", type=int, default=1000)
+    parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     t0 = time.perf_counter()
     args.report_dir.mkdir(parents=True, exist_ok=True)
@@ -278,6 +309,7 @@ def main() -> None:
 
     summary_rows: list[dict[str, Any]] = []
     paired_rows: list[dict[str, Any]] = []
+    bootstrap_jobs: list[dict[str, Any]] = []
     by_n_band_rows: list[dict[str, Any]] = []
     stored_probs: dict[tuple[str, int, str], np.ndarray] = {}
     stored_meta: dict[str, dict[str, np.ndarray]] = {}
@@ -446,38 +478,33 @@ def main() -> None:
         if paired_probs:
             for subset_name in ("all", "complete", "incomplete"):
                 mask = masks[subset_name]
-                delta = paired_stratified_bootstrap_delta(
-                    y_test_all[mask],
-                    paired_probs["combined_masked"][mask],
-                    paired_probs["complete_only"][mask],
-                    test_meta["strata"][mask],
-                    n_boot=args.n_boot,
-                    seed=42,
-                    metrics=BOOTSTRAP_METRICS,
-                )
-                for metric_name, values in delta.items():
-                    paired_rows.append(
-                        {
-                            "setting": setting,
-                            "seed": 42,
-                            "eval_subset": subset_name,
-                            "comparison": "combined_masked_minus_complete_only",
-                            "metric": metric_name,
-                            "estimate": round(float(values["estimate"]), 5),
-                            "ci95_low": round(float(values["ci95_low"]), 5),
-                            "ci95_high": round(float(values["ci95_high"]), 5),
-                            "fraction_positive": round(float(values["fraction_positive"]), 4),
-                            "n_boot": args.n_boot,
-                        }
-                    )
-                print(
-                    f"[v4-masked paired][{setting}][{subset_name}] "
-                    f"dAUC={delta['roc_auc']['estimate']:+.4f} "
-                    f"({delta['roc_auc']['ci95_low']:+.4f}, {delta['roc_auc']['ci95_high']:+.4f})",
-                    flush=True,
+                bootstrap_jobs.append(
+                    {
+                        "setting": setting,
+                        "eval_subset": subset_name,
+                        "y": y_test_all[mask],
+                        "score_a": paired_probs["combined_masked"][mask],
+                        "score_b": paired_probs["complete_only"][mask],
+                        "strata": test_meta["strata"][mask],
+                        "n_boot": args.n_boot,
+                    }
                 )
         del matrices, meta_parts
         gc.collect()
+
+    if bootstrap_jobs:
+        results = Parallel(n_jobs=args.workers)(
+            delayed(_bootstrap_job)(job) for job in bootstrap_jobs
+        )
+        for job, rows in zip(bootstrap_jobs, results):
+            paired_rows.extend(rows)
+            auc_row = next(r for r in rows if r["metric"] == "roc_auc")
+            print(
+                f"[v4-masked paired][{job['setting']}][{job['eval_subset']}] "
+                f"dAUC={auc_row['estimate']:+.4f} "
+                f"({auc_row['ci95_low']:+.4f}, {auc_row['ci95_high']:+.4f})",
+                flush=True,
+            )
 
     summary_df = pd.DataFrame(summary_rows)
     summary_df.to_csv(args.report_dir / "all_objects_summary.csv", index=False)
@@ -506,6 +533,7 @@ def main() -> None:
             "seeds": args.seeds,
             "n_boot": args.n_boot,
             "bootstrap_seed": 42,
+            "bootstrap_workers": args.workers,
             "v4_feature_schema_hash": feature_schema_hash_v4(),
             "model": "HistGradientBoosting (max_iter=200, lr=0.05, leaves=31, min_leaf=20)",
         },

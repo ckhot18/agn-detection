@@ -440,3 +440,72 @@ def test_load_feature_split_ranks_alignment(tmp_path) -> None:
     bad.to_parquet(bad_path, index=False)
     with pytest.raises(ValueError, match="Label disagreement"):
         load_feature_split_ranks(tmp_path, "MIXED", sets, (42, 101), "test")
+
+
+def test_parallel_bootstrap_jobs_match_direct_metrics() -> None:
+    from scripts.ensemble_reliability_v4 import (
+        PAIRED_METRICS as ENSEMBLE_METRICS,
+    )
+    from scripts.ensemble_reliability_v4 import _bootstrap_job as ensemble_job
+    from scripts.train_lens_v4_incomplete import (
+        BOOTSTRAP_METRICS as INCOMPLETE_METRICS,
+    )
+    from scripts.train_lens_v4_incomplete import _bootstrap_job as incomplete_job
+    from lensed_agn.lens_evaluation import paired_stratified_bootstrap_delta
+
+    rng = np.random.default_rng(11)
+    y = np.array([0, 1] * 30, dtype=int)
+    score_a = rng.normal(size=60) + 0.6 * y
+    score_b = rng.normal(size=60) + 0.2 * y
+    strata = np.array(["D1_L", "D1_N", "D2_L", "D2_N"] * 15)
+
+    direct = paired_stratified_bootstrap_delta(
+        y, score_a, score_b, strata, n_boot=30, seed=42, metrics=ENSEMBLE_METRICS
+    )
+    ensemble_rows = ensemble_job(
+        {
+            "setting": "MIXED",
+            "comparison": "a_minus_b",
+            "y": y,
+            "score_a": score_a,
+            "score_b": score_b,
+            "strata": strata,
+            "n_boot": 30,
+        }
+    )
+    assert len(ensemble_rows) == len(ENSEMBLE_METRICS)
+    by_metric = {row["metric"]: row for row in ensemble_rows}
+    for metric in ENSEMBLE_METRICS:
+        row = by_metric[metric]
+        assert row["estimate"] == round(direct[metric]["estimate"], 5)
+        assert row["ci95_low"] == round(direct[metric]["ci95_low"], 5)
+        assert row["ci95_high"] == round(direct[metric]["ci95_high"], 5)
+        assert row["n_boot"] == 30
+
+    direct_inc = paired_stratified_bootstrap_delta(
+        y,
+        score_a,
+        score_b,
+        strata,
+        n_boot=30,
+        seed=42,
+        metrics=INCOMPLETE_METRICS,
+    )
+    incomplete_rows = incomplete_job(
+        {
+            "setting": "ALL_MIXED",
+            "eval_subset": "all",
+            "y": y,
+            "score_a": score_a,
+            "score_b": score_b,
+            "strata": strata,
+            "n_boot": 30,
+        }
+    )
+    assert len(incomplete_rows) == len(INCOMPLETE_METRICS)
+    inc_by_metric = {row["metric"]: row for row in incomplete_rows}
+    for metric in INCOMPLETE_METRICS:
+        row = inc_by_metric[metric]
+        assert row["estimate"] == round(direct_inc[metric]["estimate"], 5)
+        assert row["eval_subset"] == "all"
+        assert row["comparison"] == "combined_masked_minus_complete_only"

@@ -7,13 +7,15 @@ Scientific reports and machine-readable results for this project. Documents mark
 | Document | Purpose |
 |---|---|
 | [`CHALLENGE_CONTEXT.md`](CHALLENGE_CONTEXT.md) | Official challenge description, data format, and open questions |
+| [`AUDIT_INCONSISTENCIES_2026-12-24.md`](AUDIT_INCONSISTENCIES_2026-12-24.md) | **Dated consistency audit** of claims against saved results (before doc edits) |
+| [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md) | **Dated disclosure** of target-test-informed choices and source-only rule for January |
 | [`physics_vs_fingerprint/`](physics_vs_fingerprint/) | **New.** Does the model recognise lensing or simulator style? Style-stratified and overlap-matched decomposition of HistGB and CNN predictions |
-| [`EVIDENCE_SYNTHESIS.md`](EVIDENCE_SYNTHESIS.md) | All evidence mapped to research questions RQ1-RQ10 |
+| [`EVIDENCE_SYNTHESIS.md`](EVIDENCE_SYNTHESIS.md) | All evidence mapped to research questions RQ1-RQ10 (updated 2026-12-24) |
 | [`leakage_sensitivity_v3/`](leakage_sensitivity_v3/) | **New.** Near-duplicate grouped sensitivity: bounds the benchmark optimism |
-| [`RESEARCH_PLAN_JAN.md`](RESEARCH_PLAN_JAN.md) | Research plan until the January test set |
-| [`PROJECT_HANDOFF.md`](PROJECT_HANDOFF.md) | Handoff notes |
-| [`ELI5_EXPERIMENT_DECISIONS.md`](ELI5_EXPERIMENT_DECISIONS.md) | Plain-language experiment decisions |
-| [`E1_E2_E3_AUDIT.md`](E1_E2_E3_AUDIT.md) | Audit of the E1-E3 experiments |
+| [`RESEARCH_PLAN_JAN.md`](RESEARCH_PLAN_JAN.md) | Research plan until the January test set (status updated 2026-12-24) |
+| [`PROJECT_HANDOFF.md`](PROJECT_HANDOFF.md) | Historical v1 handoff (4,000-object baseline; superseded) |
+| [`ELI5_EXPERIMENT_DECISIONS.md`](ELI5_EXPERIMENT_DECISIONS.md) | Plain-language v1 experiment decisions (historical) |
+| [`E1_E2_E3_AUDIT.md`](E1_E2_E3_AUDIT.md) | Audit of the v1 E1-E3 experiments (historical) |
 
 ## `raw_v3` (current dataset)
 
@@ -25,7 +27,7 @@ Scientific reports and machine-readable results for this project. Documents mark
 | [`cnn_v3_multiseed/`](cnn_v3_multiseed/) | **New.** Three-seed CNN evaluation (mean ± SD, seed ensemble) |
 | [`domain_shift_v3/`](domain_shift_v3/) | Pipeline separability diagnostics |
 | [`phase12_physics_features/`](phase12_physics_features/) | Physics-informed feature provenance |
-| [`lens_physics_v3/`](lens_physics_v3/) | **Main study.** Features, ablations, uncertainty, fusion, calibration, selection, AdaBN, interventions, feature evidence, operations. Start with [`LENS_PHYSICS_REPORT.md`](lens_physics_v3/LENS_PHYSICS_REPORT.md). New 2026-12-23 sub-experiments: [`psf_matching/`](lens_physics_v3/psf_matching/), [`morphology_interventions/`](lens_physics_v3/morphology_interventions/), [`target_normalization/`](lens_physics_v3/target_normalization/), [`shift_aware_fusion/`](lens_physics_v3/shift_aware_fusion/), [`extended_features/`](lens_physics_v3/extended_features/), [`cnn_tta/`](lens_physics_v3/cnn_tta/); 2026-12-24: [`svm/`](lens_physics_v3/svm/), [`domain_randomized_features/`](lens_physics_v3/domain_randomized_features/), [`combined_pipeline/`](lens_physics_v3/combined_pipeline/). See also [`PROTOCOL_AUDIT.md`](lens_physics_v3/PROTOCOL_AUDIT.md) and [`EXTERNAL_VALIDATION.md`](lens_physics_v3/EXTERNAL_VALIDATION.md). |
+| [`lens_physics_v3/`](lens_physics_v3/) | **Main study.** Features, ablations, uncertainty, fusion, calibration, selection, AdaBN, interventions, feature evidence, operations. Start with [`LENS_PHYSICS_REPORT.md`](lens_physics_v3/LENS_PHYSICS_REPORT.md). New 2026-12-23 sub-experiments: [`psf_matching/`](lens_physics_v3/psf_matching/), [`morphology_interventions/`](lens_physics_v3/morphology_interventions/), [`target_normalization/`](lens_physics_v3/target_normalization/) (LogReg-only positive; hurts HistGB), [`shift_aware_fusion/`](lens_physics_v3/shift_aware_fusion/), [`extended_features/`](lens_physics_v3/extended_features/), [`cnn_tta/`](lens_physics_v3/cnn_tta/); 2026-12-24: [`svm/`](lens_physics_v3/svm/), [`domain_randomized_features/`](lens_physics_v3/domain_randomized_features/), [`combined_pipeline/`](lens_physics_v3/combined_pipeline/). Paired multi-seed CNN recomputations: [`analysis/cnn_multiseed_paired_deltas.csv`](lens_physics_v3/analysis/cnn_multiseed_paired_deltas.csv). See also [`PROTOCOL_AUDIT.md`](lens_physics_v3/PROTOCOL_AUDIT.md) and [`EXTERNAL_VALIDATION.md`](lens_physics_v3/EXTERNAL_VALIDATION.md). |
 
 ## `raw_v2` (earlier development dataset)
 

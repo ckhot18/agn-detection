@@ -1,11 +1,14 @@
 # Operational Reliability: How Useful Would the Detector Be?
 
-**Date:** 2026-12-23
-**Script:** [`scripts/operational_evaluation_v3.py`](../../scripts/operational_evaluation_v3.py)
+**Date:** 2026-12-23 (seed-scope note added 2026-12-24)
+**Script:** [`scripts/operational_evaluation_v3.py`](../../../scripts/operational_evaluation_v3.py)
 **Data:** `operational/operational_prevalence.csv`, `operational_threshold.csv`,
 `pr_curves_by_prevalence.png`
-**Models:** E1 HistGB, physics-informed HistGB (`lens_115`), CNN-4, rank fusion
-(CNN + `lens_115`, weight 0.5).  Same frozen splits and test objects.
+**Models:** E1 HistGB (seed 42), physics-informed HistGB (`lens_115`, seed 42),
+CNN-4 (seed 42), rank fusion (seed-42 CNN + seed-42 `lens_115`, weight 0.5).
+Same frozen splits and test objects.  These results are seed-42 operational
+illustrations; the 3-seed TTA CNN/combined pipeline was not evaluated in this
+operational analysis (see addendum below).
 
 The repository test splits are balanced (~50% lenses), while the challenge
 validation set has a realistic, imbalanced population.  ROC-AUC and recall at a
@@ -90,6 +93,11 @@ under shift; a high-recall detector with a stable threshold is not.**
    cross-pipeline.
 3. If the goal is recall, the cross-pipeline detector is not ready: at 5%
    prevalence the best feature model needs ~6-12 candidates per recovered lens.
-4. Fusion is the best ranking model in-distribution and in `D1_TO_D2`, but not
-   in `D2_TO_D1`, where the CNN should be down-weighted (see
-   `LENS_PHYSICS_REPORT.md` section 12).
+4. For the seed-42 models in this report, fusion is the best ranking model
+   in-distribution and in `D1_TO_D2`, but not in `D2_TO_D1`, where the CNN
+   should be down-weighted (see `LENS_PHYSICS_REPORT.md` section 12).  This
+   ranking does not carry over unchanged to the combined 3-seed TTA pipeline:
+   under shift no fusion beats the plain feature model (`combined_pipeline`:
+   fixed 0.5 `0.7438/0.7949`; agreement `0.7347/0.8085` vs feature
+   `0.7446/0.8946` for `D1_TO_D2` / `D2_TO_D1`).  Post-hoc target-test-informed
+   choices are disclosed in `reports/MODEL_SELECTION_2026-12-24.md`.

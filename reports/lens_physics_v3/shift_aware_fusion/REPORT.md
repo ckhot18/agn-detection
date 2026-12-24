@@ -1,6 +1,6 @@
 # Shift-Aware (Agreement-Weighted) Fusion
 
-**Date:** 2026-12-23
+**Date:** 2026-12-23 (update note added 2026-12-24)
 **Script:** [`scripts/shift_aware_fusion_v3.py`](../../../scripts/shift_aware_fusion_v3.py)
 **Tests:** [`tests/test_shift_aware_fusion_v3.py`](../../../tests/test_shift_aware_fusion_v3.py) (11 passed)
 **Artifacts:** `fusion_summary.csv`, `fusion_paired_deltas.csv`, `fusion_results.json`
@@ -41,4 +41,11 @@ a rule based on measured member reliability.
 - Only one agreement mapping was tested; it has no fitted parameter, which
   avoids target-label tuning but also limits its flexibility.
 - Rank fusion discards calibration information.
-- Single CNN seed (42).
+- Single CNN seed (42) and seed-42 feature model; this is not a multi-seed
+  re-run.
+- **Update 2026-12-24:** the combined pipeline later evaluated the same
+  agreement rule with a 3-seed TTA CNN ensemble and seed-42 feature model:
+  `0.9918 / 0.7347 / 0.8085`, still below feature-only under shift
+  (`0.7446 / 0.8946`).  This rule was designed and tested after fixed-weight
+  fusion failed on target test; see the post-hoc disclosure in
+  `reports/MODEL_SELECTION_2026-12-24.md`.

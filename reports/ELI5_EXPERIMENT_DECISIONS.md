@@ -1,5 +1,11 @@
 # E1 and E2 decisions, in simple language
 
+> **Historical note:** this explainer describes the early 4,000-object `raw_v1`
+> E1/E2/E3 development runs (see `PROJECT_HANDOFF.md`).  Current `raw_v3`
+> results and limitations are in [`../README.md`](../README.md),
+> [`EVIDENCE_SYNTHESIS.md`](EVIDENCE_SYNTHESIS.md), and
+> [`lens_physics_v3/LENS_PHYSICS_REPORT.md`](lens_physics_v3/LENS_PHYSICS_REPORT.md).
+
 ## What we are building
 
 Each space object has five tiny pictures: one per colour band. E1 turns those five pictures into a small table of careful measurements. E2 teaches a tree-based model from that table to distinguish likely lenses from non-lenses.

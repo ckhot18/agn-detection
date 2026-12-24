@@ -1,5 +1,13 @@
 # Project handoff: Lensed AGN Detection
 
+> **Historical v1 handoff (superseded).** This file describes the early
+> 4,000-object `raw_v1` development dataset and its E1/E2/E3 baseline scores.
+> It is retained for provenance.  For the current `raw_v3` 199,996-object study,
+> use [`../README.md`](../README.md),
+> [`../docs/CURRENT_STATUS.md`](../docs/CURRENT_STATUS.md),
+> [`EVIDENCE_SYNTHESIS.md`](EVIDENCE_SYNTHESIS.md), and
+> [`lens_physics_v3/LENS_PHYSICS_REPORT.md`](lens_physics_v3/LENS_PHYSICS_REPORT.md).
+
 ## Purpose and current state
 
 This repository develops reproducible binary classifiers for simulated lensed

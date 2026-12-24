@@ -475,8 +475,11 @@ between pipelines.
 - `combined_masked` is a stronger learner as well as seeing more data; the
   complete-object delta (−0.0008 in MIXED) bounds the masking cost, but part of
   the incomplete-object gain is extra training data.
-- The CNN reference is a single seed (42); feature-model results are
-  five-seed means. CNN comparisons inherit that seed uncertainty.
+- The CNN reference in the historical sections of this report is a single seed
+  (42); feature-model results are five-seed means.  That limitation is now
+  superseded by the 3-seed plain/TTA CNN and combined-pipeline evaluations; see
+  the 2026-12-24 addendum below.  The seed-42 comparisons in this report remain
+  valid for seed 42 and are not multi-seed re-runs.
 - AdaBN is transductive: it uses the unlabeled target test images. It is a
   diagnostic of how much first-order BN statistics can recover, not a
   label-free deployment claim.
@@ -497,3 +500,37 @@ python scripts/select_robust_features_v3.py
 python scripts/adapt_cnn_v3.py --n-boot 1000
 python scripts/run_image_interventions_v3.py --n-boot 1000
 ```
+
+## 19. Addendum (2026-12-24): multi-seed CNN and newer follow-ups
+
+This addendum records later evidence that updates the seed scope of this
+historical report; the earlier seed-42 tables are retained as the original
+record.
+
+- **Plain CNN (3 seeds, 42/101/202):** `0.9879 ± 0.0013` `MIXED`,
+  `0.6659 ± 0.0440` `D1_TO_D2`, `0.5661 ± 0.0264` `D2_TO_D1`; seed ensemble
+  `0.9901/0.6815/0.5691`.  The single seed-42 CNN (`0.9864/0.7103/0.5925`) was
+  optimistic under shift.
+- **Dihedral TTA:** evaluated for all three seeds; 3-seed TTA ensemble
+  `0.9907/0.6844/0.5691`.  Combined pipeline with 3-seed TTA CNN and seed-42
+  feature model: best `MIXED` `0.9918` (agreement fusion), but no shift gain
+  (fixed 0.5 plain `0.7438/0.7949`; agreement `0.7347/0.8085`; plain feature
+  `0.7446/0.8946`).
+- **Paired updates (seed-42 feature predictions):** feature vs plain 3-seed CNN
+  mean `-0.0095 / +0.0630 / +0.3255`, vs 3-seed TTA ensemble `-0.0101 / +0.0601
+  / +0.3256` (`MIXED / D1_TO_D2 / D2_TO_D1`), saved in
+  `analysis/cnn_multiseed_paired_deltas.csv`.
+- **Target moment matching** is LogReg-specific: it helps LogReg (`+0.0092 /
+  +0.0196`) but hurts HistGB (`-0.116 / -0.140`) because prediction-time
+  rescaling moves objects across learned bin thresholds; trees are invariant to
+  monotone transforms during training, not at prediction time.
+- **Interventions and baselines:** matched-PSF and morphology interventions,
+  SVM baselines, domain-randomised training, leakage sensitivity, extended
+  features, and shift-aware fusion are reported in their subdirectories and in
+  `reports/EVIDENCE_SYNTHESIS.md`.  None closes the transfer gap; the best
+  direction-dependent feature models are `physics_core` five-seed `0.7620` in
+  `D1_TO_D2` and `lens_115` five-seed `0.8965` in `D2_TO_D1`.
+- **Seed scope still open:** fixed-weight fusion, shift-aware fusion,
+  operational evaluation, and style decomposition remain seed-42 analyses;
+  multi-seed re-runs are UNVERIFIED.  Post-hoc target-test-informed choices are
+  disclosed in `reports/MODEL_SELECTION_2026-12-24.md`.

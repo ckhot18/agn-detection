@@ -258,15 +258,30 @@ where evidence exists.
 - [x] Cutout-pairing/leakage audit: numeric IDs do not pair related cutouts; pervasive near-duplicate similarity has no usable grouping threshold, so object-level splits are retained and the limitation documented.
 - [x] Physics-vs-fingerprint decomposition: the global style axis does not explain lens detection; pipeline-dependent information is local.
 - [x] Matched-PSF and morphology interventions (rotation controls, second-image flux, peak-separation warp).
-- [x] Label-free adaptation: target moment matching (positive in both directions), agreement-weighted fusion, five extended invariant features, CNN dihedral TTA.
-- [x] Submission writer CLI with tests (schema-agnostic; official schema integration still blocked).
+- [x] Label-free adaptation: target moment matching (positive for LogReg only;
+  hurts HistGB `-0.116`/`-0.140`), agreement-weighted fusion (seed 42; does
+  not beat feature-only under shift), five extended invariant features (neutral),
+  CNN dihedral TTA (three seeds), shift-aware fusion, and combined pipeline
+  (best `MIXED` `0.9918`; no transfer gain).
+- [x] Matched-PSF and morphology interventions (rotation controls, second-image
+  flux, peak-separation warp), SVM baselines, leakage sensitivity, and
+  domain-randomised training (helps randomised renderings, hurts clean
+  transfer).
+- [x] Submission writer CLI with tests (schema-agnostic; official schema
+  integration still blocked).
+- [x] Multi-seed CNN (three seeds) and provisional paired recomputations from
+  saved predictions; post-hoc disclosure and source-only January selection rule
+  (`reports/MODEL_SELECTION_2026-12-24.md`) plus consistency audit
+  (`reports/AUDIT_INCONSISTENCIES_2026-12-24.md`).
 
 Remaining, blocked, or explicitly out of scope for now:
 
 - [ ] Official challenge test-set integration and final submission (test set not released; metric unpublished).
-- [ ] Multi-seed CNN retraining (GPU-hours; CPU-only PyTorch in the current environment).
+- [ ] Multi-seed re-runs of seed-42-only analyses (fixed/shift-aware fusion,
+  operational evaluation, style decomposition, combined feature member).
 - [ ] Doubles/quads sub-classification (subtype labels not available).
 - [ ] External validation with a third simulator or real observations.
-- [ ] Domain-randomised training and masked self-supervised pretraining (next priorities, not yet run).
+- [ ] Masked self-supervised pretraining (still open; domain-randomised
+  training has been tested and is negative on clean transfer).
 
 The current research plan is maintained in `reports/RESEARCH_PLAN_JAN.md`.

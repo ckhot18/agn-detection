@@ -46,12 +46,19 @@ information; it is not an official document.
   `D[x]_[y][id]_[z].fits` naming).
 - All models here use **pixels only** - never filenames, IDs, or pipeline
   identity - so they remain valid when test filenames lose label information.
-- Binary lens/non-lens models: `lens_115` HistGB `0.9807` `MIXED` AUC, CNN-4
-  `0.9864`, rank fusion `0.9902`; cross-pipeline `0.7446` / `0.8946`
-  (features) and `0.7103` / `0.5925` (CNN).
+- Binary lens/non-lens models: `lens_115` HistGB `0.9807 ± 0.0002` `MIXED` AUC
+  (five-seed mean), CNN-4 `0.9879 ± 0.0013` (three-seed mean), seed-42 rank
+  fusion `0.9902`; cross-pipeline `0.7420 ± 0.0060` / `0.8965 ± 0.0017`
+  (features, five-seed means) and `0.6659 ± 0.0440` / `0.5661 ± 0.0264`
+  (CNN, three-seed means).  A 3-seed TTA CNN + feature combined pipeline
+  reaches `0.9918` `MIXED` but does not beat the plain feature model under
+  shift.
 - Masked features handle simsets with missing bands (`80,947` objects).
-- **Not yet built:** a doubles-vs-quads classifier, contaminant-subtype error
-  analysis, and a submission pipeline.
+- **Submission pipeline:** a schema-agnostic writer is built and tested
+  (`scripts/write_submission_v3.py`, `src/lensed_agn/submission.py`); official
+  schema integration waits for the challenge to publish it.
+- **Not yet built:** a doubles-vs-quads classifier and contaminant-subtype
+  error analysis.
 
 ## Open questions for the challenge
 

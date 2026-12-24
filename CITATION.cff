@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite this repository."
+type: software
+title: "Lensed AGN Detection under Simulation Domain Shift"
+authors:
+  - family-names: Khot
+    given-names: Chirayu
+    email: "kchirayu1810@gmail.com"
+date-released: "2026-12-24"
+repository-code: "https://github.com/ckhot18/agn-detection"
+url: "https://github.com/ckhot18/agn-detection"
+license: MIT
+keywords:
+  - gravitational lensing
+  - active galactic nuclei
+  - astronomical image classification
+  - domain shift
+  - reproducibility
+abstract: >-
+  Code and saved results for a reproducible study of lensed-AGN detection in
+  simulated five-band LSST-like cutouts from two simulation pipelines, including
+  domain-shift diagnostics, physics-informed features, CNN baselines, and
+  mitigation experiments. The MIT license covers source code only; challenge
+  data and data-derived artifacts are not covered.

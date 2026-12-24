@@ -1,5 +1,10 @@
 # Independent audit: E1, E2, and E3
 
+> **Historical note:** this audit covers the early 4,000-object `raw_v1`
+> E1/E2/E3 baseline (800-object test split).  Current `raw_v3` findings are in
+> [`../README.md`](../README.md), [`EVIDENCE_SYNTHESIS.md`](EVIDENCE_SYNTHESIS.md),
+> and [`lens_physics_v3/LENS_PHYSICS_REPORT.md`](lens_physics_v3/LENS_PHYSICS_REPORT.md).
+
 **Scope.** Read-only code and artefact audit completed on 2026-12-12. No model, feature, or source-code file was changed for this review. Line references below refer to the files as audited. Diagnostic commands only read existing data/models; they did not overwrite the saved baselines.
 
 ## Executive conclusion

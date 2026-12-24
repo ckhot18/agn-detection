@@ -49,7 +49,12 @@ Paired deltas versus the plain feature model are in
 
 ## 4. Limitations
 
-- The CNN member is a 3-seed TTA ensemble; the feature member is one HistGB.
+- The CNN member is a 3-seed TTA ensemble; the feature member is one seed-42
+  HistGB.  Multi-seed feature-member re-runs remain open/UNVERIFIED.
 - Fusion weights are fixed rules, not learned on validation.
 - Moment matching is transductive (uses unlabeled target features).
 - The combined pipeline was not evaluated with the masked/incomplete-band model.
+- The component/dependency choices were informed by target-test results and are
+  exploratory, not a pre-registered selection; see
+  `reports/MODEL_SELECTION_2026-12-24.md` and the dated audit
+  `reports/AUDIT_INCONSISTENCIES_2026-12-24.md`.

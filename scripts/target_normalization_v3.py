@@ -5,11 +5,15 @@ distribution (z-score, robust scaling, quantile-to-Gaussian, or moment matching
 to the source) before applying a source-trained model.  No target labels are
 used to fit any transform.
 
-An important negative point is recorded explicitly: for HistGradientBoosting
-(and any tree model) every per-feature monotone transform is a mathematical
-no-op, so the experiment is only meaningful for scale-sensitive models.  A
-scaled logistic regression is therefore trained inside this script on the same
-splits as the benchmark.
+An important negative point is recorded explicitly: for an unregularised or
+scale-invariant tree model, per-feature monotone transforms applied during
+*training* are a mathematical no-op.  That does not mean prediction-time target
+rescaling is harmless: HistGradientBoosting bins features against source-learned
+thresholds at prediction time, so a target-fitted transform can move objects
+across bin boundaries.  Later combined-pipeline results showed moment matching
+hurts HistGB (`-0.116` D1_TO_D2, `-0.140` D2_TO_D1).  This experiment therefore
+tests a scale-sensitive model: a scaled logistic regression is trained inside
+this script on the same splits as the benchmark.
 
 Outputs (``reports/lens_physics_v3/target_normalization``)::
 

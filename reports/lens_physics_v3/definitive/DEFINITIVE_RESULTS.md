@@ -4,6 +4,14 @@ Feature models: five-seed HistGB mean ± SD [95% t-interval].
 CNN-4 and rank fusion: seed 42 AUC [stratified bootstrap 95% CI].
 All rows use the identical frozen `splits_v3.json` protocol.
 
+> **Update 2026-12-24:** the CNN-4 and fusion rows are historical seed-42
+> reference values.  Plain and TTA CNN were later evaluated on three seeds
+> (`reports/cnn_v3_multiseed/REPORT.md`, `reports/lens_physics_v3/cnn_tta/REPORT.md`);
+> combined pipeline and paired recomputations are in
+> `reports/lens_physics_v3/combined_pipeline/REPORT.md` and
+> `reports/lens_physics_v3/analysis/cnn_multiseed_paired_deltas.csv`.  The
+> feature rows remain current five-seed means.
+
 | Model | Setting | Seeds | ROC-AUC | Uncertainty | 95% interval |
 |---|---|---|---|---|---|
 | E1 historical | D1_TO_D2 | 5 | 0.6393 ± 0.0014 | 5-seed t-interval | 0.6376–0.6410 |

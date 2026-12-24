@@ -1,9 +1,9 @@
 # Multi-Seed CNN Evaluation
 
-**Date:** 2026-12-23
-**Training:** [`scripts/train_cnn_v3.py`](../../../scripts/train_cnn_v3.py) (`cnn4`, seeds 42/101/202, 4 data-loader workers, RTX 2050 4 GB)
-**Aggregation:** [`scripts/aggregate_cnn_multiseed_v3.py`](../../../scripts/aggregate_cnn_multiseed_v3.py)
-**Tests:** [`tests/test_aggregate_cnn_multiseed_v3.py`](../../../tests/test_aggregate_cnn_multiseed_v3.py) (6 passed)
+**Date:** 2026-12-23 (TTA status updated 2026-12-24)
+**Training:** [`scripts/train_cnn_v3.py`](../../scripts/train_cnn_v3.py) (`cnn4`, seeds 42/101/202, 4 data-loader workers, RTX 2050 4 GB)
+**Aggregation:** [`scripts/aggregate_cnn_multiseed_v3.py`](../../scripts/aggregate_cnn_multiseed_v3.py)
+**Tests:** [`tests/test_aggregate_cnn_multiseed_v3.py`](../../tests/test_aggregate_cnn_multiseed_v3.py) (6 passed)
 **Artifacts:** `multiseed_cnn_summary.csv`, `multiseed_cnn_per_seed.csv`, `multiseed_cnn_ensemble_deltas.csv`, `multiseed_cnn_results.json`
 
 ## 1. Question
@@ -44,14 +44,23 @@ Ensemble versus the best individual seed (paired bootstrap, 1000 resamples):
   model-family conclusion is unchanged and now better supported.
 
 These numbers supersede the single-seed CNN reference in the README and the
-evidence synthesis.
+evidence synthesis.  Paired feature-vs-CNN deltas recomputed against saved
+predictions (seed-42 feature predictions vs seed-42 CNN, plain 3-seed mean, and
+3-seed TTA ensemble) are in
+`reports/lens_physics_v3/analysis/cnn_multiseed_paired_deltas.csv` and summarised
+in [`../EVIDENCE_SYNTHESIS.md`](../EVIDENCE_SYNTHESIS.md) RQ9.
 
 ## 4. Limitations
 
 - Three seeds (the lower end of the requested 3-5); the SD is estimated from
   two degrees of freedom.
 - The seed ensemble is a simple probability average; no calibration is applied.
-- TTA was evaluated only for seed 42. Combining TTA with the seed ensemble is
-  open.
+- TTA was originally evaluated for seed 42 only; it has since been evaluated for
+  all three seeds (seeds 42/101/202; `reports/lens_physics_v3/cnn_tta/REPORT.md`)
+  and the 3-seed TTA ensemble is used in the combined pipeline
+  (`reports/lens_physics_v3/combined_pipeline/REPORT.md`).  Fixed-weight and
+  shift-aware fusion, operational evaluation, style decomposition, and the
+  combined-pipeline feature member remain seed-42-only re-runs (UNVERIFIED for
+  multi-seed CNN).
 - Training used a CUDA build (`torch 2.14.1+cu130`) on an RTX 2050; the exact
   wall-clock per run is in the training report.

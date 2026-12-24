@@ -1,6 +1,6 @@
 # Research Plan Until the January Test Set
 
-**Date:** 2026-12-23
+**Date:** 2026-12-23 (status updated 2026-12-24)
 **Objectives:** (1) find lenses - binary yes/no per image; (2) produce genuinely
 publishable research together with the challenge team.
 **Constraints:** test set arrives in January; official metric and validation
@@ -57,21 +57,17 @@ the README and the evidence synthesis.
 | 6 | Doubles/quads sub-classifier | New capability, but **blocked**: subtype labels are not in our files; request the label tables from the organisers | blocked |
 | 7 | Larger/new CNN architecture | Diminishing returns vs the domain gap | high |
 
-**Status (2026-12-23):** dihedral TTA done (+0.0018 MIXED, +0.0060 D1_TO_D2, -0.0049 D2_TO_D1); multi-seed
-retraining done for three seeds (CNN 0.9879 ± 0.0013 MIXED, 0.6659 ± 0.0440 D1_TO_D2,
-0.5661 ± 0.0264 D2_TO_D1; the single seed was optimistic under shift). Target normalisation done: moment matching is positive in
-both directions (+0.0092 / +0.0196), aggressive target re-scaling is harmful, and tree models are invariant
-by construction. Shift-aware fusion done: agreement weighting improves the worst direction over fixed 0.5
-(0.8049 -> 0.8142) but not feature-only (0.8946).
+**Status (2026-12-24):** dihedral TTA done for all three CNN seeds (per-seed gains for MIXED/D1_TO_D2, mixed D2_TO_D1; 3-seed TTA ensemble `0.9907/0.6844/0.5691`); multi-seed retraining done for three seeds (CNN `0.9879 ± 0.0013` MIXED, `0.6659 ± 0.0440` D1_TO_D2, `0.5661 ± 0.0264` D2_TO_D1; the single seed was optimistic under shift). Target normalisation done: moment matching is positive in both directions **for LogReg only** (`+0.0092` / `+0.0196`), aggressive target re-scaling is harmful, and prediction-time moment matching hurts HistGB (`-0.116` / `-0.140`) because it moves objects across learned bin thresholds (trees are invariant to monotone transforms during training, not at prediction time). Shift-aware fusion done (seed-42 CNN): agreement weighting improves the worst direction over fixed 0.5 (`0.8049 -> 0.8142`) but not feature-only (`0.8946`). Combined pipeline (3-seed TTA CNN + feature model, with/without moment matching and fixed/agreement fusion) done: best MIXED `0.9918`, no shift gain (fixed 0.5 plain `0.7438/0.7949`; agreement plain `0.7347/0.8085` vs plain feature `0.7446/0.8946`). Post-hoc choices and the proposed source-only January rule are in `reports/MODEL_SELECTION_2026-12-24.md`.
 
 ### 1.3 Robustness
 - Matched-PSF intervention (estimate the effective PSF from point-like peaks,
-  convolve the sharper pipeline to match) - the main open intervention.
+  convolve the sharper pipeline to match) - completed 2026-12-23; see status
+  below.
 - Morphology-specific interventions (arc strength, peak separation) where
   physically meaningful.
 - Keep every intervention single-property and paired-bootstrap evaluated.
 
-**Status (2026-12-23): both run.** Matched PSF: D2 is broader in every band; blurring
+**Status (2026-12-24): both run.** Matched PSF: D2 is broader in every band; blurring
 D1 to match significantly hurts (MIXED D1 -0.0437, D2_TO_D1 -0.1911) and leaves
 pipeline separability unchanged (0.9845 -> 0.9869). Morphology: the ranking is
 rotation invariant (deltas <= 0.0008), separation-sensitive, and direction-inconsistent
@@ -93,27 +89,35 @@ SLSim to SIMCT, and what does not."**
 
 **Contributions**
 1. First systematic cross-pipeline benchmark for lensed-AGN detection:
-   in-distribution 0.98-0.99 vs cross-pipeline 0.74/0.89 (features) and
-   0.71/0.59 (CNN).
+   in-distribution 0.98-0.99 vs cross-pipeline 0.74/0.90 (five-seed feature means)
+   and 0.67 ± 0.04 / 0.57 ± 0.03 (three-seed CNN mean).
 2. A calibration-free physics-informed feature set that transfers
-   substantially better (+0.10 `D1_TO_D2`, +0.24 `D2_TO_D1` AUC over the
-   historical baseline), decomposed per feature: achromatic multi-peak
-   consistency and asymmetry transfer, relative band ratios and centroid
-   offsets reverse.
-3. A negative map: CORAL, DANN, AdaBN, post-hoc calibration, and stability-based
-   feature selection do not close the gap; single-property image interventions
-   (background, noise, blur, brightness, band leave-one-out) do not explain it.
+   substantially better (+0.103 ± 0.006 `D1_TO_D2`, +0.224 ± 0.010 `D2_TO_D1`
+   AUC over the historical baseline, five-seed mean ± SD; 5/5 seeds positive),
+   decomposed per feature: achromatic multi-peak consistency and asymmetry
+   transfer, relative band ratios and centroid offsets reverse.
+3. A negative map: CORAL, DANN, AdaBN, post-hoc calibration, target moment
+   matching on HistGB, fixed-weight fusion, and stability-based feature
+   selection do not close the gap; matched-PSF, morphology, and single-property
+   image interventions do not explain it; domain-randomised training hurts
+   clean transfer; target moment matching helps LogReg only and TTA/fusion give
+   small or model-specific gains.
 4. Operational consequences: threshold non-portability and prevalence-aware
    candidate selection.
-5. (If Priority 0 confirms it) a documented cutout-pair leakage pitfall.
+5. A documented near-duplicate leakage pitfall (11.2% of objects in strict
+   pairs; no usable grouping threshold; object-level splits retained and
+   sensitivity bounded) and a protocol/disclosure audit.
 
 **Evidence still needed before submission**
-- Priority 0 resolved.
-- Multi-seed CNN.
-- Matched-PSF and morphology interventions.
-- A final practical recommendation validated on held-out data.
-- External validation if any becomes possible (official test, third simulator,
-  real lenses) - otherwise stated as a limitation.
+- Priority 0 resolved; multi-seed CNN, matched-PSF, and morphology interventions
+  completed.
+- A final practical recommendation validated without target-test peeking
+  (proposed source-only rule in `reports/MODEL_SELECTION_2026-12-24.md`).
+- Re-runs of seed-42-only analyses (fixed/shift-aware fusion, style
+  decomposition, operational evaluation, combined feature member) with the
+  3-seed CNN, or explicit seed-scope limitations kept.
+- External validation if any becomes possible (official validation/test,
+  third simulator, real lenses) - otherwise stated as a limitation.
 
 ### Alternative papers
 | Option | Core claim | Risk |
@@ -139,8 +143,9 @@ Recommendation: **A**, with **B** as the positive-method core and **C** folded i
 ## Decision points / kill criteria
 - ~~**Grouped splits change the headline numbers materially**~~ -> resolved: no
   grouping change; the similarity limitation is documented instead.
-- **CNN multi-seed not feasible on the GPU** -> keep one seed, state it, and
-  weight the paper toward the feature model.
+- ~~**CNN multi-seed not feasible on the GPU**~~ -> resolved: three seeds
+  trained on CUDA (`torch 2.14.1+cu130`); the single seed was optimistic under
+  shift, and the feature model remains ahead cross-pipeline.
 - **Official metric turns out to be threshold-based** -> prioritise threshold
   transfer and the candidate-selection analysis.
 - **Subtype labels unavailable** -> no doubles/quads classifier; report peak
@@ -150,6 +155,12 @@ Recommendation: **A**, with **B** as the positive-method core and **C** folded i
 1. Submission writer skeleton with tests. **Done:** `scripts/write_submission_v3.py` + `src/lensed_agn/submission.py`.
 2. Email request to the organisers for (a) doubles/quads labels, (b) the
    official metric, (c) the validation set definition.
-3. Multi-seed CNN when GPU time allows. **Blocked here:** CPU-only PyTorch.
-4. Domain-randomised training and masked self-supervised pretraining - the two
-   directions the evidence now favours.
+3. Multi-seed CNN and TTA. **Done** for three seeds (`reports/cnn_v3_multiseed/`,
+   `reports/lens_physics_v3/cnn_tta/`); fixed/shift-aware fusion, operational,
+   and style analyses still need multi-seed re-runs.
+4. Domain-randomised training **done** (`reports/lens_physics_v3/domain_randomized_features/`):
+   helps randomised renderings but hurts clean transfer. Masked self-supervised
+   pretraining remains open.
+5. Freeze the source-only model/feature selection rule before January
+   (`reports/MODEL_SELECTION_2026-12-24.md`) and record the validation table for
+   all candidates before seeing test labels.

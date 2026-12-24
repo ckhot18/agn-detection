@@ -1,6 +1,6 @@
 # Physics versus Simulator Fingerprint: Decomposing Lensed-AGN Detection
 
-**Date:** 2026-12-23
+**Date:** 2026-12-23 (seed-scope note updated 2026-12-24)
 **Script:** [`scripts/physics_vs_fingerprint_v3.py`](../../scripts/physics_vs_fingerprint_v3.py)
 **Module:** [`src/lensed_agn/fingerprint.py`](../../src/lensed_agn/fingerprint.py)
 **Tests:** [`tests/test_physics_vs_fingerprint_v3.py`](../../tests/test_physics_vs_fingerprint_v3.py) (14 passed)
@@ -86,7 +86,11 @@ detector.
   assumption that no unmeasured style variable drives the residual difference.
 - The matched AUC bootstrap holds the weights fixed, so the interval is
   conditional on the matching solution.
-- CNN results are a single seed (42).
+- CNN results are a single seed (42): this decomposition uses saved seed-42 CNN
+  predictions and has not been re-run for the plain 3-seed/TTA CNN or combined
+  pipeline (UNVERIFIED).  Feature results use seed-42 saved predictions; the
+  five-seed feature means are similar but the decomposition itself was not
+  re-run across feature seeds.
 - Cross-pipeline AUC above chance demonstrates signal shared by both
   simulators, not proven gravitational-lensing physics.  A third simulator or
   real observations would be required for that claim.

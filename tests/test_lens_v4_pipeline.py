@@ -33,6 +33,16 @@ from scripts.train_lens_v4_incomplete import (
     impute_with_medians,
     summarize_seeds,
 )
+from scripts.ensemble_reliability_v4 import (
+    agreement_weights,
+    build_feature_candidates,
+    fuse_rank_scores,
+    load_feature_split_ranks,
+    optimize_simplex_auc,
+    rank_normalize,
+    reliability_cnn_weight,
+    validation_table,
+)
 
 
 def test_v4_feature_specs_sizes_and_partition() -> None:
@@ -298,3 +308,135 @@ def test_medians_evaluation_and_seed_summary() -> None:
     assert summary.iloc[0]["roc_auc_mean"] == pytest.approx(0.81)
     assert summary.iloc[0]["roc_auc_sd"] == pytest.approx(0.0141421, rel=1e-4)
     assert "fit_seconds_mean" not in summary.columns
+
+
+def test_rank_fusion_and_gate_helpers() -> None:
+    ranks = rank_normalize(np.array([0.2, 0.9, 0.5, 0.1]))
+    assert ranks.min() == 0.0 and ranks.max() == 1.0
+    assert ranks[1] == 1.0 and ranks[3] == 0.0
+    with pytest.raises(ValueError, match="finite"):
+        rank_normalize(np.array([0.1, np.nan]))
+    with pytest.raises(ValueError, match="non-empty"):
+        rank_normalize(np.array([]))
+
+    ag = agreement_weights(np.array([0.0, 1.0, 0.8]), np.array([0.0, 0.2, 0.8]))
+    assert ag.tolist() == pytest.approx([1.0, 0.2, 1.0])
+    with pytest.raises(ValueError, match="shape"):
+        agreement_weights(np.zeros(2), np.zeros(3))
+    with pytest.raises(ValueError, match="Ranks"):
+        agreement_weights(np.array([1.2]), np.array([0.5]))
+
+    w = reliability_cnn_weight(np.array([0.0, 1.0, 3.0]), np.array([0.0, 1.0, 1.0]))
+    assert w.tolist() == pytest.approx([0.5, 0.5, 0.25])
+    with pytest.raises(ValueError, match="non-negative"):
+        reliability_cnn_weight(np.array([-1.0]), np.array([1.0]))
+
+    cnn = np.array([0.1, 0.9])
+    feat = np.array([0.9, 0.1])
+    fused = fuse_rank_scores(cnn, feat, np.array([1.0, 3.0]), np.array([1.0, 1.0]))
+    assert set(fused) == {"fixed_0.5", "agreement_weighted", "reliability_weighted"}
+    assert fused["fixed_0.5"][0].tolist() == pytest.approx([0.5, 0.5])
+    assert fused["reliability_weighted"][0].tolist() == pytest.approx([0.5, 0.3])
+    assert fused["reliability_weighted"][1] == pytest.approx(0.375)
+    with pytest.raises(ValueError, match="aligned"):
+        fuse_rank_scores(cnn, feat, np.ones(3), np.ones(2))
+
+
+def test_feature_candidates_source_selection_and_fusion() -> None:
+    rng = np.random.default_rng(4)
+    n = 120
+    y = np.array([1, 0] * (n // 2))
+    labels = np.array(
+        ["e1_56", "lens_115", "lens_physics_core", "lens_v4_83", "lens_v3_v4_198", "lens_v4_physics_core"]
+    )
+    # Feature 1 (lens_115) is strongly informative; all others are noise.
+    ranks = rng.uniform(0, 1, size=(n, len(labels), 3))
+    signal = 0.25 * y[:, None] + rng.normal(0.0, 0.05, size=(n, 3))
+    ranks[:, 1, :] = np.clip(signal, 0.0, 1.0)
+    w, auc = optimize_simplex_auc(ranks.mean(axis=2), y)
+    assert len(w) == len(labels) and auc > 0.9
+    assert w.sum() == pytest.approx(1.0)
+    assert w[1] > 0.5
+
+    candidates = build_feature_candidates(ranks, tuple(labels), y_for_fit=y)
+    assert "single_lens_115" in candidates
+    assert "equal_all6" in candidates
+    assert "val_optimized_all6" in candidates
+    for cand in candidates.values():
+        assert cand["score"].shape == (n,)
+        assert cand["var"].shape == (n,)
+        assert cand["var"].min() >= 0.0
+
+    # Candidate variances are actual cross-seed variances of the blend.
+    single = build_feature_candidates(ranks, tuple(labels))["single_lens_115"]
+    assert np.allclose(single["var"], ranks[:, 1, :].var(axis=1, ddof=0))
+
+    meta = pd.DataFrame(
+        {
+            "object_id": [f"o{i}" for i in range(n)],
+            "pipeline_code": ["D1"] * (n // 2) + ["D2"] * (n // 2),
+            "class_code": np.where(y == 1, "L", "N"),
+            "label": y,
+        }
+    )
+    table, selected = validation_table("MIXED", meta, candidates)
+    assert selected == "single_lens_115"
+    assert table["selected"].sum() == 1
+    row = table[table["selected"]].iloc[0]
+    assert row["val_roc_auc_D1"] > 0.8 and row["val_roc_auc_D2"] > 0.8
+    assert row["val_worst_pipeline_auc"] == min(
+        row["val_roc_auc_D1"], row["val_roc_auc_D2"]
+    )
+
+    # Validation selection must not depend on target test labels: ranks and
+    # validation metadata contain no test information at all.
+    perm = rng.permutation(n)
+    candidates_perm = build_feature_candidates(
+        ranks[perm], tuple(labels), y_for_fit=y[perm]
+    )
+    _, selected_perm = validation_table("MIXED", meta.iloc[perm], candidates_perm)
+    assert selected_perm == selected
+
+    # No source label fit means no validation-weighted candidate is added.
+    no_fit = build_feature_candidates(ranks, tuple(labels), y_for_fit=None)
+    assert "val_optimized_all6" not in no_fit
+
+
+def test_load_feature_split_ranks_alignment(tmp_path) -> None:
+    meta = pd.DataFrame(
+        {
+            "object_id": ["b", "a", "c"],
+            "pipeline_code": ["D1", "D2", "D1"],
+            "class_code": ["L", "N", "L"],
+            "label": [1, 0, 1],
+        }
+    )
+    sets = ("lens_115", "lens_v4_83")
+    for set_name in sets:
+        for seed in (42, 101):
+            for split in ("val", "test"):
+                frame = meta.copy()
+                frame["prob"] = np.array([0.9, 0.1, 0.5]) + 0.01 * seed
+                if seed == 101:
+                    # Reordered rows must still align by object_id.
+                    frame = frame.iloc[[2, 0, 1]].reset_index(drop=True)
+                run_dir = tmp_path / "MIXED" / set_name / f"seed_{seed}"
+                run_dir.mkdir(parents=True, exist_ok=True)
+                frame.to_parquet(run_dir / f"{split}_predictions.parquet", index=False)
+    ref, ranks, paths = load_feature_split_ranks(
+        tmp_path, "MIXED", sets, (42, 101), "test"
+    )
+    assert ref["object_id"].tolist() == ["b", "a", "c"]
+    assert ranks.shape == (3, 2, 2)
+    assert len(paths) == 4
+    assert ranks[:, :, 0].max() == 1.0 and ranks[:, :, 0].min() == 0.0
+    # Object 'a' (label 0) has lowest prob and must have lowest rank for both seeds/sets.
+    a_idx = ref.index[ref["object_id"] == "a"][0]
+    assert np.all(ranks[a_idx, :, :] == 0.0)
+
+    bad_path = tmp_path / "MIXED" / "lens_115" / "seed_101" / "test_predictions.parquet"
+    bad = pd.read_parquet(bad_path)
+    bad.loc[bad["object_id"] == "a", "label"] = 1
+    bad.to_parquet(bad_path, index=False)
+    with pytest.raises(ValueError, match="Label disagreement"):
+        load_feature_split_ranks(tmp_path, "MIXED", sets, (42, 101), "test")

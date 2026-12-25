@@ -1,0 +1,87 @@
+{
+  "recorded_at_utc": "2026-12-24T16:12:19.671524+00:00",
+  "git_commit": "ac644f42e0829e4c96a9d2288dec36e7fd28ed7a",
+  "git_dirty": true,
+  "dirty_warning": "Git working tree is dirty; results may not be reproducible from commit alone.",
+  "script": {
+    "path": "D:\\Research\\agn-detection\\scripts\\train_lens_v4_features.py",
+    "sha256": "3ad7f8c3ea70beac86763af4d521fac84cb62903326f970caa2b56d6b2abb9a9"
+  },
+  "source_sha256": {},
+  "data_sha256": {
+    "data\\processed_v3\\e1_features_v3.parquet": "9a63953c84482292aa8c02c9ad601e3f4ee58386ae3ab6ccec5493ddbf48d78b",
+    "data\\processed_v3\\lens_features_v3.parquet": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947",
+    "data\\processed_v3\\lens_features_v4.parquet": "ba8b615a308baf67f666746c6a6b6b38a1c62c57ebb852a7238998d46fed99af",
+    "data\\interim_v3\\splits_v3.json": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c"
+  },
+  "config": {
+    "suite": "main",
+    "seeds": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "settings": [
+      "MIXED",
+      "D1_TO_D2",
+      "D2_TO_D1"
+    ],
+    "model": "hist_gb",
+    "n_boot": 1000,
+    "bootstrap_seed": 42,
+    "feature_sets": {
+      "e1_56": 56,
+      "lens_115": 115,
+      "lens_physics_core": 90,
+      "lens_v4_83": 83,
+      "lens_v3_v4_198": 198,
+      "lens_v4_physics_core": 67,
+      "v4_only_detection": 16,
+      "v4_minus_detection": 67,
+      "v4_only_pairs": 21,
+      "v4_minus_pairs": 62,
+      "v4_only_geometry": 10,
+      "v4_minus_geometry": 73,
+      "v4_only_arc": 13,
+      "v4_minus_arc": 70,
+      "v4_only_azimuthal": 12,
+      "v4_minus_azimuthal": 71,
+      "v4_only_map_coherence": 3,
+      "v4_minus_map_coherence": 80,
+      "v4_only_scale_texture": 8,
+      "v4_minus_scale_texture": 75
+    },
+    "v3_feature_schema_hash": "d7d432096150bf069d19a8ee9b87514e5aceb8bf897636e816cc694984b695ba",
+    "v4_feature_schema_hash": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e"
+  },
+  "seeds": {
+    "training": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "bootstrap": 42
+  },
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0",
+    "torch": "2.14.1+cu130",
+    "h5py": "3.16.0"
+  },
+  "generated_at": "2026-12-24T16:12:20.409819+00:00",
+  "runtime_seconds": 2044.89,
+  "n_main_runs": 90,
+  "n_ablation_runs": 0,
+  "n_bootstrap_rows": 36
+}

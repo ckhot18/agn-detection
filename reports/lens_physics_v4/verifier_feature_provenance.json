@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-24T16:10:28.309510+00:00",
+  "git_commit": "ac644f42e0829e4c96a9d2288dec36e7fd28ed7a",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0",
+    "torch": "2.14.1+cu130",
+    "h5py": "3.16.0"
+  },
+  "output_parquet": "data\\processed_v3\\lens_verifier_v4.parquet",
+  "output_size_bytes": 4581026,
+  "total_runtime_seconds": 235.47,
+  "runtime_seconds": 234.55,
+  "n_objects": 119049,
+  "h5_total_objects": 119049,
+  "n_features": 13,
+  "feature_names": [
+    "lmv_n_peaks",
+    "lmv_sis2_rms_norm",
+    "lmv_sis3_rms_norm",
+    "lmv_sis4_rms_norm",
+    "lmv_sis4_theta_e",
+    "lmv_sis_evidence",
+    "lmv_ring_radius_cv",
+    "lmv_pair_opposition",
+    "lmv_ell_arc_flux_frac",
+    "lmv_ell_arc_peak_snr",
+    "lmv_ell_arc_az_cv",
+    "lmv_ell_arc_coverage",
+    "lmv_ell_arc_corr_mean"
+  ],
+  "nan_features": [
+    "lmv_ring_radius_cv",
+    "lmv_sis2_rms_norm",
+    "lmv_sis3_rms_norm",
+    "lmv_sis4_rms_norm",
+    "lmv_sis4_theta_e"
+  ],
+  "nan_counts": {
+    "lmv_sis2_rms_norm": 62160,
+    "lmv_sis3_rms_norm": 101909,
+    "lmv_sis4_rms_norm": 111454,
+    "lmv_sis4_theta_e": 111454,
+    "lmv_ring_radius_cv": 62160
+  },
+  "verifier_schema_hash": "15c07a2b78f4a3684506af27efb5ab4c103da5065c4334fceb1749d95be12262",
+  "determinism_max_abs_diff": 6.786207435993674e-07,
+  "manifest_sha256": "66194bbb6635d49d275b9f7e5c7456d4533b567ce6d4fd1586967cda9280353f",
+  "h5_path": "data\\processed_v3\\images_v3.h5",
+  "h5_size_bytes": 4008303631,
+  "workers": 4,
+  "metadata_counts": {
+    "D1_L": 29950,
+    "D1_N": 29759,
+    "D2_L": 29648,
+    "D2_N": 29692
+  }
+}

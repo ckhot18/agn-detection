@@ -1,0 +1,102 @@
+{
+  "recorded_at_utc": "2026-12-25T06:11:47.092017+00:00",
+  "git_commit": "9487a38b2971af65fb5fc77d31f2bf7321776951",
+  "git_dirty": true,
+  "dirty_warning": "Git working tree is dirty; results may not be reproducible from commit alone.",
+  "script": {
+    "path": "D:\\Research\\agn-detection\\scripts\\train_lens_verifier_v4.py",
+    "sha256": "39e951a0cd2349af0289caa2bddec7a6764eabaa719448611eff5a40be78dae5"
+  },
+  "source_sha256": {},
+  "data_sha256": {
+    "data\\processed_v3\\e1_features_v3.parquet": "9a63953c84482292aa8c02c9ad601e3f4ee58386ae3ab6ccec5493ddbf48d78b",
+    "data\\processed_v3\\lens_features_v3.parquet": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947",
+    "data\\processed_v3\\lens_features_v4.parquet": "ba8b615a308baf67f666746c6a6b6b38a1c62c57ebb852a7238998d46fed99af",
+    "data\\processed_v3\\lens_verifier_v4.parquet": "a73da05d20cec9799f04ba7d3c29ae11912a1baf6676acfb212625d10a462086",
+    "data\\interim_v3\\splits_v3.json": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c"
+  },
+  "config": {
+    "settings": [
+      "MIXED",
+      "D1_TO_D2",
+      "D2_TO_D1"
+    ],
+    "seeds": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "bootstrap_seed": 42,
+    "n_boot": 1000,
+    "bootstrap_workers": 6,
+    "model": "hist_gb",
+    "feature_sets": {
+      "verifier_13": 13,
+      "lens_v4_83_plus_verifier": 96,
+      "lens_v4_physics_core_plus_verifier": 80
+    },
+    "bootstrap_metrics": [
+      "roc_auc",
+      "recall_at_fpr_0p1pct",
+      "recall_at_fpr_1pct",
+      "precision_at_top_1pct"
+    ],
+    "fusion_weight_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15000000000000002,
+      0.2,
+      0.25,
+      0.30000000000000004,
+      0.35000000000000003,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6000000000000001,
+      0.65,
+      0.7000000000000001,
+      0.75,
+      0.8,
+      0.8500000000000001,
+      0.9,
+      0.9500000000000001,
+      1.0
+    ],
+    "fusion_selection_rule": "maximize worst-pipeline source-validation ROC-AUC; tie by overall validation ROC-AUC, then weight closer to 0.5, then smaller baseline weight",
+    "v4_feature_schema_hash": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e",
+    "verifier_schema_hash": "15c07a2b78f4a3684506af27efb5ab4c103da5065c4334fceb1749d95be12262",
+    "post_hoc_disclosure": "Verifier features and thresholds were informed by the v3 retrieval audit and a small prototype; all target-test results are exploratory/post-hoc. Frozen splits unchanged."
+  },
+  "seeds": {
+    "training": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "bootstrap": 42
+  },
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0",
+    "torch": "2.14.1+cu130",
+    "h5py": "3.16.0"
+  },
+  "generated_at": "2026-12-25T06:11:47.595589+00:00",
+  "runtime_seconds": 338.22,
+  "n_runs": 45,
+  "n_baseline_runs": 45,
+  "n_bootstrap_rows": 132
+}

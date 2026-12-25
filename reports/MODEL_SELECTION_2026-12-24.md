@@ -121,3 +121,45 @@ If the official validation set is released with labels before the test set,
 it may be used as validation data under the challenge rules, but the chosen
 model/threshold must still be frozen before evaluating the final test set and
 any use of validation labels must be reported.
+
+## 4. Addendum (later 2026-12-24): v4 and lens-model verifier choices
+
+- **v4 feature design (`reports/lens_physics_v4/REPORT.md`).** The 83 v4
+  features (matched multi-band detection, all-pair geometry, lens-galaxy-
+  subtracted arc/azimuthal structure, cross-band coherence, scale/texture)
+  and their extraction constants (arc annulus inner radius 3.5 px, azimuthal
+  inner radius 3.0 px, smooth lens-galaxy model sigma 3.0 px) were designed
+  after inspecting the v3 retrieval-failure audit. v4 target-test results
+  (`lens_v4_83`, `lens_v3_v4_198`, `lens_v4_physics_core`) are therefore
+  post-hoc/target-informed exploratory evidence, not a pre-registered
+  prospective estimate. The source feature sets evaluated in the main v4
+  benchmark were fixed before running the benchmark, and the frozen splits
+  were unchanged.
+- **Source-only ensemble/fusion rules.** The v4 feature-ensemble candidate and
+  the rank-fusion blend weight for the verifier are selected on source
+  validation only (worst-pipeline validation ROC-AUC with declared
+  tie-breaks); fixed-weight and diagnostic comparisons are clearly labelled
+  exploratory. Target-test labels never choose the ensemble member or blend
+  weight.
+- **Lens-model verifier (`reports/lens_physics_v4/verifier_pilot/`).** The 13
+  calibration-free physical verifier features, peak-detection settings, SIS
+  residual definitions, and annulus/ellipse radii were informed by the v3
+  retrieval failure modes and a small prototype. Standalone, appended, and
+  rank-fusion verifier results on target test splits are therefore exploratory/
+  post-hoc. They should not be used to alter the January default pipeline
+  unless a source-only selection rule (as in section 3) selects them before
+  target evaluation. Under the declared source-validation-selection rule
+  (five-seed mean rank fusion), the selected baseline weight was `1.0` for
+  MIXED/D1_TO_D2 (i.e. no verifier contribution) and `0.95` for D2_TO_D1
+  (tiny AUC `+0.0017/+0.0020`, recall@1%FPR CI includes zero); standalone
+  verifier transfer AUC was weaker than the v3/v4 feature baselines. Appended
+  verifier columns improved MIXED and D2_TO_D1 AUC in seed-42 paired bootstrap
+  but slightly reduced D1_TO_D2 AUC. These are exploratory findings, not a
+  default-pipeline change.
+- **SSL pilot (`reports/self_supervised_v4/`).** A one-seed, subset-capped
+  masked-band contrastive pretraining feasibility pilot; it uses only source
+  training images, but its design and evaluation are exploratory and its
+  scope does not cover the 80,947 incomplete-band objects.
+- **No new target-side adaptation.** v4 ensembles and verifier fusion operate
+  on source-fit models/predictions with label-free rank operations; no target
+  moment matching, AdaBN, CORAL/DANN, or target-label fitting is used.

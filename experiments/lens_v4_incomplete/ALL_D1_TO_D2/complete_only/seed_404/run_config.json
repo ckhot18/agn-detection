@@ -1,0 +1,14 @@
+{
+  "setting": "ALL_D1_TO_D2",
+  "variant": "complete_only",
+  "seed": 404,
+  "model": {
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "random_state": 404
+  },
+  "val_f1_threshold": 0.574163811066016,
+  "fit_seconds": 4.956234099998255
+}

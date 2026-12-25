@@ -1,0 +1,14 @@
+{
+  "setting": "ALL_MIXED",
+  "variant": "complete_only",
+  "seed": 303,
+  "model": {
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "random_state": 303
+  },
+  "val_f1_threshold": 0.4731332049352159,
+  "fit_seconds": 7.488724900002126
+}

@@ -1,0 +1,14 @@
+{
+  "setting": "ALL_D1_TO_D2",
+  "variant": "combined_masked",
+  "seed": 303,
+  "model": {
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "random_state": 303
+  },
+  "val_f1_threshold": 0.57554013106864,
+  "fit_seconds": 6.620963599998504
+}

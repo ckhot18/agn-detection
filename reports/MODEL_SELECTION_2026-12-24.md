@@ -164,6 +164,15 @@ any use of validation labels must be reported.
   verifier columns improved MIXED and D2_TO_D1 AUC in seed-42 paired bootstrap
   but slightly reduced D1_TO_D2 AUC. These are exploratory findings, not a
   default-pipeline change.
+- **Masked-band all-object benchmark (`reports/lens_physics_v4/incomplete/`).**
+  The all-object splits and `splits_v3_all.json` were frozen before the
+  combined-masked vs median-imputed comparison. `combined_masked` improves
+  all-object AUC in all three settings, with larger gains on incomplete
+  objects and mixed low-FPR recall under `ALL_D2_TO_D1`; because its
+  validation threshold is selected on all validation rows while the
+  complete-only threshold uses complete rows only, thresholds are not directly
+  comparable. This experiment informs the incomplete-band contingency in
+  section 3.1, not a replacement of the complete-object benchmark.
 - **SSL pilot (`reports/self_supervised_v4/`).** A one-seed, subset-capped
   masked-band contrastive pretraining feasibility pilot; it uses only source
   training images, but its design and evaluation are exploratory and its

@@ -1,0 +1,14 @@
+{
+  "setting": "ALL_MIXED",
+  "variant": "combined_masked",
+  "seed": 101,
+  "model": {
+    "max_iter": 200,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "random_state": 101
+  },
+  "val_f1_threshold": 0.4864604658539481,
+  "fit_seconds": 11.189524600005825
+}

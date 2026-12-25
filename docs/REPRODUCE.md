@@ -133,6 +133,37 @@ arc, azimuthal, and scale-texture features are affine-calibration invariant.
 v4 feature design was informed by the v3 retrieval audit, so these results are
 post-hoc and target-informed.
 
+v4 follow-ups (all use the frozen splits; target-test comparisons are
+exploratory/post-hoc):
+
+```powershell
+# Source-only feature ensemble and reliability-gated CNN rank fusion
+python scripts/ensemble_reliability_v4.py --n-boot 1000
+# Complete-only vs combined masked-band benchmark across all 199,996 objects
+python scripts/train_lens_v4_incomplete.py --n-boot 1000
+# Small-scope masked-band self-supervised CNN pilot (GPU recommended)
+python scripts/self_supervised_pilot_v4.py
+# Calibration-free physical lens-model verifier extraction and pilot
+python scripts/extract_lens_verifier_v4.py --workers 4
+python scripts/train_lens_verifier_v4.py --n-boot 1000 --workers 4
+```
+
+The ensemble script reads saved five-seed v4 predictions and three-seed
+dihedral-TTA CNN predictions and writes under
+`reports/lens_physics_v4/ensemble/`. The masked-band benchmark reads the
+complete and incomplete v4 feature tables plus `splits_v3_all.json` and writes
+under `reports/lens_physics_v4/incomplete/` and
+`experiments/lens_v4_incomplete/`. The SSL pilot is a deliberately small
+one-seed subset pilot (not full 199,996-object pretraining) and writes under
+`reports/self_supervised_v4/`. The verifier extraction reads
+`images_v3.h5` and writes provenance to
+`reports/lens_physics_v4/verifier_feature_provenance.json`; the training pilot
+evaluates standalone, appended, and source-validation-selected rank-fusion
+variants under `reports/lens_physics_v4/verifier_pilot/`. Verifier features
+and thresholds were informed by v3 retrieval failure modes and a prototype,
+so all verifier target-test results are post-hoc/target-informed and
+exploratory.
+
 ## 5. Fusion, adaptation, interventions, feature-set challengers, leakage, and definitive table
 
 ```powershell

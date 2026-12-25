@@ -22,6 +22,8 @@ reports/logs/
 # configurations and reports remain trackable.
 experiments/**/model.joblib
 experiments/**/best_model.pt
+experiments/**/model.pt
+experiments/**/pretrained_encoder.pt
 
 # Large regenerable intermediate tables (run the producing script to rebuild).
 reports/splits_v3/near_duplicate_pairs.csv

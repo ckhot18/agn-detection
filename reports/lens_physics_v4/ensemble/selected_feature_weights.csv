@@ -1,0 +1,10 @@
+setting,selected_candidate,feature_set,weight
+MIXED,val_optimized_all6,e1_56,0.0078125
+MIXED,val_optimized_all6,lens_physics_core,0.1953125
+MIXED,val_optimized_all6,lens_v3_v4_198,0.796875
+D1_TO_D2,val_optimized_all6,lens_115,0.0078125
+D1_TO_D2,val_optimized_all6,lens_physics_core,0.34375
+D1_TO_D2,val_optimized_all6,lens_v3_v4_198,0.6484375
+D2_TO_D1,val_optimized_all6,e1_56,0.0703125
+D2_TO_D1,val_optimized_all6,lens_physics_core,0.0859375
+D2_TO_D1,val_optimized_all6,lens_v3_v4_198,0.84375

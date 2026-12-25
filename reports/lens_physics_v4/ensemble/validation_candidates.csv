@@ -1,0 +1,31 @@
+setting,candidate,kind,n_components,n_features,val_roc_auc_overall,val_roc_auc_D1,val_roc_auc_D2,val_worst_pipeline_auc,validation_pipelines,weights_json,selected
+MIXED,single_e1_56,single,1,56,0.95427,0.98096,0.91298,0.91298,"D1,D2","{""e1_56"": 1.0}",False
+MIXED,single_lens_115,single,1,115,0.98092,0.99459,0.95782,0.95782,"D1,D2","{""lens_115"": 1.0}",False
+MIXED,single_lens_physics_core,single,1,90,0.98008,0.9944,0.95565,0.95565,"D1,D2","{""lens_physics_core"": 1.0}",False
+MIXED,single_lens_v4_83,single,1,83,0.97257,0.98906,0.949,0.949,"D1,D2","{""lens_v4_83"": 1.0}",False
+MIXED,single_lens_v3_v4_198,single,1,198,0.98525,0.99539,0.96872,0.96872,"D1,D2","{""lens_v3_v4_198"": 1.0}",False
+MIXED,single_lens_v4_physics_core,single,1,67,0.97113,0.98886,0.94515,0.94515,"D1,D2","{""lens_v4_physics_core"": 1.0}",False
+MIXED,equal_main4,equal,4,463,0.9826,0.9942,0.96382,0.96382,"D1,D2","{""lens_115"": 0.25, ""lens_v3_v4_198"": 0.25, ""lens_v4_83"": 0.25, ""lens_v4_physics_core"": 0.25}",False
+MIXED,equal_v4_family3,equal,3,348,0.97953,0.99276,0.95891,0.95891,"D1,D2","{""lens_v3_v4_198"": 0.3333333333333333, ""lens_v4_83"": 0.3333333333333333, ""lens_v4_physics_core"": 0.3333333333333333}",False
+MIXED,equal_all6,equal,6,609,0.98325,0.99449,0.96483,0.96483,"D1,D2","{""e1_56"": 0.16666666666666669, ""lens_115"": 0.16666666666666669, ""lens_physics_core"": 0.16666666666666669, ""lens_v3_v4_198"": 0.16666666666666669, ""lens_v4_83"": 0.16666666666666669, ""lens_v4_physics_core"": 0.16666666666666669}",False
+MIXED,val_optimized_all6,validation_weighted,2,344,0.98557,0.99561,0.96892,0.96892,"D1,D2","{""e1_56"": 0.0078125, ""lens_physics_core"": 0.1953125, ""lens_v3_v4_198"": 0.796875}",True
+D1_TO_D2,single_e1_56,single,1,56,0.98866,0.98866,,0.98866,D1,"{""e1_56"": 1.0}",False
+D1_TO_D2,single_lens_115,single,1,115,0.99686,0.99686,,0.99686,D1,"{""lens_115"": 1.0}",False
+D1_TO_D2,single_lens_physics_core,single,1,90,0.99689,0.99689,,0.99689,D1,"{""lens_physics_core"": 1.0}",False
+D1_TO_D2,single_lens_v4_83,single,1,83,0.99289,0.99289,,0.99289,D1,"{""lens_v4_83"": 1.0}",False
+D1_TO_D2,single_lens_v3_v4_198,single,1,198,0.99731,0.99731,,0.99731,D1,"{""lens_v3_v4_198"": 1.0}",False
+D1_TO_D2,single_lens_v4_physics_core,single,1,67,0.99283,0.99283,,0.99283,D1,"{""lens_v4_physics_core"": 1.0}",False
+D1_TO_D2,equal_main4,equal,4,463,0.9964,0.9964,,0.9964,D1,"{""lens_115"": 0.25, ""lens_v3_v4_198"": 0.25, ""lens_v4_83"": 0.25, ""lens_v4_physics_core"": 0.25}",False
+D1_TO_D2,equal_v4_family3,equal,3,348,0.99524,0.99524,,0.99524,D1,"{""lens_v3_v4_198"": 0.3333333333333333, ""lens_v4_83"": 0.3333333333333333, ""lens_v4_physics_core"": 0.3333333333333333}",False
+D1_TO_D2,equal_all6,equal,6,609,0.99666,0.99666,,0.99666,D1,"{""e1_56"": 0.16666666666666669, ""lens_115"": 0.16666666666666669, ""lens_physics_core"": 0.16666666666666669, ""lens_v3_v4_198"": 0.16666666666666669, ""lens_v4_83"": 0.16666666666666669, ""lens_v4_physics_core"": 0.16666666666666669}",False
+D1_TO_D2,val_optimized_all6,validation_weighted,2,403,0.99754,0.99754,,0.99754,D1,"{""lens_115"": 0.0078125, ""lens_physics_core"": 0.34375, ""lens_v3_v4_198"": 0.6484375}",True
+D2_TO_D1,single_e1_56,single,1,56,0.93147,,0.93147,0.93147,D2,"{""e1_56"": 1.0}",False
+D2_TO_D1,single_lens_115,single,1,115,0.96611,,0.96611,0.96611,D2,"{""lens_115"": 1.0}",False
+D2_TO_D1,single_lens_physics_core,single,1,90,0.96513,,0.96513,0.96513,D2,"{""lens_physics_core"": 1.0}",False
+D2_TO_D1,single_lens_v4_83,single,1,83,0.96227,,0.96227,0.96227,D2,"{""lens_v4_83"": 1.0}",False
+D2_TO_D1,single_lens_v3_v4_198,single,1,198,0.97612,,0.97612,0.97612,D2,"{""lens_v3_v4_198"": 1.0}",False
+D2_TO_D1,single_lens_v4_physics_core,single,1,67,0.95857,,0.95857,0.95857,D2,"{""lens_v4_physics_core"": 1.0}",False
+D2_TO_D1,equal_main4,equal,4,463,0.97269,,0.97269,0.97269,D2,"{""lens_115"": 0.25, ""lens_v3_v4_198"": 0.25, ""lens_v4_83"": 0.25, ""lens_v4_physics_core"": 0.25}",False
+D2_TO_D1,equal_v4_family3,equal,3,348,0.96955,,0.96955,0.96955,D2,"{""lens_v3_v4_198"": 0.3333333333333333, ""lens_v4_83"": 0.3333333333333333, ""lens_v4_physics_core"": 0.3333333333333333}",False
+D2_TO_D1,equal_all6,equal,6,609,0.9733,,0.9733,0.9733,D2,"{""e1_56"": 0.16666666666666669, ""lens_115"": 0.16666666666666669, ""lens_physics_core"": 0.16666666666666669, ""lens_v3_v4_198"": 0.16666666666666669, ""lens_v4_83"": 0.16666666666666669, ""lens_v4_physics_core"": 0.16666666666666669}",False
+D2_TO_D1,val_optimized_all6,validation_weighted,3,344,0.97651,,0.97651,0.97651,D2,"{""e1_56"": 0.0703125, ""lens_physics_core"": 0.0859375, ""lens_v3_v4_198"": 0.84375}",True

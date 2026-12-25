@@ -140,7 +140,15 @@ any use of validation labels must be reported.
   validation only (worst-pipeline validation ROC-AUC with declared
   tie-breaks); fixed-weight and diagnostic comparisons are clearly labelled
   exploratory. Target-test labels never choose the ensemble member or blend
-  weight.
+  weight. In the executed run, the selected feature ensemble was
+  `val_optimized_all6` (a validation-weighted rank blend dominated by
+  `lens_v3_v4_198`) for all three settings, with test MIXED `0.9858`,
+  D1_TO_D2 `0.8002`, D2_TO_D1 `0.8993` AUC. The reliability-gated CNN fusion
+  changed the pre-declared inverse-variance formula with no fitted weights;
+  its target-test gains were limited to MIXED (`0.9891`), were below fixed-0.5
+  and agreement weighting in MIXED, and were negative under both transfer
+  directions. These fusion outcomes are exploratory/post-hoc, not a selected
+  January default-pipeline change.
 - **Lens-model verifier (`reports/lens_physics_v4/verifier_pilot/`).** The 13
   calibration-free physical verifier features, peak-detection settings, SIS
   residual definitions, and annulus/ellipse radii were informed by the v3

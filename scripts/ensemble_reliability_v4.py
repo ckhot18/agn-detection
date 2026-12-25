@@ -14,7 +14,7 @@ dihedral-TTA CNN test predictions.  Two questions are separated:
 
 2. **Reliability-gated CNN fusion (tested research bet).** The selected
    feature ensemble is fused in rank space with the three-seed dihedral-TTA
-   CNN.  The pre-specified reliability gate is inverse-variance weighting of
+   CNN.  The declared reliability gate is inverse-variance weighting of
    per-object cross-seed rank dispersion::
 
        w_cnn = var_feat / (var_cnn + var_feat)
@@ -565,7 +565,7 @@ def write_report(
         )
     lines.append("")
     lines.append(
-        "Rule frozen before target-test inspection: maximize worst "
+        "Selection rule applied here: maximize worst "
         "pipeline-specific source-validation ROC-AUC; tie by overall "
         "source-validation ROC-AUC, then fewer components, fewer features, "
         "and candidate name."

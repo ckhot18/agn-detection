@@ -1,0 +1,4906 @@
+{
+  "schema_version": "benchmark-freeze-audit-v1",
+  "audit_id": "raw_v3_freeze_2026-12-26",
+  "generated_at_utc": "2026-12-26T14:02:21.231431+00:00",
+  "runtime_seconds": 298.13,
+  "git_commit": "6b6d2aa90c5e99039315f88cb9445ac1161c1ec2",
+  "git_dirty_at_generation": false,
+  "script": {
+    "path": "scripts/audit_benchmark_freeze.py",
+    "sha256": "1b4b390f5b26338b03b171db8ba503fb05d0b387b11e2704213142aeb4b6ca4c"
+  },
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0",
+    "torch": "2.14.1+cu130",
+    "h5py": "3.16.0"
+  },
+  "status_counts": {
+    "PASS": 25,
+    "WARN": 2,
+    "FAIL": 0
+  },
+  "all_checks_passed": true,
+  "summary": {
+    "n_checks": 27,
+    "n_pass": 25,
+    "n_warn": 2,
+    "n_fail": 0,
+    "freeze_verdict": "Frozen artifacts and saved predictions are internally consistent; known near-duplicate cross-split limitation and UNVERIFIED disclosures remain."
+  },
+  "dataset_summary": {
+    "total_objects": 199996,
+    "complete_5band_objects": 119049,
+    "incomplete_band_objects": 80947,
+    "class_pipeline_counts": {
+      "D1_L": 50000,
+      "D1_N": 50000,
+      "D2_L": 49998,
+      "D2_N": 49998
+    },
+    "complete_class_pipeline_counts": {
+      "D1_L": 29950,
+      "D1_N": 29759,
+      "D2_L": 29648,
+      "D2_N": 29692
+    },
+    "n_bands_histogram": {
+      "1": 78,
+      "2": 1566,
+      "3": 14369,
+      "4": 64934,
+      "5": 119049
+    },
+    "band_mask_histogram_top": {
+      "27": 13104,
+      "15": 13029,
+      "29": 13003,
+      "30": 12932,
+      "23": 12866,
+      "26": 1471,
+      "21": 1454,
+      "14": 1454,
+      "13": 1446,
+      "22": 1442
+    },
+    "settings": {
+      "complete::MIXED": {
+        "size": {
+          "train": 83333,
+          "val": 17857,
+          "test": 17859
+        },
+        "total_in_parts": 119049,
+        "union_size": 119049,
+        "universe_size": 119049,
+        "intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "lens_fraction": {
+          "train": 0.5006180024720099,
+          "val": 0.5005880047040376,
+          "test": 0.5006439330309648
+        },
+        "class_pipeline_counts": {
+          "train": {
+            "D1_L": 20965,
+            "D1_N": 20831,
+            "D2_L": 20753,
+            "D2_N": 20784
+          },
+          "val": {
+            "D1_L": 4492,
+            "D1_N": 4464,
+            "D2_L": 4447,
+            "D2_N": 4454
+          },
+          "test": {
+            "D1_L": 4493,
+            "D1_N": 4464,
+            "D2_L": 4448,
+            "D2_N": 4454
+          }
+        },
+        "split_type": "mixed_partition",
+        "expected_union_size": 119049,
+        "outside_expected_set": 0,
+        "missing_from_expected_set": 0,
+        "unexpected_in_expected_partitions": 0,
+        "source_target_pipeline_valid": true,
+        "partition_matches_mixed": true
+      },
+      "complete::D1_TO_D2": {
+        "size": {
+          "train": 41796,
+          "val": 8956,
+          "test": 8902
+        },
+        "total_in_parts": 59654,
+        "union_size": 59654,
+        "universe_size": 119049,
+        "intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "lens_fraction": {
+          "train": 0.5016030242128433,
+          "val": 0.5015631978561857,
+          "test": 0.499662997079308
+        },
+        "class_pipeline_counts": {
+          "train": {
+            "D1_L": 20965,
+            "D1_N": 20831
+          },
+          "val": {
+            "D1_L": 4492,
+            "D1_N": 4464
+          },
+          "test": {
+            "D2_L": 4448,
+            "D2_N": 4454
+          }
+        },
+        "split_type": "transfer",
+        "source_pipeline": "D1",
+        "target_pipeline": "D2",
+        "expected_union_size": 59654,
+        "outside_expected_set": 0,
+        "missing_from_expected_set": 0,
+        "unexpected_in_expected_partitions": 0,
+        "source_target_pipeline_valid": true,
+        "partition_matches_mixed": true,
+        "expected_partition_sizes": {
+          "train": 41796,
+          "val": 8956,
+          "test": 8902
+        }
+      },
+      "complete::D2_TO_D1": {
+        "size": {
+          "train": 41537,
+          "val": 8901,
+          "test": 8957
+        },
+        "total_in_parts": 59395,
+        "union_size": 59395,
+        "universe_size": 119049,
+        "intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "lens_fraction": {
+          "train": 0.4996268387221032,
+          "val": 0.49960678575440964,
+          "test": 0.5016188455956235
+        },
+        "class_pipeline_counts": {
+          "train": {
+            "D2_L": 20753,
+            "D2_N": 20784
+          },
+          "val": {
+            "D2_L": 4447,
+            "D2_N": 4454
+          },
+          "test": {
+            "D1_L": 4493,
+            "D1_N": 4464
+          }
+        },
+        "split_type": "transfer",
+        "source_pipeline": "D2",
+        "target_pipeline": "D1",
+        "expected_union_size": 59395,
+        "outside_expected_set": 0,
+        "missing_from_expected_set": 0,
+        "unexpected_in_expected_partitions": 0,
+        "source_target_pipeline_valid": true,
+        "partition_matches_mixed": true,
+        "expected_partition_sizes": {
+          "train": 41537,
+          "val": 8901,
+          "test": 8957
+        }
+      },
+      "all::ALL_MIXED": {
+        "size": {
+          "train": 139995,
+          "val": 29998,
+          "test": 30003
+        },
+        "total_in_parts": 199996,
+        "union_size": 199996,
+        "universe_size": 199996,
+        "intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "lens_fraction": {
+          "train": 0.500003571556127,
+          "val": 0.49996666444429627,
+          "test": 0.5000166650001666
+        },
+        "class_pipeline_counts": {
+          "train": {
+            "D1_L": 35000,
+            "D1_N": 34999,
+            "D2_L": 34998,
+            "D2_N": 34998
+          },
+          "val": {
+            "D1_L": 7499,
+            "D1_N": 7500,
+            "D2_L": 7499,
+            "D2_N": 7500
+          },
+          "test": {
+            "D1_L": 7501,
+            "D1_N": 7501,
+            "D2_L": 7501,
+            "D2_N": 7500
+          }
+        },
+        "split_type": "mixed_partition",
+        "expected_union_size": 199996,
+        "outside_expected_set": 0,
+        "missing_from_expected_set": 0,
+        "unexpected_in_expected_partitions": 0,
+        "source_target_pipeline_valid": true,
+        "partition_matches_mixed": true
+      },
+      "all::ALL_D1_TO_D2": {
+        "size": {
+          "train": 69999,
+          "val": 14999,
+          "test": 15001
+        },
+        "total_in_parts": 99999,
+        "union_size": 99999,
+        "universe_size": 199996,
+        "intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "lens_fraction": {
+          "train": 0.5000071429591851,
+          "val": 0.49996666444429627,
+          "test": 0.5000333311112592
+        },
+        "class_pipeline_counts": {
+          "train": {
+            "D1_L": 35000,
+            "D1_N": 34999
+          },
+          "val": {
+            "D1_L": 7499,
+            "D1_N": 7500
+          },
+          "test": {
+            "D2_L": 7501,
+            "D2_N": 7500
+          }
+        },
+        "split_type": "transfer",
+        "source_pipeline": "D1",
+        "target_pipeline": "D2",
+        "expected_union_size": 99999,
+        "outside_expected_set": 0,
+        "missing_from_expected_set": 0,
+        "unexpected_in_expected_partitions": 0,
+        "source_target_pipeline_valid": true,
+        "partition_matches_mixed": true,
+        "expected_partition_sizes": {
+          "train": 69999,
+          "val": 14999,
+          "test": 15001
+        }
+      },
+      "all::ALL_D2_TO_D1": {
+        "size": {
+          "train": 69996,
+          "val": 14999,
+          "test": 15002
+        },
+        "total_in_parts": 99997,
+        "union_size": 99997,
+        "universe_size": 199996,
+        "intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "lens_fraction": {
+          "train": 0.5,
+          "val": 0.49996666444429627,
+          "test": 0.5
+        },
+        "class_pipeline_counts": {
+          "train": {
+            "D2_L": 34998,
+            "D2_N": 34998
+          },
+          "val": {
+            "D2_L": 7499,
+            "D2_N": 7500
+          },
+          "test": {
+            "D1_L": 7501,
+            "D1_N": 7501
+          }
+        },
+        "split_type": "transfer",
+        "source_pipeline": "D2",
+        "target_pipeline": "D1",
+        "expected_union_size": 99997,
+        "outside_expected_set": 0,
+        "missing_from_expected_set": 0,
+        "unexpected_in_expected_partitions": 0,
+        "source_target_pipeline_valid": true,
+        "partition_matches_mixed": true,
+        "expected_partition_sizes": {
+          "train": 69996,
+          "val": 14999,
+          "test": 15002
+        }
+      }
+    },
+    "complete_subset_of_all": {
+      "MIXED": {
+        "train": {
+          "complete_subset_of_all": true,
+          "complete_size": 83333,
+          "all_size": 139995,
+          "incomplete_in_all_split": 56662
+        },
+        "val": {
+          "complete_subset_of_all": true,
+          "complete_size": 17857,
+          "all_size": 29998,
+          "incomplete_in_all_split": 12141
+        },
+        "test": {
+          "complete_subset_of_all": true,
+          "complete_size": 17859,
+          "all_size": 30003,
+          "incomplete_in_all_split": 12144
+        }
+      },
+      "D1_TO_D2": {
+        "train": {
+          "complete_subset_of_all": true,
+          "complete_size": 41796,
+          "all_size": 69999,
+          "incomplete_in_all_split": 28203
+        },
+        "val": {
+          "complete_subset_of_all": true,
+          "complete_size": 8956,
+          "all_size": 14999,
+          "incomplete_in_all_split": 6043
+        },
+        "test": {
+          "complete_subset_of_all": true,
+          "complete_size": 8902,
+          "all_size": 15001,
+          "incomplete_in_all_split": 6099
+        }
+      },
+      "D2_TO_D1": {
+        "train": {
+          "complete_subset_of_all": true,
+          "complete_size": 41537,
+          "all_size": 69996,
+          "incomplete_in_all_split": 28459
+        },
+        "val": {
+          "complete_subset_of_all": true,
+          "complete_size": 8901,
+          "all_size": 14999,
+          "incomplete_in_all_split": 6098
+        },
+        "test": {
+          "complete_subset_of_all": true,
+          "complete_size": 8957,
+          "all_size": 15002,
+          "incomplete_in_all_split": 6045
+        }
+      }
+    }
+  },
+  "numeric_id_pairing": {
+    "n_objects": 199996,
+    "n_distinct_numeric_ids": 100000,
+    "n_pipeline_numeric_groups": 100000,
+    "group_size_counts": {
+      "1": 4,
+      "2": 99996
+    },
+    "n_groups_with_both_L_and_N": 99996,
+    "n_singleton_groups": 4,
+    "singleton_group_examples": [
+      "D2_2019282",
+      "D2_2022686",
+      "D2_2032620",
+      "D2_2035003"
+    ],
+    "d1_numeric_min": 0,
+    "d1_numeric_max": 49999,
+    "d2_numeric_min": 2000000,
+    "d2_numeric_max": 2049999,
+    "d2_minus_d1_offset": 2000000,
+    "all_groups_have_one_L_and_one_N": false
+  },
+  "same_numeric_id_cross_split": {
+    "MIXED": {
+      "numeric_id_groups_in_split": 83690,
+      "groups_with_both_variants": 35359,
+      "groups_spanning_splits": 16344,
+      "objects_in_cross_split_groups": 32688,
+      "test_objects_in_cross_split_groups": 9026
+    },
+    "D1_TO_D2": {
+      "numeric_id_groups_in_split": 46439,
+      "groups_with_both_variants": 13215,
+      "groups_spanning_splits": 3719,
+      "objects_in_cross_split_groups": 7438,
+      "test_objects_in_cross_split_groups": 0
+    },
+    "D2_TO_D1": {
+      "numeric_id_groups_in_split": 46277,
+      "groups_with_both_variants": 13118,
+      "groups_spanning_splits": 3599,
+      "objects_in_cross_split_groups": 7198,
+      "test_objects_in_cross_split_groups": 0
+    }
+  },
+  "same_numeric_id_cross_split_all": {
+    "ALL_MIXED": {
+      "numeric_id_groups_in_split": 100000,
+      "groups_with_both_variants": 99996,
+      "groups_spanning_splits": 46363,
+      "objects_in_cross_split_groups": 92726,
+      "test_objects_in_cross_split_groups": 25445
+    },
+    "ALL_D1_TO_D2": {
+      "numeric_id_groups_in_split": 62722,
+      "groups_with_both_variants": 37277,
+      "groups_spanning_splits": 10522,
+      "objects_in_cross_split_groups": 21044,
+      "test_objects_in_cross_split_groups": 0
+    },
+    "ALL_D2_TO_D1": {
+      "numeric_id_groups_in_split": 62723,
+      "groups_with_both_variants": 37274,
+      "groups_spanning_splits": 10396,
+      "objects_in_cross_split_groups": 20792,
+      "test_objects_in_cross_split_groups": 0
+    }
+  },
+  "near_duplicate_summary": {
+    "accepted_pairs": 267209,
+    "objects_in_groups": 13305,
+    "n_groups": 860,
+    "object_fraction": 0.11176070357583852,
+    "cross_pipeline_groups": 133,
+    "cross_class_groups": 152,
+    "max_group_size": 10361,
+    "thresholds": {
+      "candidate_raw_corr": 0.99,
+      "accepted_lowpass_corr_g": 0.99,
+      "high_pass_corr": 0.9,
+      "scan_band": "g"
+    },
+    "cross_split_complete_settings": {
+      "MIXED": {
+        "objects_in_duplicate_groups_in_split": 13305,
+        "groups_in_split": 860,
+        "cross_split_groups": 498,
+        "objects_in_cross_split_groups": 12438,
+        "test_objects_in_cross_split_groups": 1942,
+        "test_objects_in_cross_split_fraction": 0.9887983706720977
+      },
+      "D1_TO_D2": {
+        "objects_in_duplicate_groups_in_split": 10911,
+        "groups_in_split": 810,
+        "cross_split_groups": 269,
+        "objects_in_cross_split_groups": 9835,
+        "test_objects_in_cross_split_groups": 65,
+        "test_objects_in_cross_split_fraction": 0.7647058823529411
+      },
+      "D2_TO_D1": {
+        "objects_in_duplicate_groups_in_split": 2394,
+        "groups_in_split": 411,
+        "cross_split_groups": 58,
+        "objects_in_cross_split_groups": 1931,
+        "test_objects_in_cross_split_groups": 1587,
+        "test_objects_in_cross_split_fraction": 0.844598190526876
+      }
+    },
+    "note": "Near-duplicates cross object-level splits; grouping retained per reports/splits_v3/GROUPING_DECISION.md; sensitivity bounded in reports/leakage_sensitivity_v3/REPORT.md."
+  },
+  "exact_duplicate_summary": {
+    "n_objects_hashed": 119049,
+    "all_band_duplicate_groups": 0,
+    "all_band_objects_in_duplicate_groups": 0,
+    "all_band_max_group_size": 1,
+    "any_band_duplicate_objects": 0,
+    "band_duplicate_stats": {
+      "g": {
+        "duplicate_groups": 0,
+        "objects_in_duplicate_groups": 0,
+        "max_group_size": 1
+      },
+      "r": {
+        "duplicate_groups": 0,
+        "objects_in_duplicate_groups": 0,
+        "max_group_size": 1
+      },
+      "i": {
+        "duplicate_groups": 0,
+        "objects_in_duplicate_groups": 0,
+        "max_group_size": 1
+      },
+      "z": {
+        "duplicate_groups": 0,
+        "objects_in_duplicate_groups": 0,
+        "max_group_size": 1
+      },
+      "y": {
+        "duplicate_groups": 0,
+        "objects_in_duplicate_groups": 0,
+        "max_group_size": 1
+      }
+    },
+    "cross_split_by_setting": {
+      "MIXED": {
+        "all_band_duplicate_groups": 0,
+        "all_band_objects_in_duplicate_groups": 0,
+        "all_band_max_group_size": 1,
+        "all_band_exact_cross_split_groups": 0,
+        "all_band_exact_cross_split_objects": 0,
+        "all_band_exact_cross_split_test_objects": 0,
+        "any_band_duplicate_objects": 0,
+        "any_band_duplicate_objects_crossing_splits": 0
+      },
+      "D1_TO_D2": {
+        "all_band_duplicate_groups": 0,
+        "all_band_objects_in_duplicate_groups": 0,
+        "all_band_max_group_size": 1,
+        "all_band_exact_cross_split_groups": 0,
+        "all_band_exact_cross_split_objects": 0,
+        "all_band_exact_cross_split_test_objects": 0,
+        "any_band_duplicate_objects": 0,
+        "any_band_duplicate_objects_crossing_splits": 0
+      },
+      "D2_TO_D1": {
+        "all_band_duplicate_groups": 0,
+        "all_band_objects_in_duplicate_groups": 0,
+        "all_band_max_group_size": 1,
+        "all_band_exact_cross_split_groups": 0,
+        "all_band_exact_cross_split_objects": 0,
+        "all_band_exact_cross_split_test_objects": 0,
+        "any_band_duplicate_objects": 0,
+        "any_band_duplicate_objects_crossing_splits": 0
+      }
+    },
+    "same_numeric_id_pairs_sharing_all_band_bytes": 0,
+    "same_numeric_id_pairs_sharing_any_band_bytes": 0
+  },
+  "h5_exact_hash_scan": {
+    "n_objects": 119049,
+    "n_bands": 5,
+    "nonfinite_values": 0,
+    "hash_algorithm": "blake2b-128 over raw float32 little-endian bytes; object hash over concatenated band digests"
+  },
+  "feature_alignment": {
+    "tables": {
+      "e1_features_v3": {
+        "path": "data/processed_v3/e1_features_v3.parquet",
+        "rows": 119049,
+        "n_features": 56,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 0,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 119049
+      },
+      "lens_features_v3": {
+        "path": "data/processed_v3/lens_features_v3.parquet",
+        "rows": 119049,
+        "n_features": 115,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 0,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 119049
+      },
+      "lens_features_v4": {
+        "path": "data/processed_v3/lens_features_v4.parquet",
+        "rows": 119049,
+        "n_features": 83,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 0,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 119049
+      },
+      "lens_features_v4_incomplete": {
+        "path": "data/processed_v3/lens_features_v4_incomplete.parquet",
+        "rows": 80947,
+        "n_features": 83,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 1326,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 80947
+      },
+      "lens_features_v4_all": {
+        "path": "data/processed_v3/lens_features_v4_all.parquet",
+        "rows": 199996,
+        "n_features": 83,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 1326,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 199996
+      },
+      "lens_verifier_v4": {
+        "path": "data/processed_v3/lens_verifier_v4.parquet",
+        "rows": 119049,
+        "n_features": 13,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 449137,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 119049
+      },
+      "h5_order": {
+        "h5_equals_v4_order": true,
+        "h5_equals_v3_order": true,
+        "v3_equals_v4_order": true,
+        "h5_equals_manifest_complete_order": true
+      },
+      "v4_all_merge": {
+        "index_aligned": true,
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0
+      }
+    },
+    "schema": {
+      "e1_schema_hash_code": "8f3d5ddd83aa268fcd618fdf8dc6031b78ea7a5d106bd1b7b84e0d2a1d078702",
+      "lens_schema_hash_code": "d7d432096150bf069d19a8ee9b87514e5aceb8bf897636e816cc694984b695ba",
+      "v4_schema_hash_code": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e",
+      "v4_feature_groups": {
+        "detection": [
+          "mg_stack_peak_snr",
+          "mg_raw_stack_peak_snr",
+          "mg_cand_count",
+          "mg_cand_count_matched2",
+          "mg_cand_count_matched_all",
+          "mg_top1_band_count",
+          "mg_top1_band_frac",
+          "mg_top2_to_top1_snr",
+          "mg_top2_band_count",
+          "mg_top2_band_frac",
+          "mg_top1_pos_scatter",
+          "mg_top2_pos_scatter",
+          "mg_band_det_count_mean",
+          "mg_band_det_count_min",
+          "mg_bands_multi_det_frac",
+          "mg_band_top_peak_match_frac"
+        ],
+        "pairs": [
+          "mg_pairs_valid_count",
+          "mg_pairs_sed_valid_count",
+          "mg_pair_sep_max",
+          "mg_pair_sep_mean",
+          "mg_pair_midpoint_off_min",
+          "mg_allpairs_sed_corr_mean",
+          "mg_allpairs_sed_corr_min",
+          "mg_allpairs_sed_corr_max",
+          "mg_allpairs_logratio_std_mean",
+          "mg_allpairs_logratio_std_min",
+          "mg_allpairs_logratio_absmean_min",
+          "mg_allpairs_sed_slope_abs_mean",
+          "mg_achromatic_pair_count",
+          "mg_achromatic_pair_frac",
+          "mg_toppair_sep",
+          "mg_toppair_midpoint_off",
+          "mg_toppair_angle_deg",
+          "mg_toppair_radial_asym",
+          "mg_toppair_sed_corr",
+          "mg_toppair_logratio_std",
+          "mg_toppair_einstein_proxy"
+        ],
+        "geometry": [
+          "mg_geom_n_matched",
+          "mg_geom_max_sep",
+          "mg_geom_mean_sep",
+          "mg_geom_nn_sep_mean",
+          "mg_geom_centroid_offset",
+          "mg_geom_centroid_offset_rel",
+          "mg_geom_radial_asym",
+          "mg_geom_angular_gap_max",
+          "mg_geom_triangle_area_frac",
+          "mg_geom_quad_iso"
+        ],
+        "arc": [
+          "arc_resid_flux_frac",
+          "arc_resid_peak_snr",
+          "arc_resid_peak_radius_frac",
+          "arc_resid_pixel_frac",
+          "arc_resid_high_frac",
+          "arc_az_cv",
+          "arc_az_max_frac",
+          "arc_az_coverage",
+          "arc_az_gap_frac",
+          "arc_tangential_frac",
+          "arc_centroid_offset_rel",
+          "arc_crossband_corr_mean",
+          "arc_crossband_corr_min"
+        ],
+        "azimuthal": [
+          "az_fourier_m1_mag",
+          "az_fourier_m2_mag",
+          "az_fourier_m4_mag",
+          "az_fourier_m6_mag",
+          "az_fourier_m1_coh",
+          "az_fourier_m2_coh",
+          "az_fourier_m4_coh",
+          "az_fourier_m6_coh",
+          "az_entropy_16",
+          "az_max_frac_16",
+          "az_coverage_16",
+          "az_gap_16"
+        ],
+        "map_coherence": [
+          "map_crossband_corr_mean",
+          "map_crossband_corr_min",
+          "map_crossband_corr_std"
+        ],
+        "scale_texture": [
+          "scale_ratio_s2_s1",
+          "scale_ratio_s4_s2",
+          "scale_ratio_s4_s1",
+          "scale_s2_peak_count",
+          "autocorr_lag1",
+          "autocorr_lag2",
+          "autocorr_lag3",
+          "autocorr_lag4"
+        ]
+      },
+      "v4_feature_counts": {
+        "detection": 16,
+        "pairs": 21,
+        "geometry": 10,
+        "arc": 13,
+        "azimuthal": 12,
+        "map_coherence": 3,
+        "scale_texture": 8
+      },
+      "feature_sets": {
+        "v4_reference": [
+          "e1_56",
+          "lens_115",
+          "lens_physics_core"
+        ],
+        "v4_main": [
+          "lens_115",
+          "lens_v4_83",
+          "lens_v3_v4_198",
+          "lens_v4_physics_core"
+        ],
+        "v4_ablation": [
+          "v4_only_detection",
+          "v4_only_pairs",
+          "v4_only_geometry",
+          "v4_only_arc",
+          "v4_only_azimuthal",
+          "v4_only_map_coherence",
+          "v4_only_scale_texture",
+          "v4_minus_detection",
+          "v4_minus_pairs",
+          "v4_minus_geometry",
+          "v4_minus_arc",
+          "v4_minus_azimuthal",
+          "v4_minus_map_coherence",
+          "v4_minus_scale_texture"
+        ]
+      }
+    }
+  },
+  "saved_schema_provenance": {
+    "v4_feature_schema_hash_saved": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e",
+    "v4_feature_schema_hash_code": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e",
+    "v3_lens_schema_hash_saved": "d7d432096150bf069d19a8ee9b87514e5aceb8bf897636e816cc694984b695ba",
+    "v3_lens_schema_hash_code": "d7d432096150bf069d19a8ee9b87514e5aceb8bf897636e816cc694984b695ba",
+    "v3_e1_schema_hash_saved": "8f3d5ddd83aa268fcd618fdf8dc6031b78ea7a5d106bd1b7b84e0d2a1d078702",
+    "v3_e1_schema_hash_code": "8f3d5ddd83aa268fcd618fdf8dc6031b78ea7a5d106bd1b7b84e0d2a1d078702"
+  },
+  "recorded_data_hash_checks": {
+    "data\\processed_v3\\e1_features_v3.parquet": {
+      "source": "v4_results",
+      "recorded": "9a63953c84482292aa8c02c9ad601e3f4ee58386ae3ab6ccec5493ddbf48d78b",
+      "actual": "9a63953c84482292aa8c02c9ad601e3f4ee58386ae3ab6ccec5493ddbf48d78b",
+      "match": true
+    },
+    "data\\processed_v3\\lens_features_v3.parquet": {
+      "source": "v4_results",
+      "recorded": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947",
+      "actual": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947",
+      "match": true
+    },
+    "data\\processed_v3\\lens_features_v4.parquet": {
+      "source": "v4_results",
+      "recorded": "ba8b615a308baf67f666746c6a6b6b38a1c62c57ebb852a7238998d46fed99af",
+      "actual": "ba8b615a308baf67f666746c6a6b6b38a1c62c57ebb852a7238998d46fed99af",
+      "match": true
+    },
+    "data\\interim_v3\\splits_v3.json": {
+      "source": "v4_results",
+      "recorded": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c",
+      "actual": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c",
+      "match": true
+    }
+  },
+  "result_spot_checks": {
+    "summary_file": "reports/lens_physics_v4/summary_main.csv",
+    "n_rows_checked": 18,
+    "n_mismatches": 0,
+    "mismatches": [],
+    "max_abs_diff_auc": 0.0,
+    "max_abs_diff_recall_at_fpr_1pct": 0.0,
+    "rows": [
+      {
+        "setting": "D1_TO_D2",
+        "feature_set": "e1_56",
+        "seed_mean_roc_auc_recomputed": 0.6392723237216245,
+        "seed_mean_roc_auc_saved": 0.6392723237216245,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.08048561151079137,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.08048561151079137,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D1_TO_D2",
+        "feature_set": "lens_115",
+        "seed_mean_roc_auc_recomputed": 0.7420322408440558,
+        "seed_mean_roc_auc_saved": 0.7420322408440558,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.12104316546762588,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.12104316546762588,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D1_TO_D2",
+        "feature_set": "lens_physics_core",
+        "seed_mean_roc_auc_recomputed": 0.7620109480444383,
+        "seed_mean_roc_auc_saved": 0.7620109480444383,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.13619604316546763,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.13619604316546763,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D1_TO_D2",
+        "feature_set": "lens_v3_v4_198",
+        "seed_mean_roc_auc_recomputed": 0.8014677413883892,
+        "seed_mean_roc_auc_saved": 0.8014677413883892,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.17625899280575535,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.17625899280575535,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D1_TO_D2",
+        "feature_set": "lens_v4_83",
+        "seed_mean_roc_auc_recomputed": 0.8038033773699496,
+        "seed_mean_roc_auc_saved": 0.8038033773699496,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.20319244604316547,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.20319244604316547,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D1_TO_D2",
+        "feature_set": "lens_v4_physics_core",
+        "seed_mean_roc_auc_recomputed": 0.8064012967892413,
+        "seed_mean_roc_auc_saved": 0.8064012967892413,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.20755395683453237,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.20755395683453237,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D2_TO_D1",
+        "feature_set": "e1_56",
+        "seed_mean_roc_auc_recomputed": 0.6721883782578556,
+        "seed_mean_roc_auc_saved": 0.6721883782578556,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.06098375250389495,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.06098375250389495,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D2_TO_D1",
+        "feature_set": "lens_115",
+        "seed_mean_roc_auc_recomputed": 0.8964803274229048,
+        "seed_mean_roc_auc_saved": 0.8964803274229048,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.3468061428889383,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.3468061428889383,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D2_TO_D1",
+        "feature_set": "lens_physics_core",
+        "seed_mean_roc_auc_recomputed": 0.879924715626937,
+        "seed_mean_roc_auc_saved": 0.879924715626937,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.3065657689739595,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.3065657689739595,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D2_TO_D1",
+        "feature_set": "lens_v3_v4_198",
+        "seed_mean_roc_auc_recomputed": 0.9011723433584861,
+        "seed_mean_roc_auc_saved": 0.9011723433584861,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.36300912530603163,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.36300912530603163,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D2_TO_D1",
+        "feature_set": "lens_v4_83",
+        "seed_mean_roc_auc_recomputed": 0.8400425402876797,
+        "seed_mean_roc_auc_saved": 0.8400425402876797,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.20289338971733809,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.20289338971733809,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "D2_TO_D1",
+        "feature_set": "lens_v4_physics_core",
+        "seed_mean_roc_auc_recomputed": 0.8336745351390894,
+        "seed_mean_roc_auc_saved": 0.8336745351390894,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.20062319163142667,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.20062319163142667,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "MIXED",
+        "feature_set": "e1_56",
+        "seed_mean_roc_auc_recomputed": 0.9558406497213964,
+        "seed_mean_roc_auc_saved": 0.9558406497213964,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.5420422771502069,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.5420422771502069,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "MIXED",
+        "feature_set": "lens_115",
+        "seed_mean_roc_auc_recomputed": 0.9806653414741812,
+        "seed_mean_roc_auc_saved": 0.9806653414741812,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.7304104686276703,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.7304104686276703,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "MIXED",
+        "feature_set": "lens_physics_core",
+        "seed_mean_roc_auc_recomputed": 0.9793894609849086,
+        "seed_mean_roc_auc_saved": 0.9793894609849086,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.7167207247511463,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.7167207247511463,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "MIXED",
+        "feature_set": "lens_v3_v4_198",
+        "seed_mean_roc_auc_recomputed": 0.9853657473318334,
+        "seed_mean_roc_auc_saved": 0.9853657473318334,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.7703612571300751,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.7703612571300751,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "MIXED",
+        "feature_set": "lens_v4_83",
+        "seed_mean_roc_auc_recomputed": 0.9741433883218233,
+        "seed_mean_roc_auc_saved": 0.9741433883218233,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.6646907504753383,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.6646907504753383,
+        "abs_diff_recall": 0.0
+      },
+      {
+        "setting": "MIXED",
+        "feature_set": "lens_v4_physics_core",
+        "seed_mean_roc_auc_recomputed": 0.9725914663366302,
+        "seed_mean_roc_auc_saved": 0.9725914663366302,
+        "abs_diff_auc": 0.0,
+        "seed_mean_recall_at_fpr_1pct_recomputed": 0.6553629347947656,
+        "seed_mean_recall_at_fpr_1pct_saved": 0.6553629347947656,
+        "abs_diff_recall": 0.0
+      }
+    ]
+  },
+  "definitions": {
+    "dataset": {
+      "version": "raw_v3",
+      "bands": [
+        "g",
+        "r",
+        "i",
+        "z",
+        "y"
+      ],
+      "cutout_shape": [
+        41,
+        41
+      ],
+      "pixel_units": "uncalibrated raw pixel flux; brightness/colour statements are relative",
+      "manifest_path": "data/interim_v3/manifest_v3.parquet",
+      "complete_splits_path": "data/interim_v3/splits_v3.json",
+      "all_object_splits_path": "data/interim_v3/splits_v3_all.json",
+      "split_seed": 42,
+      "split_ratios": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+      },
+      "leakage_grouping": "object-level (leakage_group_id == object_id); near-duplicate continuum documented, grouping not applied"
+    },
+    "models": {
+      "hist_gb": {
+        "max_iter": 200,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "random_state": 42
+      },
+      "hist_gb_seeds": [
+        42,
+        101,
+        202,
+        303,
+        404
+      ],
+      "cnn_seeds": [
+        42,
+        101,
+        202
+      ],
+      "bootstrap_seed": 42,
+      "global_split_seed": 42,
+      "v4_ablation_no_paired_error_bars": true,
+      "v4_ablation_bootstrap_reused_from_saved": true
+    },
+    "feature_definitions": {
+      "e1_56": {
+        "n_features": 56,
+        "schema_hash": "8f3d5ddd83aa268fcd618fdf8dc6031b78ea7a5d106bd1b7b84e0d2a1d078702"
+      },
+      "lens_115": {
+        "n_features": 115,
+        "schema_hash": "d7d432096150bf069d19a8ee9b87514e5aceb8bf897636e816cc694984b695ba"
+      },
+      "lens_physics_core": {
+        "n_features": 115,
+        "note": "90-feature physics core defined in lens_features/lens_v4_datasets"
+      },
+      "lens_v4_83": {
+        "n_features": 83,
+        "schema_hash": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e"
+      },
+      "lens_v3_v4_198": {
+        "n_features": 198
+      },
+      "lens_v4_physics_core": {
+        "n_features": 67,
+        "note": "v4 feature set excluding detection group (v4_minus_detection is bit-identical)"
+      },
+      "v4_groups": {
+        "detection": {
+          "n_features": 16,
+          "features": [
+            "mg_stack_peak_snr",
+            "mg_raw_stack_peak_snr",
+            "mg_cand_count",
+            "mg_cand_count_matched2",
+            "mg_cand_count_matched_all",
+            "mg_top1_band_count",
+            "mg_top1_band_frac",
+            "mg_top2_to_top1_snr",
+            "mg_top2_band_count",
+            "mg_top2_band_frac",
+            "mg_top1_pos_scatter",
+            "mg_top2_pos_scatter",
+            "mg_band_det_count_mean",
+            "mg_band_det_count_min",
+            "mg_bands_multi_det_frac",
+            "mg_band_top_peak_match_frac"
+          ]
+        },
+        "pairs": {
+          "n_features": 21,
+          "features": [
+            "mg_pairs_valid_count",
+            "mg_pairs_sed_valid_count",
+            "mg_pair_sep_max",
+            "mg_pair_sep_mean",
+            "mg_pair_midpoint_off_min",
+            "mg_allpairs_sed_corr_mean",
+            "mg_allpairs_sed_corr_min",
+            "mg_allpairs_sed_corr_max",
+            "mg_allpairs_logratio_std_mean",
+            "mg_allpairs_logratio_std_min",
+            "mg_allpairs_logratio_absmean_min",
+            "mg_allpairs_sed_slope_abs_mean",
+            "mg_achromatic_pair_count",
+            "mg_achromatic_pair_frac",
+            "mg_toppair_sep",
+            "mg_toppair_midpoint_off",
+            "mg_toppair_angle_deg",
+            "mg_toppair_radial_asym",
+            "mg_toppair_sed_corr",
+            "mg_toppair_logratio_std",
+            "mg_toppair_einstein_proxy"
+          ]
+        },
+        "geometry": {
+          "n_features": 10,
+          "features": [
+            "mg_geom_n_matched",
+            "mg_geom_max_sep",
+            "mg_geom_mean_sep",
+            "mg_geom_nn_sep_mean",
+            "mg_geom_centroid_offset",
+            "mg_geom_centroid_offset_rel",
+            "mg_geom_radial_asym",
+            "mg_geom_angular_gap_max",
+            "mg_geom_triangle_area_frac",
+            "mg_geom_quad_iso"
+          ]
+        },
+        "arc": {
+          "n_features": 13,
+          "features": [
+            "arc_resid_flux_frac",
+            "arc_resid_peak_snr",
+            "arc_resid_peak_radius_frac",
+            "arc_resid_pixel_frac",
+            "arc_resid_high_frac",
+            "arc_az_cv",
+            "arc_az_max_frac",
+            "arc_az_coverage",
+            "arc_az_gap_frac",
+            "arc_tangential_frac",
+            "arc_centroid_offset_rel",
+            "arc_crossband_corr_mean",
+            "arc_crossband_corr_min"
+          ]
+        },
+        "azimuthal": {
+          "n_features": 12,
+          "features": [
+            "az_fourier_m1_mag",
+            "az_fourier_m2_mag",
+            "az_fourier_m4_mag",
+            "az_fourier_m6_mag",
+            "az_fourier_m1_coh",
+            "az_fourier_m2_coh",
+            "az_fourier_m4_coh",
+            "az_fourier_m6_coh",
+            "az_entropy_16",
+            "az_max_frac_16",
+            "az_coverage_16",
+            "az_gap_16"
+          ]
+        },
+        "map_coherence": {
+          "n_features": 3,
+          "features": [
+            "map_crossband_corr_mean",
+            "map_crossband_corr_min",
+            "map_crossband_corr_std"
+          ]
+        },
+        "scale_texture": {
+          "n_features": 8,
+          "features": [
+            "scale_ratio_s2_s1",
+            "scale_ratio_s4_s2",
+            "scale_ratio_s4_s1",
+            "scale_s2_peak_count",
+            "autocorr_lag1",
+            "autocorr_lag2",
+            "autocorr_lag3",
+            "autocorr_lag4"
+          ]
+        }
+      },
+      "verifier_13": {
+        "n_features": 13,
+        "features": [
+          "lmv_n_peaks",
+          "lmv_sis2_rms_norm",
+          "lmv_sis3_rms_norm",
+          "lmv_sis4_rms_norm",
+          "lmv_sis4_theta_e",
+          "lmv_sis_evidence",
+          "lmv_ring_radius_cv",
+          "lmv_pair_opposition",
+          "lmv_ell_arc_flux_frac",
+          "lmv_ell_arc_peak_snr",
+          "lmv_ell_arc_az_cv",
+          "lmv_ell_arc_coverage",
+          "lmv_ell_arc_corr_mean"
+        ],
+        "schema_hash": "15c07a2b78f4a3684506af27efb5ab4c103da5065c4334fceb1749d95be12262",
+        "calibration_scope": "invariant to positive per-band flux scaling and additive background offsets; NaN allowed in five peak/ring fields"
+      },
+      "v4_constants": {
+        "arc_inner_radius_px": 3.5,
+        "azimuthal_inner_radius_px": 3.0,
+        "smooth_lens_model_sigma_px": 3.0,
+        "calibration_semantics": "cross-band SED/log-ratio features use raw calibrated pixel flux and are NOT invariant to per-band scaling; shape/arc/azimuthal/scale-texture features are affine-calibration invariant"
+      },
+      "v4_extraction_provenance": {
+        "complete": {
+          "generated_at": "2026-12-24T15:21:08.992011+00:00",
+          "n_objects": 119049,
+          "n_features": 83,
+          "feature_schema_hash": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e",
+          "manifest_sha256": "66194bbb6635d49d275b9f7e5c7456d4533b567ce6d4fd1586967cda9280353f",
+          "h5_path": "data\\processed_v3\\images_v3.h5",
+          "h5_size_bytes": 4008303631,
+          "determinism_max_abs_diff": 5.619782797339212e-06
+        },
+        "incomplete": {
+          "generated_at": "2026-12-24T15:37:19.539616+00:00",
+          "n_objects": 80947,
+          "n_features": 83,
+          "feature_schema_hash": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e",
+          "determinism_max_abs_diff": 8.562920470467361e-06,
+          "nan_fraction_overall": 0.0001973625163929217
+        },
+        "verifier": {
+          "generated_at": "2026-12-24T16:10:28.309510+00:00",
+          "n_objects": 119049,
+          "n_features": 13,
+          "verifier_schema_hash": "15c07a2b78f4a3684506af27efb5ab4c103da5065c4334fceb1749d95be12262",
+          "manifest_sha256": "66194bbb6635d49d275b9f7e5c7456d4533b567ce6d4fd1586967cda9280353f",
+          "h5_size_bytes": 4008303631,
+          "determinism_max_abs_diff": 6.786207435993674e-07
+        }
+      }
+    },
+    "selection_and_fusion": {
+      "source_only_rule": "maximize worst pipeline-specific source-validation ROC-AUC; tie by overall source-validation ROC-AUC, then fewer components/features, then candidate name",
+      "selected_feature_ensemble_by_setting": {
+        "MIXED": "val_optimized_all6",
+        "D1_TO_D2": "val_optimized_all6",
+        "D2_TO_D1": "val_optimized_all6"
+      },
+      "selected_feature_weights": [
+        {
+          "setting": "MIXED",
+          "selected_candidate": "val_optimized_all6",
+          "feature_set": "e1_56",
+          "weight": 0.0078125
+        },
+        {
+          "setting": "MIXED",
+          "selected_candidate": "val_optimized_all6",
+          "feature_set": "lens_physics_core",
+          "weight": 0.1953125
+        },
+        {
+          "setting": "MIXED",
+          "selected_candidate": "val_optimized_all6",
+          "feature_set": "lens_v3_v4_198",
+          "weight": 0.796875
+        },
+        {
+          "setting": "D1_TO_D2",
+          "selected_candidate": "val_optimized_all6",
+          "feature_set": "lens_115",
+          "weight": 0.0078125
+        },
+        {
+          "setting": "D1_TO_D2",
+          "selected_candidate": "val_optimized_all6",
+          "feature_set": "lens_physics_core",
+          "weight": 0.34375
+        },
+        {
+          "setting": "D1_TO_D2",
+          "selected_candidate": "val_optimized_all6",
+          "feature_set": "lens_v3_v4_198",
+          "weight": 0.6484375
+        },
+        {
+          "setting": "D2_TO_D1",
+          "selected_candidate": "val_optimized_all6",
+          "feature_set": "e1_56",
+          "weight": 0.0703125
+        },
+        {
+          "setting": "D2_TO_D1",
+          "selected_candidate": "val_optimized_all6",
+          "feature_set": "lens_physics_core",
+          "weight": 0.0859375
+        },
+        {
+          "setting": "D2_TO_D1",
+          "selected_candidate": "val_optimized_all6",
+          "feature_set": "lens_v3_v4_198",
+          "weight": 0.84375
+        }
+      ],
+      "fusion_scope": "post-hoc exploratory; no fusion promoted to default"
+    },
+    "metrics": {
+      "ranking": [
+        "roc_auc",
+        "average_precision"
+      ],
+      "low_fpr": [
+        "recall_at_fpr_0p1pct",
+        "recall_at_fpr_1pct"
+      ],
+      "candidate_budget": [
+        "precision_at_top_k",
+        "recall_at_top_k",
+        "enrichment_at_top_k",
+        "candidates_per_true_lens"
+      ],
+      "prevalence": "precision(pi) = pi*recall / (pi*recall + (1-pi)*fpr)",
+      "calibration": [
+        "brier",
+        "log_loss",
+        "ece_10bins"
+      ],
+      "threshold_transfer": "source-validation F1 threshold applied unchanged to target test; report recall/FPR/precision/flag_rate",
+      "bootstrap": {
+        "type": "object-level stratified percentile bootstrap, paired for deltas",
+        "n_boot": 1000,
+        "seed": 42,
+        "strata": "pipeline_code_class_code",
+        "verification_note": "per-experiment n_boot may differ for leakage sensitivity (500) or ablation (none); see reports"
+      }
+    },
+    "protocol_notes": [
+      "Frozen complete splits: splits_v3.json; all-object splits: splits_v3_all.json.",
+      "v4 results are post-hoc/target-informed because v4 feature design followed the v3 retrieval audit.",
+      "No target labels were used in primary source-fit benchmarks; transductive label-free diagnostics and target-test-informed method choices are disclosed in reports/MODEL_SELECTION_2026-12-24.md.",
+      "Test splits are class-balanced (~50/50); precision-like metrics are reported per assumed prevalence or label-free top-k budgets."
+    ]
+  },
+  "trust_labels": [
+    {
+      "scope": "raw_v3 dataset, manifest, frozen complete/all splits, feature tables, HDF5 archive",
+      "label": "frozen / pre-specified (hash-recorded here)",
+      "artifacts": [
+        "data/interim_v3/manifest_v3.parquet",
+        "data/interim_v3/splits_v3.json",
+        "data/interim_v3/splits_v3_all.json",
+        "data/processed_v3/images_v3.h5",
+        "data/processed_v3/lens_features_v3.parquet",
+        "data/processed_v3/lens_features_v4*.parquet",
+        "data/processed_v3/lens_verifier_v4.parquet"
+      ],
+      "notes": "Split JSON seed=42; object-level grouping retained per reports/splits_v3/GROUPING_DECISION.md; hashes recorded in artifact_hashes.csv and benchmark_freeze.json."
+    },
+    {
+      "scope": "v3 main feature benchmark (e1_56, lens_115, lens_physics_core; five HistGB seeds; seed-42 predictions)",
+      "label": "pre-specified main benchmark; exploratory follow-ups disclosed separately",
+      "artifacts": [
+        "reports/lens_physics_v3/lens_v3_results.json",
+        "reports/lens_physics_v3/LENS_PHYSICS_REPORT.md",
+        "reports/lens_physics_v3/multiseed/",
+        "experiments/lens_v3/"
+      ],
+      "notes": "HistGB defaults and feature schema were fixed before v3 follow-ups; splits frozen. Later target-test-informed choices are listed in reports/MODEL_SELECTION_2026-12-24.md; undocumented pre-log peeking cannot be excluded (UNVERIFIED)."
+    },
+    {
+      "scope": "v3 follow-up diagnostics (interventions, mitigations, fusion, TTA, calibration, operational, style, SVM, DR, robust selection, leakage sensitivity)",
+      "label": "post-hoc exploratory (some target-test-informed; seed scope noted per report)",
+      "artifacts": [
+        "reports/lens_physics_v3/",
+        "reports/retrieval_audit_v3/",
+        "reports/physics_vs_fingerprint/",
+        "reports/leakage_sensitivity_v3/",
+        "reports/cnn_v3_multiseed/",
+        "reports/self_supervised_v4/"
+      ],
+      "notes": "Several methods/rules were chosen or interpreted after observing target-test performance; fixed-weight fusion, shift-aware fusion, operational evaluation and style decomposition use seed-42 feature predictions. See AUDIT_INCONSISTENCIES_2026-12-24.md and MODEL_SELECTION_2026-12-24.md."
+    },
+    {
+      "scope": "v4 physics features, five-seed main benchmark, feature-group ablations, verifier, feature ensemble/fusion, masked-band all-object models, masked SSL pilot",
+      "label": "post-hoc exploratory / target-informed",
+      "artifacts": [
+        "reports/lens_physics_v4/",
+        "reports/self_supervised_v4/",
+        "experiments/lens_v4/",
+        "experiments/lens_verifier_v4/",
+        "experiments/lens_v4_incomplete/"
+      ],
+      "notes": "v4 feature definitions were motivated by the v3 retrieval-failure audit; verifier features by v3 failure modes/prototype; all target-test comparisons on frozen splits are exploratory, not prospective validation. Source-only ensemble/fusion selection rules are documented, but the candidate pool itself was evaluated post-hoc."
+    },
+    {
+      "scope": "January confirmatory evaluation",
+      "label": "not yet run; protocol to be frozen before official test release",
+      "artifacts": [
+        "paper/frozen_january_protocol.json",
+        "paper/FROZEN_JANUARY_PROTOCOL.md"
+      ],
+      "notes": "No official test labels, metric, schema, prevalence or license were available on 2026-12-26. Frozen protocol defines source-only selection, candidates, baselines, thresholds/operating modes, metrics and no-test-tuning rules before official test data are inspected."
+    },
+    {
+      "scope": "undocumented exploratory peeking, historical artifacts, end-to-end clean-clone reproduction of all experiments",
+      "label": "UNVERIFIED",
+      "artifacts": [
+        "reports/PROJECT_HANDOFF.md",
+        "reports/ELI5_EXPERIMENT_DECISIONS.md",
+        "reports/E1_E2_E3_AUDIT.md"
+      ],
+      "notes": "Repository logs cannot prove absence of undocumented peeking; full reproduction pipeline has not been rerun end-to-end beyond recorded milestones; raw FITS files are external and not tracked in git/re-hashed here beyond manifest/file_audit and H5 archive checks."
+    }
+  ],
+  "checks": [
+    {
+      "id": "manifest::required_columns",
+      "category": "manifest",
+      "description": "Manifest carries required identity, label, band, and grouping columns",
+      "status": "PASS",
+      "details": {
+        "missing_columns": [],
+        "n_columns": 17
+      }
+    },
+    {
+      "id": "manifest::unique_ids",
+      "category": "manifest",
+      "description": "Manifest object_id is non-null and unique",
+      "status": "PASS",
+      "details": {
+        "n_objects": 199996,
+        "n_unique": 199996
+      }
+    },
+    {
+      "id": "manifest::label_band_group_consistency",
+      "category": "manifest",
+      "description": "Labels match class_code; band_mask/n_bands/paths/complete flag agree; leakage_group_id == object_id",
+      "status": "PASS",
+      "details": {
+        "target_equals_L_flag": true,
+        "n_bands_equals_bitcount": true,
+        "complete_equals_n5": true,
+        "missing_bands_matches_mask": true,
+        "paths_match_mask": true,
+        "leakage_group_id_equals_object_id": true
+      }
+    },
+    {
+      "id": "manifest::dataset_version",
+      "category": "manifest",
+      "description": "All manifest rows are raw_v3",
+      "status": "PASS",
+      "details": {
+        "raw_v3": 199996
+      }
+    },
+    {
+      "id": "manifest::file_audit_coverage",
+      "category": "manifest",
+      "description": "file_audit_v3 rows match sum of available bands and unique object-band pairs",
+      "status": "PASS",
+      "details": {
+        "rows": 901298,
+        "expected_band_files_from_manifest": 901298,
+        "unique_object_band_pairs": true,
+        "size_bytes_sum": 15574429440,
+        "unique_size_bytes": [
+          17280
+        ]
+      }
+    },
+    {
+      "id": "splits::disjoint_and_complete_coverage",
+      "category": "splits",
+      "description": "MIXED splits cover their universe exactly; transfer splits are exact MIXED source-train/val + target-test slices; all partitions are disjoint; complete IDs are preserved in all-object splits",
+      "status": "PASS",
+      "details": {
+        "problems": [],
+        "complete_subset_of_all": {
+          "MIXED": {
+            "train": {
+              "complete_subset_of_all": true,
+              "complete_size": 83333,
+              "all_size": 139995,
+              "incomplete_in_all_split": 56662
+            },
+            "val": {
+              "complete_subset_of_all": true,
+              "complete_size": 17857,
+              "all_size": 29998,
+              "incomplete_in_all_split": 12141
+            },
+            "test": {
+              "complete_subset_of_all": true,
+              "complete_size": 17859,
+              "all_size": 30003,
+              "incomplete_in_all_split": 12144
+            }
+          },
+          "D1_TO_D2": {
+            "train": {
+              "complete_subset_of_all": true,
+              "complete_size": 41796,
+              "all_size": 69999,
+              "incomplete_in_all_split": 28203
+            },
+            "val": {
+              "complete_subset_of_all": true,
+              "complete_size": 8956,
+              "all_size": 14999,
+              "incomplete_in_all_split": 6043
+            },
+            "test": {
+              "complete_subset_of_all": true,
+              "complete_size": 8902,
+              "all_size": 15001,
+              "incomplete_in_all_split": 6099
+            }
+          },
+          "D2_TO_D1": {
+            "train": {
+              "complete_subset_of_all": true,
+              "complete_size": 41537,
+              "all_size": 69996,
+              "incomplete_in_all_split": 28459
+            },
+            "val": {
+              "complete_subset_of_all": true,
+              "complete_size": 8901,
+              "all_size": 14999,
+              "incomplete_in_all_split": 6098
+            },
+            "test": {
+              "complete_subset_of_all": true,
+              "complete_size": 8957,
+              "all_size": 15002,
+              "incomplete_in_all_split": 6045
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "splits::expected_sizes_and_balance",
+      "category": "splits",
+      "description": "Split sizes match frozen counts and lens fractions stay near 0.5 in every partition",
+      "status": "PASS",
+      "details": {
+        "size_matches": {
+          "complete::MIXED": true,
+          "complete::D1_TO_D2": true,
+          "complete::D2_TO_D1": true,
+          "all::ALL_MIXED": true,
+          "all::ALL_D1_TO_D2": true,
+          "all::ALL_D2_TO_D1": true
+        }
+      }
+    },
+    {
+      "id": "splits::split_seed_and_ratios",
+      "category": "splits",
+      "description": "Frozen split files declare seed 42 and 70/15/15 ratios",
+      "status": "PASS",
+      "details": {
+        "complete_seed": 42,
+        "all_seed": 42,
+        "ratios": {
+          "train": 0.7,
+          "val": 0.15,
+          "test": 0.15
+        }
+      }
+    },
+    {
+      "id": "leakage::near_duplicate_cross_split",
+      "category": "leakage",
+      "description": "Near-duplicate g-band groups spanning frozen splits are quantified (known limitation, not treated as clean)",
+      "status": "WARN",
+      "details": {
+        "accepted_pairs": 267209,
+        "objects_in_groups": 13305,
+        "n_groups": 860,
+        "object_fraction": 0.11176070357583852,
+        "cross_pipeline_groups": 133,
+        "cross_class_groups": 152,
+        "max_group_size": 10361,
+        "thresholds": {
+          "candidate_raw_corr": 0.99,
+          "accepted_lowpass_corr_g": 0.99,
+          "high_pass_corr": 0.9,
+          "scan_band": "g"
+        },
+        "cross_split_complete_settings": {
+          "MIXED": {
+            "objects_in_duplicate_groups_in_split": 13305,
+            "groups_in_split": 860,
+            "cross_split_groups": 498,
+            "objects_in_cross_split_groups": 12438,
+            "test_objects_in_cross_split_groups": 1942,
+            "test_objects_in_cross_split_fraction": 0.9887983706720977
+          },
+          "D1_TO_D2": {
+            "objects_in_duplicate_groups_in_split": 10911,
+            "groups_in_split": 810,
+            "cross_split_groups": 269,
+            "objects_in_cross_split_groups": 9835,
+            "test_objects_in_cross_split_groups": 65,
+            "test_objects_in_cross_split_fraction": 0.7647058823529411
+          },
+          "D2_TO_D1": {
+            "objects_in_duplicate_groups_in_split": 2394,
+            "groups_in_split": 411,
+            "cross_split_groups": 58,
+            "objects_in_cross_split_groups": 1931,
+            "test_objects_in_cross_split_groups": 1587,
+            "test_objects_in_cross_split_fraction": 0.844598190526876
+          }
+        },
+        "note": "Near-duplicates cross object-level splits; grouping retained per reports/splits_v3/GROUPING_DECISION.md; sensitivity bounded in reports/leakage_sensitivity_v3/REPORT.md."
+      }
+    },
+    {
+      "id": "leakage::same_numeric_id_pairing",
+      "category": "leakage",
+      "description": "Same numeric-ID L/N pairing structure and cross-split counts are documented; pixel independence previously audited in reports/leakage_audit_v3/",
+      "status": "WARN",
+      "details": {
+        "numeric_pairing": {
+          "n_objects": 199996,
+          "n_distinct_numeric_ids": 100000,
+          "n_pipeline_numeric_groups": 100000,
+          "group_size_counts": {
+            "1": 4,
+            "2": 99996
+          },
+          "n_groups_with_both_L_and_N": 99996,
+          "n_singleton_groups": 4,
+          "singleton_group_examples": [
+            "D2_2019282",
+            "D2_2022686",
+            "D2_2032620",
+            "D2_2035003"
+          ],
+          "d1_numeric_min": 0,
+          "d1_numeric_max": 49999,
+          "d2_numeric_min": 2000000,
+          "d2_numeric_max": 2049999,
+          "d2_minus_d1_offset": 2000000,
+          "all_groups_have_one_L_and_one_N": false
+        },
+        "same_id_cross_split": {
+          "MIXED": {
+            "numeric_id_groups_in_split": 83690,
+            "groups_with_both_variants": 35359,
+            "groups_spanning_splits": 16344,
+            "objects_in_cross_split_groups": 32688,
+            "test_objects_in_cross_split_groups": 9026
+          },
+          "D1_TO_D2": {
+            "numeric_id_groups_in_split": 46439,
+            "groups_with_both_variants": 13215,
+            "groups_spanning_splits": 3719,
+            "objects_in_cross_split_groups": 7438,
+            "test_objects_in_cross_split_groups": 0
+          },
+          "D2_TO_D1": {
+            "numeric_id_groups_in_split": 46277,
+            "groups_with_both_variants": 13118,
+            "groups_spanning_splits": 3599,
+            "objects_in_cross_split_groups": 7198,
+            "test_objects_in_cross_split_groups": 0
+          }
+        },
+        "same_id_cross_split_all_objects": {
+          "ALL_MIXED": {
+            "numeric_id_groups_in_split": 100000,
+            "groups_with_both_variants": 99996,
+            "groups_spanning_splits": 46363,
+            "objects_in_cross_split_groups": 92726,
+            "test_objects_in_cross_split_groups": 25445
+          },
+          "ALL_D1_TO_D2": {
+            "numeric_id_groups_in_split": 62722,
+            "groups_with_both_variants": 37277,
+            "groups_spanning_splits": 10522,
+            "objects_in_cross_split_groups": 21044,
+            "test_objects_in_cross_split_groups": 0
+          },
+          "ALL_D2_TO_D1": {
+            "numeric_id_groups_in_split": 62723,
+            "groups_with_both_variants": 37274,
+            "groups_spanning_splits": 10396,
+            "objects_in_cross_split_groups": 20792,
+            "test_objects_in_cross_split_groups": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "feature::e1_features_v3",
+      "category": "feature_alignment",
+      "description": "data/processed_v3/e1_features_v3.parquet matches manifest rows/IDs/metadata and expected feature schema",
+      "status": "PASS",
+      "details": {
+        "path": "data/processed_v3/e1_features_v3.parquet",
+        "rows": 119049,
+        "n_features": 56,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 0,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 119049
+      }
+    },
+    {
+      "id": "feature::e1_features_v3::finite",
+      "category": "feature_alignment",
+      "description": "data/processed_v3/e1_features_v3.parquet complete-object feature matrix has no NaN/inf",
+      "status": "PASS",
+      "details": {
+        "n_nan_feature_cells": 0,
+        "all_nan_columns": []
+      }
+    },
+    {
+      "id": "feature::lens_features_v3",
+      "category": "feature_alignment",
+      "description": "data/processed_v3/lens_features_v3.parquet matches manifest rows/IDs/metadata and expected feature schema",
+      "status": "PASS",
+      "details": {
+        "path": "data/processed_v3/lens_features_v3.parquet",
+        "rows": 119049,
+        "n_features": 115,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 0,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 119049
+      }
+    },
+    {
+      "id": "feature::lens_features_v3::finite",
+      "category": "feature_alignment",
+      "description": "data/processed_v3/lens_features_v3.parquet complete-object feature matrix has no NaN/inf",
+      "status": "PASS",
+      "details": {
+        "n_nan_feature_cells": 0,
+        "all_nan_columns": []
+      }
+    },
+    {
+      "id": "feature::lens_features_v4",
+      "category": "feature_alignment",
+      "description": "data/processed_v3/lens_features_v4.parquet matches manifest rows/IDs/metadata and expected feature schema",
+      "status": "PASS",
+      "details": {
+        "path": "data/processed_v3/lens_features_v4.parquet",
+        "rows": 119049,
+        "n_features": 83,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 0,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 119049
+      }
+    },
+    {
+      "id": "feature::lens_features_v4::finite",
+      "category": "feature_alignment",
+      "description": "data/processed_v3/lens_features_v4.parquet complete-object feature matrix has no NaN/inf",
+      "status": "PASS",
+      "details": {
+        "n_nan_feature_cells": 0,
+        "all_nan_columns": []
+      }
+    },
+    {
+      "id": "feature::lens_features_v4_incomplete",
+      "category": "feature_alignment",
+      "description": "data/processed_v3/lens_features_v4_incomplete.parquet matches manifest rows/IDs/metadata and expected feature schema",
+      "status": "PASS",
+      "details": {
+        "path": "data/processed_v3/lens_features_v4_incomplete.parquet",
+        "rows": 80947,
+        "n_features": 83,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 1326,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 80947
+      }
+    },
+    {
+      "id": "feature::lens_features_v4_all",
+      "category": "feature_alignment",
+      "description": "data/processed_v3/lens_features_v4_all.parquet matches manifest rows/IDs/metadata and expected feature schema",
+      "status": "PASS",
+      "details": {
+        "path": "data/processed_v3/lens_features_v4_all.parquet",
+        "rows": 199996,
+        "n_features": 83,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 1326,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 199996
+      }
+    },
+    {
+      "id": "feature::lens_verifier_v4",
+      "category": "feature_alignment",
+      "description": "data/processed_v3/lens_verifier_v4.parquet matches manifest rows/IDs/metadata and expected feature schema",
+      "status": "PASS",
+      "details": {
+        "path": "data/processed_v3/lens_verifier_v4.parquet",
+        "rows": 119049,
+        "n_features": 13,
+        "columns_schema_exact": true,
+        "ids_exact": true,
+        "metadata_aligned": true,
+        "n_nan_feature_cells": 449137,
+        "all_nan_columns": [],
+        "feature_metadata_name_overlap": [],
+        "expected_rows": 119049
+      }
+    },
+    {
+      "id": "alignment::h5_feature_order",
+      "category": "feature_alignment",
+      "description": "HDF5 object_id order matches complete feature tables / complete manifest",
+      "status": "PASS",
+      "details": {
+        "h5_equals_v4_order": true,
+        "h5_equals_v3_order": true,
+        "v3_equals_v4_order": true,
+        "h5_equals_manifest_complete_order": true
+      }
+    },
+    {
+      "id": "alignment::v4_all_equals_complete_plus_incomplete",
+      "category": "feature_alignment",
+      "description": "lens_features_v4_all equals complete+v4 incomplete concatenation with identical NaN pattern",
+      "status": "PASS",
+      "details": {
+        "index_aligned": true,
+        "nan_mismatch": 0,
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "id": "alignment::schema_hashes",
+      "category": "feature_alignment",
+      "description": "Feature schema hashes reproducible from code and match saved feature-table schema",
+      "status": "PASS",
+      "details": {
+        "e1_schema_hash_code": "8f3d5ddd83aa268fcd618fdf8dc6031b78ea7a5d106bd1b7b84e0d2a1d078702",
+        "lens_schema_hash_code": "d7d432096150bf069d19a8ee9b87514e5aceb8bf897636e816cc694984b695ba",
+        "v4_schema_hash_code": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e",
+        "v4_feature_groups": {
+          "detection": [
+            "mg_stack_peak_snr",
+            "mg_raw_stack_peak_snr",
+            "mg_cand_count",
+            "mg_cand_count_matched2",
+            "mg_cand_count_matched_all",
+            "mg_top1_band_count",
+            "mg_top1_band_frac",
+            "mg_top2_to_top1_snr",
+            "mg_top2_band_count",
+            "mg_top2_band_frac",
+            "mg_top1_pos_scatter",
+            "mg_top2_pos_scatter",
+            "mg_band_det_count_mean",
+            "mg_band_det_count_min",
+            "mg_bands_multi_det_frac",
+            "mg_band_top_peak_match_frac"
+          ],
+          "pairs": [
+            "mg_pairs_valid_count",
+            "mg_pairs_sed_valid_count",
+            "mg_pair_sep_max",
+            "mg_pair_sep_mean",
+            "mg_pair_midpoint_off_min",
+            "mg_allpairs_sed_corr_mean",
+            "mg_allpairs_sed_corr_min",
+            "mg_allpairs_sed_corr_max",
+            "mg_allpairs_logratio_std_mean",
+            "mg_allpairs_logratio_std_min",
+            "mg_allpairs_logratio_absmean_min",
+            "mg_allpairs_sed_slope_abs_mean",
+            "mg_achromatic_pair_count",
+            "mg_achromatic_pair_frac",
+            "mg_toppair_sep",
+            "mg_toppair_midpoint_off",
+            "mg_toppair_angle_deg",
+            "mg_toppair_radial_asym",
+            "mg_toppair_sed_corr",
+            "mg_toppair_logratio_std",
+            "mg_toppair_einstein_proxy"
+          ],
+          "geometry": [
+            "mg_geom_n_matched",
+            "mg_geom_max_sep",
+            "mg_geom_mean_sep",
+            "mg_geom_nn_sep_mean",
+            "mg_geom_centroid_offset",
+            "mg_geom_centroid_offset_rel",
+            "mg_geom_radial_asym",
+            "mg_geom_angular_gap_max",
+            "mg_geom_triangle_area_frac",
+            "mg_geom_quad_iso"
+          ],
+          "arc": [
+            "arc_resid_flux_frac",
+            "arc_resid_peak_snr",
+            "arc_resid_peak_radius_frac",
+            "arc_resid_pixel_frac",
+            "arc_resid_high_frac",
+            "arc_az_cv",
+            "arc_az_max_frac",
+            "arc_az_coverage",
+            "arc_az_gap_frac",
+            "arc_tangential_frac",
+            "arc_centroid_offset_rel",
+            "arc_crossband_corr_mean",
+            "arc_crossband_corr_min"
+          ],
+          "azimuthal": [
+            "az_fourier_m1_mag",
+            "az_fourier_m2_mag",
+            "az_fourier_m4_mag",
+            "az_fourier_m6_mag",
+            "az_fourier_m1_coh",
+            "az_fourier_m2_coh",
+            "az_fourier_m4_coh",
+            "az_fourier_m6_coh",
+            "az_entropy_16",
+            "az_max_frac_16",
+            "az_coverage_16",
+            "az_gap_16"
+          ],
+          "map_coherence": [
+            "map_crossband_corr_mean",
+            "map_crossband_corr_min",
+            "map_crossband_corr_std"
+          ],
+          "scale_texture": [
+            "scale_ratio_s2_s1",
+            "scale_ratio_s4_s2",
+            "scale_ratio_s4_s1",
+            "scale_s2_peak_count",
+            "autocorr_lag1",
+            "autocorr_lag2",
+            "autocorr_lag3",
+            "autocorr_lag4"
+          ]
+        },
+        "v4_feature_counts": {
+          "detection": 16,
+          "pairs": 21,
+          "geometry": 10,
+          "arc": 13,
+          "azimuthal": 12,
+          "map_coherence": 3,
+          "scale_texture": 8
+        },
+        "feature_sets": {
+          "v4_reference": [
+            "e1_56",
+            "lens_115",
+            "lens_physics_core"
+          ],
+          "v4_main": [
+            "lens_115",
+            "lens_v4_83",
+            "lens_v3_v4_198",
+            "lens_v4_physics_core"
+          ],
+          "v4_ablation": [
+            "v4_only_detection",
+            "v4_only_pairs",
+            "v4_only_geometry",
+            "v4_only_arc",
+            "v4_only_azimuthal",
+            "v4_only_map_coherence",
+            "v4_only_scale_texture",
+            "v4_minus_detection",
+            "v4_minus_pairs",
+            "v4_minus_geometry",
+            "v4_minus_arc",
+            "v4_minus_azimuthal",
+            "v4_minus_map_coherence",
+            "v4_minus_scale_texture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "provenance::schema_hash_match_saved",
+      "category": "provenance",
+      "description": "Saved v3/v4 feature schema hashes match code-derived hashes",
+      "status": "PASS",
+      "details": {
+        "v4_feature_schema_hash_saved": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e",
+        "v4_feature_schema_hash_code": "90b0f7a400fba392afc9bd109751cb509a3348414f0db12ba6ec3e8668ce6e5e",
+        "v3_lens_schema_hash_saved": "d7d432096150bf069d19a8ee9b87514e5aceb8bf897636e816cc694984b695ba",
+        "v3_lens_schema_hash_code": "d7d432096150bf069d19a8ee9b87514e5aceb8bf897636e816cc694984b695ba",
+        "v3_e1_schema_hash_saved": "8f3d5ddd83aa268fcd618fdf8dc6031b78ea7a5d106bd1b7b84e0d2a1d078702",
+        "v3_e1_schema_hash_code": "8f3d5ddd83aa268fcd618fdf8dc6031b78ea7a5d106bd1b7b84e0d2a1d078702"
+      }
+    },
+    {
+      "id": "provenance::recorded_data_hashes",
+      "category": "provenance",
+      "description": "Data-file hashes recorded in saved v3/v4 result provenance match current files",
+      "status": "PASS",
+      "details": {
+        "checked_files": 4,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "h5::exact_raw_byte_duplicates",
+      "category": "leakage",
+      "description": "Exact raw-byte HDF5 image hashes are scanned across all bands and frozen splits",
+      "status": "PASS",
+      "details": {
+        "h5_meta": {
+          "n_objects": 119049,
+          "n_bands": 5,
+          "nonfinite_values": 0,
+          "hash_algorithm": "blake2b-128 over raw float32 little-endian bytes; object hash over concatenated band digests"
+        },
+        "exact_summary": {
+          "n_objects_hashed": 119049,
+          "all_band_duplicate_groups": 0,
+          "all_band_objects_in_duplicate_groups": 0,
+          "all_band_max_group_size": 1,
+          "any_band_duplicate_objects": 0,
+          "band_duplicate_stats": {
+            "g": {
+              "duplicate_groups": 0,
+              "objects_in_duplicate_groups": 0,
+              "max_group_size": 1
+            },
+            "r": {
+              "duplicate_groups": 0,
+              "objects_in_duplicate_groups": 0,
+              "max_group_size": 1
+            },
+            "i": {
+              "duplicate_groups": 0,
+              "objects_in_duplicate_groups": 0,
+              "max_group_size": 1
+            },
+            "z": {
+              "duplicate_groups": 0,
+              "objects_in_duplicate_groups": 0,
+              "max_group_size": 1
+            },
+            "y": {
+              "duplicate_groups": 0,
+              "objects_in_duplicate_groups": 0,
+              "max_group_size": 1
+            }
+          },
+          "cross_split_by_setting": {
+            "MIXED": {
+              "all_band_duplicate_groups": 0,
+              "all_band_objects_in_duplicate_groups": 0,
+              "all_band_max_group_size": 1,
+              "all_band_exact_cross_split_groups": 0,
+              "all_band_exact_cross_split_objects": 0,
+              "all_band_exact_cross_split_test_objects": 0,
+              "any_band_duplicate_objects": 0,
+              "any_band_duplicate_objects_crossing_splits": 0
+            },
+            "D1_TO_D2": {
+              "all_band_duplicate_groups": 0,
+              "all_band_objects_in_duplicate_groups": 0,
+              "all_band_max_group_size": 1,
+              "all_band_exact_cross_split_groups": 0,
+              "all_band_exact_cross_split_objects": 0,
+              "all_band_exact_cross_split_test_objects": 0,
+              "any_band_duplicate_objects": 0,
+              "any_band_duplicate_objects_crossing_splits": 0
+            },
+            "D2_TO_D1": {
+              "all_band_duplicate_groups": 0,
+              "all_band_objects_in_duplicate_groups": 0,
+              "all_band_max_group_size": 1,
+              "all_band_exact_cross_split_groups": 0,
+              "all_band_exact_cross_split_objects": 0,
+              "all_band_exact_cross_split_test_objects": 0,
+              "any_band_duplicate_objects": 0,
+              "any_band_duplicate_objects_crossing_splits": 0
+            }
+          },
+          "same_numeric_id_pairs_sharing_all_band_bytes": 0,
+          "same_numeric_id_pairs_sharing_any_band_bytes": 0
+        }
+      }
+    },
+    {
+      "id": "predictions::all_valid",
+      "category": "prediction_alignment",
+      "description": "Every saved prediction file is hashable, aligned to its frozen split IDs/metadata, finite, in [0,1], and threshold-consistent",
+      "status": "PASS",
+      "details": {
+        "n_files": 870,
+        "total_rows": 10891988,
+        "total_size_bytes": 181024249,
+        "n_valid_files": 870,
+        "n_invalid_files": 0,
+        "invalid_files": [],
+        "n_unrecognized_files": 0,
+        "unrecognized_files": [],
+        "by_family": {
+          "baseline_v3": {
+            "files": 12,
+            "rows": 142872,
+            "size_bytes": 2040230,
+            "valid_files": 12,
+            "invalid_files": 0
+          },
+          "cnn_v3": {
+            "files": 12,
+            "rows": 142872,
+            "size_bytes": 1883248,
+            "valid_files": 12,
+            "invalid_files": 0
+          },
+          "lens_incomplete_v3": {
+            "files": 6,
+            "rows": 120012,
+            "size_bytes": 2102247,
+            "valid_files": 6,
+            "invalid_files": 0
+          },
+          "lens_v3": {
+            "files": 63,
+            "rows": 750078,
+            "size_bytes": 12376767,
+            "valid_files": 63,
+            "invalid_files": 0
+          },
+          "lens_v4": {
+            "files": 600,
+            "rows": 7143200,
+            "size_bytes": 117468456,
+            "valid_files": 600,
+            "invalid_files": 0
+          },
+          "lens_v4_incomplete": {
+            "files": 60,
+            "rows": 1200020,
+            "size_bytes": 21378159,
+            "valid_files": 60,
+            "invalid_files": 0
+          },
+          "lens_verifier_v4": {
+            "files": 90,
+            "rows": 1071480,
+            "size_bytes": 18388377,
+            "valid_files": 90,
+            "invalid_files": 0
+          },
+          "self_supervised_v4": {
+            "files": 12,
+            "rows": 142864,
+            "size_bytes": 2153763,
+            "valid_files": 12,
+            "invalid_files": 0
+          },
+          "reports": {
+            "files": 15,
+            "rows": 178590,
+            "size_bytes": 3233002,
+            "valid_files": 15,
+            "invalid_files": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "results::v4_main_recomputed_from_predictions",
+      "category": "result_reproducibility",
+      "description": "Five-seed mean ROC-AUC and R@1%FPR recomputed from saved lens_v4 test predictions match summary_main.csv",
+      "status": "PASS",
+      "details": {
+        "n_rows_checked": 18,
+        "n_mismatches": 0,
+        "max_abs_diff_auc": 0.0,
+        "max_abs_diff_recall_at_fpr_1pct": 0.0
+      }
+    }
+  ],
+  "artifact_hashes": [
+    {
+      "path": "data/interim_v3/file_audit_v3.parquet",
+      "category": "data_interim",
+      "size_bytes": 5855745,
+      "sha256": "e4a1cf53edcf125e70d36f46fa9a29d49c2a3263db9212013968ebbdf203d09d"
+    },
+    {
+      "path": "data/interim_v3/manifest_v3.csv",
+      "category": "data_interim",
+      "size_bytes": 45375263,
+      "sha256": "b7b18ced2a1d31a5bc97ea5f1b202b88b364a1587afef858ae439497650f658d"
+    },
+    {
+      "path": "data/interim_v3/manifest_v3.parquet",
+      "category": "data_interim",
+      "size_bytes": 7491000,
+      "sha256": "66194bbb6635d49d275b9f7e5c7456d4533b567ce6d4fd1586967cda9280353f"
+    },
+    {
+      "path": "data/interim_v3/splits_v3.json",
+      "category": "data_interim",
+      "size_bytes": 8931460,
+      "sha256": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c"
+    },
+    {
+      "path": "data/interim_v3/splits_v3_all.json",
+      "category": "data_interim",
+      "size_bytes": 20955617,
+      "sha256": "082f97b007e88259ed8cf67e9dcd6c4485da9af22ea3afd9391a4d7b322d768c"
+    },
+    {
+      "path": "data/processed_v3/e1_features_v3.csv",
+      "category": "data_processed",
+      "size_bytes": 124838650,
+      "sha256": "ceb56fc01d35dc64b395cb70b60f4ce74e7fb7b923a2e954c3b498489436632e"
+    },
+    {
+      "path": "data/processed_v3/e1_features_v3.parquet",
+      "category": "data_processed",
+      "size_bytes": 61386543,
+      "sha256": "9a63953c84482292aa8c02c9ad601e3f4ee58386ae3ab6ccec5493ddbf48d78b"
+    },
+    {
+      "path": "data/processed_v3/images_v3.h5",
+      "category": "data_processed",
+      "size_bytes": 4008303631,
+      "sha256": "3ac37cd471e7e036bb2f11a027bf361c7f591c7b6b440c86ada9efee64dd3dcb"
+    },
+    {
+      "path": "data/processed_v3/lens_features_dr_v3.parquet",
+      "category": "data_processed",
+      "size_bytes": 121639479,
+      "sha256": "4bf023b9eb072c8cbb404c2e70f3e9fd35e439cc09b02180a404e688d7d294ad"
+    },
+    {
+      "path": "data/processed_v3/lens_features_incomplete_v3.parquet",
+      "category": "data_processed",
+      "size_bytes": 39249392,
+      "sha256": "5f4e2a19b4d5f668b358778c108b08c38b39e110d265e74fdcd82c2b1f3aeaee"
+    },
+    {
+      "path": "data/processed_v3/lens_features_v2_extra.parquet",
+      "category": "data_processed",
+      "size_bytes": 4601743,
+      "sha256": "92da8d1c0c1c9647420b0741eedeeeb9dacbc30092645bcd45c111946a72a6e2"
+    },
+    {
+      "path": "data/processed_v3/lens_features_v3.parquet",
+      "category": "data_processed",
+      "size_bytes": 74056475,
+      "sha256": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947"
+    },
+    {
+      "path": "data/processed_v3/lens_features_v4.parquet",
+      "category": "data_processed",
+      "size_bytes": 27976359,
+      "sha256": "ba8b615a308baf67f666746c6a6b6b38a1c62c57ebb852a7238998d46fed99af"
+    },
+    {
+      "path": "data/processed_v3/lens_features_v4_all.parquet",
+      "category": "data_processed",
+      "size_bytes": 47236584,
+      "sha256": "12d78832f21fb2ee8e2506ea8058d499882aec21c4cb562296cfc07e6514ae91"
+    },
+    {
+      "path": "data/processed_v3/lens_features_v4_incomplete.parquet",
+      "category": "data_processed",
+      "size_bytes": 18974541,
+      "sha256": "11bceb1579c00d390cbbd3dd215a9d8bd90e59466fd4cc322dcbfa5640b9298e"
+    },
+    {
+      "path": "data/processed_v3/lens_verifier_v4.parquet",
+      "category": "data_processed",
+      "size_bytes": 4581026,
+      "sha256": "a73da05d20cec9799f04ba7d3c29ae11912a1baf6676acfb212625d10a462086"
+    },
+    {
+      "path": "reports/AUDIT_INCONSISTENCIES_2026-12-24.md",
+      "category": "report_or_result",
+      "size_bytes": 22256,
+      "sha256": "b002e622c166cf9e9c0cc9dcaed914071d3c51b3afbc80e8782281bb5076ccc0"
+    },
+    {
+      "path": "reports/audits/BASELINE_HARDENING_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 5505,
+      "sha256": "05a0be563cce4f0162e16806fe320b625d7e39f34a2f9e4ce75012f2acb56729"
+    },
+    {
+      "path": "reports/baseline_v2/baseline_metrics_summary.json",
+      "category": "report_or_result",
+      "size_bytes": 40060,
+      "sha256": "e0e9a5efa1df596c872c0d0e53450bf222377fe0f0fa26e0ced912d29c5c6b1a"
+    },
+    {
+      "path": "reports/baseline_v2/baseline_metrics_table.csv",
+      "category": "report_or_result",
+      "size_bytes": 5842,
+      "sha256": "f21fab05f8c51bc1a58b046fdf2dc3c90055294ca3634d6208c4a7f21fa5847a"
+    },
+    {
+      "path": "reports/baseline_v2/BASELINE_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 9203,
+      "sha256": "52f962832e73430134a53b595127868d4efc6f1f057b03253c61f5070e996ee0"
+    },
+    {
+      "path": "reports/baseline_v2/e1_features_v2_provenance.json",
+      "category": "report_or_result",
+      "size_bytes": 2670,
+      "sha256": "14fac967f5592235cb39cd87b8cff6b8e3e262fa8bad08755a4026df73993e71"
+    },
+    {
+      "path": "reports/baseline_v2/figures/fig1_roc_pr_curves.png",
+      "category": "report_or_result",
+      "size_bytes": 354705,
+      "sha256": "4f1f6dcf69c2cfe91b08bdc74f26cb54c1b310b20f41ebcfdf29c9e7552bcf00"
+    },
+    {
+      "path": "reports/baseline_v2/figures/fig2_roc_auc_comparison.png",
+      "category": "report_or_result",
+      "size_bytes": 85022,
+      "sha256": "1a0ed0c30423975df211e379f41f0875a91524615470e77be54fbc948bc972d4"
+    },
+    {
+      "path": "reports/baseline_v2/figures/fig3_confusion_matrices_t050.png",
+      "category": "report_or_result",
+      "size_bytes": 145328,
+      "sha256": "5b94778a1b40fa5396e23444be0620baf2ab1443e1b3ce43aa9331c34bf10b4f"
+    },
+    {
+      "path": "reports/baseline_v3/baseline_v3_results.json",
+      "category": "report_or_result",
+      "size_bytes": 50933,
+      "sha256": "de2616f4b3053369b9dd2f2c2bcf81de72139ff0c7f3fe4e991b69940e476488"
+    },
+    {
+      "path": "reports/baseline_v3/baseline_v3_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 741,
+      "sha256": "87878e5b6d1515595386fe6f9fc933f99dc70ce82541f617731e44fc8671ef6a"
+    },
+    {
+      "path": "reports/baseline_v3/feature_provenance.json",
+      "category": "report_or_result",
+      "size_bytes": 1001,
+      "sha256": "80403fb72a3afb6d98ce5a099a552299f8a620ddae597c67d93c00eda16b0e46"
+    },
+    {
+      "path": "reports/baseline_v3/pr_D1_TO_D2.png",
+      "category": "report_or_result",
+      "size_bytes": 83984,
+      "sha256": "33a74106a3288eb60a303eac29b1ef8c98307f6104684f933fa820691be25e43"
+    },
+    {
+      "path": "reports/baseline_v3/pr_D2_TO_D1.png",
+      "category": "report_or_result",
+      "size_bytes": 84539,
+      "sha256": "6b3ac42ea8d7bcbf0c486d971b5de8e2cb88476481f37db113f40c6f611f9426"
+    },
+    {
+      "path": "reports/baseline_v3/pr_MIXED.png",
+      "category": "report_or_result",
+      "size_bytes": 79585,
+      "sha256": "f873cb66d840a01a64979cb79854c8ee2563265dcc83f2d424a6b17ced0673f0"
+    },
+    {
+      "path": "reports/baseline_v3/roc_D1_TO_D2.png",
+      "category": "report_or_result",
+      "size_bytes": 72082,
+      "sha256": "c106c6cd37c8e50cb6a572ee3856dcd7989c2d5f24dd9869a8291f5d51685b22"
+    },
+    {
+      "path": "reports/baseline_v3/roc_D2_TO_D1.png",
+      "category": "report_or_result",
+      "size_bytes": 76204,
+      "sha256": "4e3735ef8ec20dd99aa1af9848a0bb9ae1bbc648e275edeb2ebb7b839b874c42"
+    },
+    {
+      "path": "reports/baseline_v3/roc_MIXED.png",
+      "category": "report_or_result",
+      "size_bytes": 69844,
+      "sha256": "0de2c829c045b85db6136b903c32b6cbcb510ec4aeb43930cd4afaccac612626"
+    },
+    {
+      "path": "reports/CHALLENGE_CONTEXT.md",
+      "category": "report_or_result",
+      "size_bytes": 3561,
+      "sha256": "e7da94a041250a3627dc8763f110b8b68d521567a25bb1739b9c7c07b1cd1500"
+    },
+    {
+      "path": "reports/cnn_v2/CNN_BASELINE_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 4310,
+      "sha256": "499ae5669a96c508dfe5dcd05de1d924c41abd59bb28ee1ba843e2c371b9bdde"
+    },
+    {
+      "path": "reports/cnn_v2/cnn_metrics_summary.json",
+      "category": "report_or_result",
+      "size_bytes": 8917,
+      "sha256": "5e6026ed85e775d9054df9746cedf6e00380b38d796b75ce6d6b1bc195810c29"
+    },
+    {
+      "path": "reports/cnn_v2/cnn_metrics_table.csv",
+      "category": "report_or_result",
+      "size_bytes": 1054,
+      "sha256": "14d2b9f83b99f80f6f3d2f13082ef2b7a8f90a52c088fa0423e05f67d0087d37"
+    },
+    {
+      "path": "reports/cnn_v2/cnn_vs_classical_comparison.csv",
+      "category": "report_or_result",
+      "size_bytes": 2830,
+      "sha256": "bbeb8af62798f53702a90e89f0759660e312f1c00443ed14ee0976607f7faef4"
+    },
+    {
+      "path": "reports/cnn_v2/figures/fig1_cnn_training_curves.png",
+      "category": "report_or_result",
+      "size_bytes": 250504,
+      "sha256": "031f0e0baba13140b0d29d7459d101634b720cdf49322c722071bf134a100a46"
+    },
+    {
+      "path": "reports/cnn_v2/PHASE_11_CNN_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 2890,
+      "sha256": "6b7ebfc42bf2c6d425a4933ddb700b95a1ab4fa930c3b0ed6b8d69f02015c41e"
+    },
+    {
+      "path": "reports/cnn_v3/cnn_v3_results.json",
+      "category": "report_or_result",
+      "size_bytes": 23855,
+      "sha256": "ec10a45af93d89936f2d8a4e36c0b3d67eb36d5e601761dd722a10f1c18a06e2"
+    },
+    {
+      "path": "reports/cnn_v3/cnn_v3_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 401,
+      "sha256": "1ed9e1de783b01bec1573f1ffe1850d2b409b31a26481a13283caeb601390375"
+    },
+    {
+      "path": "reports/cnn_v3_multiseed/cnn_v3_results.json",
+      "category": "report_or_result",
+      "size_bytes": 12511,
+      "sha256": "2f3d6bd7a94b5b050f32129b63ae8d24e94142c60243ad8fa284c4e399fc4870"
+    },
+    {
+      "path": "reports/cnn_v3_multiseed/cnn_v3_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 290,
+      "sha256": "cccdafa97aadebef792bd7419bd62734daafe0a9c558950d13da7f16e090f611"
+    },
+    {
+      "path": "reports/cnn_v3_multiseed/multiseed_cnn_ensemble_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 910,
+      "sha256": "4f26e79147548ec571d40b9e5cedb596762dcae31ea3b08f5cc73262f8f8e141"
+    },
+    {
+      "path": "reports/cnn_v3_multiseed/multiseed_cnn_per_seed.csv",
+      "category": "report_or_result",
+      "size_bytes": 694,
+      "sha256": "3a0c1c01df04e54b742ce08acfa0518a83afacac40c3e52a94f5b237f024d097"
+    },
+    {
+      "path": "reports/cnn_v3_multiseed/multiseed_cnn_results.json",
+      "category": "report_or_result",
+      "size_bytes": 4620,
+      "sha256": "c2c682498432f9e52894fd6c2665699fca25f4c305aeb63e9f23c2ae38c29b4a"
+    },
+    {
+      "path": "reports/cnn_v3_multiseed/multiseed_cnn_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 948,
+      "sha256": "b7a4291a09fe9009d4496024b6d78b5817fc2a52aefe8a4e88ee96f4d6020f6d"
+    },
+    {
+      "path": "reports/cnn_v3_multiseed/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 3423,
+      "sha256": "046758e7eb36930057ba8f5f8ce397468d61a430fbdc36597e9e2546346358c3"
+    },
+    {
+      "path": "reports/coral_v2/CORAL_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 2677,
+      "sha256": "7276dbcf19c0f7b3d47e8029d5237942ae7636bd32c02570baf4e97e7964efda"
+    },
+    {
+      "path": "reports/dann_v2/DANN_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 2777,
+      "sha256": "7f454cf4573eb16b748d053e1541b2c9e1347c2af3c6e84f551ddbe3040df186"
+    },
+    {
+      "path": "reports/dataset_audit/INITIAL_DATASET_AUDIT.md",
+      "category": "report_or_result",
+      "size_bytes": 16011,
+      "sha256": "2d9b2e1245372c7816450bc531a76363f6fc5c79374f682b8efe58747c4671d1"
+    },
+    {
+      "path": "reports/dataset_audit/raw_v2_inspection_summary.json",
+      "category": "report_or_result",
+      "size_bytes": 37221,
+      "sha256": "12854286d4006aff8fd7b0e1cbeef56c613c86c6c1cf89e84d1c33f8a7b772a5"
+    },
+    {
+      "path": "reports/dataset_audit_v3/audit_report.md",
+      "category": "report_or_result",
+      "size_bytes": 3655,
+      "sha256": "67dcdf196f31620c918f1c02a86ae834cc7e766d1ea71f876b41c6d00682ea8a"
+    },
+    {
+      "path": "reports/dataset_audit_v3/conversion_validation.json",
+      "category": "report_or_result",
+      "size_bytes": 482,
+      "sha256": "fa2f393e94b899db4594aa769d8e1536093ce409573580eac2bbcf5963d3e2bc"
+    },
+    {
+      "path": "reports/dataset_audit_v3/cross_version_comparison.json",
+      "category": "report_or_result",
+      "size_bytes": 413,
+      "sha256": "32834a978a12222d1220e2654407a6f36f4a9d6f4bd8adb4f804cb1ad50dbdb9"
+    },
+    {
+      "path": "reports/dataset_audit_v3/cross_version_detailed.json",
+      "category": "report_or_result",
+      "size_bytes": 11911,
+      "sha256": "00d14d3fca0d92e05828d1d40eaed765b3597854c9a42e41decc804a5ce16e37"
+    },
+    {
+      "path": "reports/dataset_audit_v3/fits_checkpoint.json",
+      "category": "report_or_result",
+      "size_bytes": 678,
+      "sha256": "694847849be022aceabd37a083f1dcc44e4317d34d0d040e7d88799faac4b1b5"
+    },
+    {
+      "path": "reports/dataset_audit_v3/fits_integrity.json",
+      "category": "report_or_result",
+      "size_bytes": 1263,
+      "sha256": "f1a7310f3e4c43f71b84937961559ff4179d4cb63b830b53fd6f082218970fb0"
+    },
+    {
+      "path": "reports/dataset_audit_v3/inventory.json",
+      "category": "report_or_result",
+      "size_bytes": 13197,
+      "sha256": "1320eeff459f3d42112a627a1e3815963756020db9602d3df4cf31e1d52a38c2"
+    },
+    {
+      "path": "reports/dataset_audit_v3/missing_band_analysis.json",
+      "category": "report_or_result",
+      "size_bytes": 16628,
+      "sha256": "e719501b679bac90a847f640fc597a2e6c1caf414689a1f4aea3a62c6392e178"
+    },
+    {
+      "path": "reports/dataset_inventory_summary.json",
+      "category": "report_or_result",
+      "size_bytes": 3720,
+      "sha256": "5078305ecd9ed8862256cfaddd8bfa06999de2e81ad7e4473f5c117c9a017af7"
+    },
+    {
+      "path": "reports/dataset_inventory_summary.txt",
+      "category": "report_or_result",
+      "size_bytes": 1934,
+      "sha256": "4c4e5c0dc98d2535ff793d04ff48b960d6074ffe56a8a08f65fed69ecaf4465f"
+    },
+    {
+      "path": "reports/domain_shift_v2/DOMAIN_SHIFT_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 5979,
+      "sha256": "aea167d5c1207f192429fa59e0411664ad8f9f777840a9f9bf228351df99a5ee"
+    },
+    {
+      "path": "reports/domain_shift_v3/domain_permutation_importance.csv",
+      "category": "report_or_result",
+      "size_bytes": 15300,
+      "sha256": "5963cedf4a992fef07bb29bc1b73fd1793f5e3269f26465a9c2e81f268cb35ab"
+    },
+    {
+      "path": "reports/domain_shift_v3/DOMAIN_SHIFT_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 2948,
+      "sha256": "cb6113a34539749b77e57ed5ee1148d88dd65a97dd23a8827d6fc08b8bf00d42"
+    },
+    {
+      "path": "reports/domain_shift_v3/domain_shift_v3_results.json",
+      "category": "report_or_result",
+      "size_bytes": 3731,
+      "sha256": "7511d837a0766a52d9a7f990f992e66889d9f9380bdbb5dd80540e28c587d16f"
+    },
+    {
+      "path": "reports/domain_shift_v3/error_analysis.csv",
+      "category": "report_or_result",
+      "size_bytes": 502,
+      "sha256": "de369f250532b955cb7484552ca153707ea3ec748e06cff01ad39508dcf91bd5"
+    },
+    {
+      "path": "reports/domain_shift_v3/feature_distributions_d1_vs_d2.csv",
+      "category": "report_or_result",
+      "size_bytes": 33594,
+      "sha256": "4b21a75a966cc9b7ffd8d6a174e0ab2c5abcebe163154cc33c058a30fb83d3ce"
+    },
+    {
+      "path": "reports/domain_shift_v3/lens_detector_importance.csv",
+      "category": "report_or_result",
+      "size_bytes": 12612,
+      "sha256": "d460301ed7fc769422fe91bb8d9a12cae07cd73eb2b17f6fa83e9ddd7406af76"
+    },
+    {
+      "path": "reports/domain_shift_v3/top10_domain_ks.png",
+      "category": "report_or_result",
+      "size_bytes": 41988,
+      "sha256": "f2e40fdabfc27dbc44ac4cb8338de463f76e1c34b392c93ed7088e17a7118f8d"
+    },
+    {
+      "path": "reports/E1_E2_E3_AUDIT.md",
+      "category": "report_or_result",
+      "size_bytes": 16396,
+      "sha256": "b5f0ab8b4c9410369cde4bd1aa51f1a03c158c7a5c63ad21d75d4b3927539113"
+    },
+    {
+      "path": "reports/e2_experiment.json",
+      "category": "report_or_result",
+      "size_bytes": 858,
+      "sha256": "afc98c0b522cc8cc349c1226096b7794a2583e7c5881bb5897560c2699a0d4f5"
+    },
+    {
+      "path": "reports/e2_feature_importance.csv",
+      "category": "report_or_result",
+      "size_bytes": 2167,
+      "sha256": "836171e138b5302d79065a9b3f0891b8a23e4c9072601a40b6109a75499f5a54"
+    },
+    {
+      "path": "reports/e3_experiment.json",
+      "category": "report_or_result",
+      "size_bytes": 1083,
+      "sha256": "ca0009dd760701d2f9f8c4c2f76d4d22a7406d1fa875b707b26cedc6890e35f0"
+    },
+    {
+      "path": "reports/eda_v2/eda_group_band_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 7457,
+      "sha256": "8884824687ca1738691d57a434caea883b3b7fb909e81db70f41697e879ecffb"
+    },
+    {
+      "path": "reports/eda_v2/eda_metadata.json",
+      "category": "report_or_result",
+      "size_bytes": 327,
+      "sha256": "d07ebdc80e186d656309326c2d81ff7219acb211fd9ef0cdf46387f867060536"
+    },
+    {
+      "path": "reports/eda_v2/figures/fig1_band_distributions_median_std.png",
+      "category": "report_or_result",
+      "size_bytes": 100510,
+      "sha256": "39b2a2869199fe4e2c57b5283c4276dfc7256fffaae373c902cbadabfdb0b141"
+    },
+    {
+      "path": "reports/eda_v2/figures/fig2_band_distributions_p99_max.png",
+      "category": "report_or_result",
+      "size_bytes": 110700,
+      "sha256": "a135e34696ede29d9b91502d389b67d0bc04e54652c7af00adc24d854f35e1c9"
+    },
+    {
+      "path": "reports/eda_v2/figures/fig3_pixel_histograms_by_band.png",
+      "category": "report_or_result",
+      "size_bytes": 129128,
+      "sha256": "188962b196a3262b18ac4c83deed8afa6e5a36f4307f8e9b1c2a5bc12c34657d"
+    },
+    {
+      "path": "reports/eda_v2/figures/fig4_montage_shared_linear.png",
+      "category": "report_or_result",
+      "size_bytes": 352269,
+      "sha256": "4cf77b331bb6ef3ee40e08f55caca8f9553249ae9f68bb99362fca199c124269"
+    },
+    {
+      "path": "reports/eda_v2/figures/fig5_montage_shared_asinh.png",
+      "category": "report_or_result",
+      "size_bytes": 403553,
+      "sha256": "d8e76f5847ea5ac6d5cca41681ede2a4df37f7f6a2a8fc094ecba0c26d994866"
+    },
+    {
+      "path": "reports/eda_v2/PHASE_2_EDA_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 7868,
+      "sha256": "c196badc396e8f6936e2ce0e7490ce1689ac1431d0e3910e5d8df85e0d3419f9"
+    },
+    {
+      "path": "reports/ELI5_EXPERIMENT_DECISIONS.md",
+      "category": "report_or_result",
+      "size_bytes": 4864,
+      "sha256": "d03f0d56e980c791c3d6adac647b8d7962184680f45993aef2b2967cb1d3b660"
+    },
+    {
+      "path": "reports/environment_check.txt",
+      "category": "report_or_result",
+      "size_bytes": 691,
+      "sha256": "1db5a566d30e6710f7f89c0a7298d7f7b3116a4e6190ec33b1df98a310a8c792"
+    },
+    {
+      "path": "reports/EVIDENCE_SYNTHESIS.md",
+      "category": "report_or_result",
+      "size_bytes": 26941,
+      "sha256": "8297ee2bcfd6f004d7c846de288605f70c99cf16d72aa5b5b83501b652e91d06"
+    },
+    {
+      "path": "reports/feature_ablation_v2/FEATURE_ABLATION_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 4093,
+      "sha256": "9587358b41af6da4c36fea19c8fefc8d2be251e3396de5e6be46ec3a6fa96a04"
+    },
+    {
+      "path": "reports/figures/readme_main_results.png",
+      "category": "report_or_result",
+      "size_bytes": 167791,
+      "sha256": "abda3f1af87c458122b11ca7d4cd7a81353aa7a2e14bb9ef28ce8b58570bae1c"
+    },
+    {
+      "path": "reports/figures/representative_montage.png",
+      "category": "report_or_result",
+      "size_bytes": 226729,
+      "sha256": "98222b19c823037d915d22ab28b80bfad7dc45704af44e87dbb9be9cb5278afa"
+    },
+    {
+      "path": "reports/fits_dimensions_audit.csv",
+      "category": "report_or_result",
+      "size_bytes": 2480138,
+      "sha256": "db70353bffeb3dc3fde1d5bfb55af5b5413b2133a7a67a764c11a2fc7faab471"
+    },
+    {
+      "path": "reports/fits_header_dump_D1_L00000000.txt",
+      "category": "report_or_result",
+      "size_bytes": 2175,
+      "sha256": "62ec882a98611ba6358bced8a63a507134545c19a1124247c00c99e7106fdaf6"
+    },
+    {
+      "path": "reports/image_interventions_v2/IMAGE_INTERVENTION_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 3968,
+      "sha256": "ee8edb87d6d19ddf9d0cee15da11c85d9f01c2e354c9dd6a595e758795efcdf1"
+    },
+    {
+      "path": "reports/leakage_audit_v3/audit_results.json",
+      "category": "report_or_result",
+      "size_bytes": 10220,
+      "sha256": "2bb9e5f30783e4f70a7ceda649c2dbe665a877c8745f8c13fbb1e4e58d3393d1"
+    },
+    {
+      "path": "reports/leakage_audit_v3/contact_sheet.png",
+      "category": "report_or_result",
+      "size_bytes": 116472,
+      "sha256": "1b0e3c5490a099e271d0db654479d5e4bd2ea0ae5665b547a033e89e267f6915"
+    },
+    {
+      "path": "reports/leakage_audit_v3/duplicate_pairs.csv",
+      "category": "report_or_result",
+      "size_bytes": 466,
+      "sha256": "6ef4330cdce2ab348530d5f175f0bea201b44183f1258ea03738e645bdd3cc21"
+    },
+    {
+      "path": "reports/leakage_audit_v3/LEAKAGE_AUDIT_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 7746,
+      "sha256": "1e4fbd2129a2fa629fcde098d45e459e71fbdaf313b3b50ffe3b343c80d6c53f"
+    },
+    {
+      "path": "reports/leakage_audit_v3/nearest_neighbour_duplicates.csv",
+      "category": "report_or_result",
+      "size_bytes": 31954,
+      "sha256": "ca6160370d1fa004ede4fe7a12dad43f410bf5b8e829ca32345668c84b11004b"
+    },
+    {
+      "path": "reports/leakage_audit_v3/pair_metrics.csv",
+      "category": "report_or_result",
+      "size_bytes": 97690,
+      "sha256": "07998351d9234dc648064d3d62d80a9c5b16817df2b7073ee673f4579d7d0a9c"
+    },
+    {
+      "path": "reports/leakage_audit_v3/relationship_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1180,
+      "sha256": "006f02065c8235bced0e2d2e3bc4f2ebd9e438adacffe7a0a99bdfdfab035be1"
+    },
+    {
+      "path": "reports/leakage_sensitivity_v3/leakage_sensitivity_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 621,
+      "sha256": "6026c27cf34064c4c1f5dd092b00df56e79b71b0dbda3b224ed2bc69e3c30293"
+    },
+    {
+      "path": "reports/leakage_sensitivity_v3/leakage_sensitivity_results.json",
+      "category": "report_or_result",
+      "size_bytes": 5070,
+      "sha256": "8cb9d6f70e053795c73a9609ca37bace5449b088c5c8c5fcb2daa1a9d896bebb"
+    },
+    {
+      "path": "reports/leakage_sensitivity_v3/leakage_sensitivity_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 568,
+      "sha256": "9debbacca56043181143285f941c1ea718afacf27a0c2ac1e553f2756025154a"
+    },
+    {
+      "path": "reports/leakage_sensitivity_v3/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 2704,
+      "sha256": "6f373140bc83e0f12457493d19a4c6821f0635c671ffcc11fd654be8de1bb7d7"
+    },
+    {
+      "path": "reports/lens_physics_v3/ablation_auc_heatmap.png",
+      "category": "report_or_result",
+      "size_bytes": 123184,
+      "sha256": "570ac5ca347c39772645534c011f9c6f367e2958a4363087b6ed1948c7a1e63c"
+    },
+    {
+      "path": "reports/lens_physics_v3/adabn/adabn_auc_comparison.png",
+      "category": "report_or_result",
+      "size_bytes": 41291,
+      "sha256": "842f2b3138a406f2645dbf3df5248f685884c74f90c68ee5a6d5f6fe39da73fc"
+    },
+    {
+      "path": "reports/lens_physics_v3/adabn/adabn_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 1656,
+      "sha256": "f9f9135a1de6218879e74cb54cc938bb307ff8d03f2018084502799e415f7831"
+    },
+    {
+      "path": "reports/lens_physics_v3/adabn/adabn_results.json",
+      "category": "report_or_result",
+      "size_bytes": 13973,
+      "sha256": "adc7879a02cfd00dfda2986a5db8bdf53c33ded5cce5f221144a8c85d0404754"
+    },
+    {
+      "path": "reports/lens_physics_v3/adabn/adabn_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 2610,
+      "sha256": "f742bb461da533eb3f2895477c1541d6bf4c9c35669a27af264b4c73b97f8286"
+    },
+    {
+      "path": "reports/lens_physics_v3/all_objects_auc_comparison.png",
+      "category": "report_or_result",
+      "size_bytes": 64703,
+      "sha256": "cd41918aec4a06f5c41e01644f5353a123dbdb9a6563b35f8490bf4e69d9d9b3"
+    },
+    {
+      "path": "reports/lens_physics_v3/all_objects_paired_bootstrap.csv",
+      "category": "report_or_result",
+      "size_bytes": 2889,
+      "sha256": "ac30b1433dcb1f6f8aff5446ebbc33338012e2530d5a8dde18d486666667fe35"
+    },
+    {
+      "path": "reports/lens_physics_v3/all_objects_results.json",
+      "category": "report_or_result",
+      "size_bytes": 114083,
+      "sha256": "8beac78421363e130592370da40884c89a64f75b21bf4eb657f0c454a245a552"
+    },
+    {
+      "path": "reports/lens_physics_v3/all_objects_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 3134,
+      "sha256": "c19af1850140b5afbd82db16465fe1159add221169827dbff0c9da36721353c1"
+    },
+    {
+      "path": "reports/lens_physics_v3/analysis/analysis_summary.json",
+      "category": "report_or_result",
+      "size_bytes": 22129,
+      "sha256": "84cacc338567bc72e4d859380da767b068902969698a5f19f05327dcf11b323d"
+    },
+    {
+      "path": "reports/lens_physics_v3/analysis/cnn_multiseed_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 4752,
+      "sha256": "a9dbb52e5ba4dd6c236c41e5191748063854fe78633583cc8885715d812ea6d8"
+    },
+    {
+      "path": "reports/lens_physics_v3/analysis/cnn_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 3708,
+      "sha256": "b8a99cc61f6d8ca7c3d69f21ad412b55ce3be1183ba21af3248c97f47586a487"
+    },
+    {
+      "path": "reports/lens_physics_v3/analysis/feature_permutation_importance_lens115_MIXED.csv",
+      "category": "report_or_result",
+      "size_bytes": 8800,
+      "sha256": "69b52236d1e5b89c1c0995d2744722c016666408c6591c86324b73363d8051bb"
+    },
+    {
+      "path": "reports/lens_physics_v3/analysis/group_permutation_importance_lens115_histgb.csv",
+      "category": "report_or_result",
+      "size_bytes": 2032,
+      "sha256": "f4bf0b80893b4051ded7f5e25ee16ae885a656cf61bfe98d36afca8dadb400d0"
+    },
+    {
+      "path": "reports/lens_physics_v3/analysis/operating_points_by_stratum.csv",
+      "category": "report_or_result",
+      "size_bytes": 6982,
+      "sha256": "999e0c51cfbd3662a84b0ae31f4996841a24054bc6884dc4a1502ffb9c7b02c8"
+    },
+    {
+      "path": "reports/lens_physics_v3/analysis/reliability_diagrams.png",
+      "category": "report_or_result",
+      "size_bytes": 196723,
+      "sha256": "d62c2b1740a61628542700e6c0fe7bc62f2dbb47d1baf6d459387b6683ea59c9"
+    },
+    {
+      "path": "reports/lens_physics_v3/analysis/top20_feature_importance_MIXED.png",
+      "category": "report_or_result",
+      "size_bytes": 74575,
+      "sha256": "561ad4571f2b05321f067b532d69564776a722f95d0eca3dc581a57eb80b8ccf"
+    },
+    {
+      "path": "reports/lens_physics_v3/band_ablation/band_ablation_auc.png",
+      "category": "report_or_result",
+      "size_bytes": 34848,
+      "sha256": "b67ff15ba6dc4a57bfd4b7d5aab77c9033d1868322038b1a251e7caa1c9d9150"
+    },
+    {
+      "path": "reports/lens_physics_v3/band_ablation/band_ablation_results.json",
+      "category": "report_or_result",
+      "size_bytes": 6357,
+      "sha256": "e015a4bbe37e7db09ff89048a15f800427a43394a283796cb8a9c480963e69ea"
+    },
+    {
+      "path": "reports/lens_physics_v3/band_ablation/band_ablation_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1582,
+      "sha256": "6d3f189de790d2a443c428390e0e834387e01bdc8d4b8c562e97b5c1eb1372b4"
+    },
+    {
+      "path": "reports/lens_physics_v3/calibration/calibration_results.json",
+      "category": "report_or_result",
+      "size_bytes": 6938,
+      "sha256": "c6eb3eef234b8725f5864294478da8d24383118f3f350a78a50d1f75d7fbcec0"
+    },
+    {
+      "path": "reports/lens_physics_v3/calibration/calibration_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1739,
+      "sha256": "04a3a4c9306052ac914b38e600c362bbf264ac1de747ce89867c7444e9905cf2"
+    },
+    {
+      "path": "reports/lens_physics_v3/calibration/reliability_calibrated.png",
+      "category": "report_or_result",
+      "size_bytes": 160420,
+      "sha256": "b4089dcc292226765d423bfc83758fe67902e5149d6aedad36468b685222f67a"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/cnn_tta_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 823,
+      "sha256": "f3e96daeec12bf7f611e123a2cbadf59f83b8ee4a0b59ecb010a58f255f9d966"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/cnn_tta_reproduction_check.csv",
+      "category": "report_or_result",
+      "size_bytes": 258,
+      "sha256": "743c02d4c7bb7a47c24c80a9abc2f7f9edc0c347c1f6e11c0317204486759ebf"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/cnn_tta_results.json",
+      "category": "report_or_result",
+      "size_bytes": 7267,
+      "sha256": "d93f97d889127c11c729a342470fcd5bc34a2d92d5cdcc7f882e890411ff0aed"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/cnn_tta_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 557,
+      "sha256": "c15316d6d44fa17d111879d4f7cd154f078d4efac0d8fd94c3ff736ba4fc2175"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 2490,
+      "sha256": "4eea0d99e58c76e28840cfab2fe3d3567bdaf65d5b47b25fe4483fc9dda02134"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_101/cnn_tta_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 821,
+      "sha256": "b4416d5b933eecdf9bdabdc902f6e90522a1c5b3070061b1e586dc1f74e5b38d"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_101/cnn_tta_reproduction_check.csv",
+      "category": "report_or_result",
+      "size_bytes": 257,
+      "sha256": "858a985f4e1a9874ea7357b63104cccac473ee1d5e80879cf6d66cd27bf345fc"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_101/cnn_tta_results.json",
+      "category": "report_or_result",
+      "size_bytes": 7271,
+      "sha256": "3955e621100ef93d6d8cd69b816bc66d3f9769196f57fffaaac9633c7adfa54c"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_101/cnn_tta_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 557,
+      "sha256": "ff9069f4a355385cc1ebabcbc1e4a0253a4e6a6c860dfe578b2df8352b5608de"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_101/predictions_D1_TO_D2.parquet",
+      "category": "report_or_result",
+      "size_bytes": 167905,
+      "sha256": "fbed54288fdd2bdfaf6e4cb8674c51e5330ca880c6725f4c8c114641b3393240"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_101/predictions_D2_TO_D1.parquet",
+      "category": "report_or_result",
+      "size_bytes": 169258,
+      "sha256": "a6c0a82096982afe218a9702462f4ffd529e810ff5a99e0fc7b668ed1cba8310"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_101/predictions_MIXED.parquet",
+      "category": "report_or_result",
+      "size_bytes": 332162,
+      "sha256": "f3b5bccd31c4da07ef4252e4b5db05d4955272ed5bfdd4065d8e88df5d5ef770"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_202/cnn_tta_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 825,
+      "sha256": "e07b5d36a6bddb88e6089ac896fa0f85b5890b602e6bcdd051b33778bba2a0d8"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_202/cnn_tta_reproduction_check.csv",
+      "category": "report_or_result",
+      "size_bytes": 258,
+      "sha256": "2e1fe888985d99737f45a6b711504acfbddee461d4710ee6e8b65027e6ba982b"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_202/cnn_tta_results.json",
+      "category": "report_or_result",
+      "size_bytes": 7276,
+      "sha256": "be0bbfe99299d9467d6cd0a98387e71d88aea556b484c45148a159cbcb7bae27"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_202/cnn_tta_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 557,
+      "sha256": "c9b848a7e69fde66ff7a8f801c9e080355ef662c30188382f731f29df2ee6fd1"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_202/predictions_D1_TO_D2.parquet",
+      "category": "report_or_result",
+      "size_bytes": 168289,
+      "sha256": "c87ce8116345ff44f708b88854b6753f188a2697c69528b3952912635af48e24"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_202/predictions_D2_TO_D1.parquet",
+      "category": "report_or_result",
+      "size_bytes": 169254,
+      "sha256": "9ec104fada017c33db1e7cfd2ad895864004b9d2de60ffeb7ecf66df20b4f13b"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_202/predictions_MIXED.parquet",
+      "category": "report_or_result",
+      "size_bytes": 336186,
+      "sha256": "1f55e4fd05e3870b95fbece878a67df195eccfb0dbfa61ed839a31f0f4291402"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_42/cnn_tta_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 823,
+      "sha256": "f3e96daeec12bf7f611e123a2cbadf59f83b8ee4a0b59ecb010a58f255f9d966"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_42/cnn_tta_reproduction_check.csv",
+      "category": "report_or_result",
+      "size_bytes": 258,
+      "sha256": "743c02d4c7bb7a47c24c80a9abc2f7f9edc0c347c1f6e11c0317204486759ebf"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_42/cnn_tta_results.json",
+      "category": "report_or_result",
+      "size_bytes": 7269,
+      "sha256": "aa99ab3ea44de553a130d30113fe476be11b3ff944f6ceeb12069a413b886880"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_42/cnn_tta_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 557,
+      "sha256": "c15316d6d44fa17d111879d4f7cd154f078d4efac0d8fd94c3ff736ba4fc2175"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_42/predictions_D1_TO_D2.parquet",
+      "category": "report_or_result",
+      "size_bytes": 167877,
+      "sha256": "30c9a28296472726fb8a38a95264aadf741e6395ded7b3fae9f98f234d334b03"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_42/predictions_D2_TO_D1.parquet",
+      "category": "report_or_result",
+      "size_bytes": 169270,
+      "sha256": "788daacd3a60d956c7e450c6b64cbcb750a49e69d28ba0170e6a9f33217b061d"
+    },
+    {
+      "path": "reports/lens_physics_v3/cnn_tta/seed_42/predictions_MIXED.parquet",
+      "category": "report_or_result",
+      "size_bytes": 336098,
+      "sha256": "dceaabbc242b69dc42179b94ca6f760360e8b17d9fae905a75230701ea564c40"
+    },
+    {
+      "path": "reports/lens_physics_v3/combined_pipeline/combined_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 5383,
+      "sha256": "81f8d1e3c1a97d6efefeb857f2bf5c7039518d6d7b8641e8e692246e4d184718"
+    },
+    {
+      "path": "reports/lens_physics_v3/combined_pipeline/combined_results.json",
+      "category": "report_or_result",
+      "size_bytes": 23825,
+      "sha256": "abedb6e2b14a40a0097c3aaa2eaf73e148e1ec39a88d5357c79ef581736e1224"
+    },
+    {
+      "path": "reports/lens_physics_v3/combined_pipeline/combined_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1986,
+      "sha256": "4b9850862e90594ddb5eadeb3500834c9ea2798d9f74ae70dd56933993c2f37c"
+    },
+    {
+      "path": "reports/lens_physics_v3/combined_pipeline/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 3088,
+      "sha256": "9f8a9d77b6ec69de205a97ca76e78c462231b385f55f32b166b0d2cc46feec20"
+    },
+    {
+      "path": "reports/lens_physics_v3/definitive/definitive_results.csv",
+      "category": "report_or_result",
+      "size_bytes": 1617,
+      "sha256": "753939c9f56356d202f627a9edc77ef9068d172a767aa48c59fe1208dfa574ab"
+    },
+    {
+      "path": "reports/lens_physics_v3/definitive/DEFINITIVE_RESULTS.md",
+      "category": "report_or_result",
+      "size_bytes": 2716,
+      "sha256": "4852bdcbd472bbba6e2a34f4e4aea1a0ffc1194cbac202aab3d36cb61a7d0dfa"
+    },
+    {
+      "path": "reports/lens_physics_v3/definitive/fusion_diagnostics.csv",
+      "category": "report_or_result",
+      "size_bytes": 103,
+      "sha256": "dd0b790a597d482dcb26ab8c66a9513662425ce5d7c6e4ac18e4a2606a18b1dc"
+    },
+    {
+      "path": "reports/lens_physics_v3/domain_randomized_features/dr_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 3242,
+      "sha256": "a0303e2d81c5f95f3b490a7ae7eda22949ffbfd899566d803597eac05807ea6a"
+    },
+    {
+      "path": "reports/lens_physics_v3/domain_randomized_features/dr_results.json",
+      "category": "report_or_result",
+      "size_bytes": 17705,
+      "sha256": "fdc20d0d49dfe084ee6ab0d701988142ee16e597218c9a83930c1c5d20f28b5c"
+    },
+    {
+      "path": "reports/lens_physics_v3/domain_randomized_features/dr_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1693,
+      "sha256": "5c51d90d79dcc9cd3d84e4b2f3bc7335e0421489bf1f97985f25bc28153b65ff"
+    },
+    {
+      "path": "reports/lens_physics_v3/domain_randomized_features/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 3118,
+      "sha256": "66f3f39c205d345d1ed3535176cf4da610f79f62c6667dff4a65c1c3e99673e3"
+    },
+    {
+      "path": "reports/lens_physics_v3/domain_separability_by_feature_set.png",
+      "category": "report_or_result",
+      "size_bytes": 74495,
+      "sha256": "2b817a5d0f5281af19a3dc04d2578983a97ee60f879bd03347722041264a056f"
+    },
+    {
+      "path": "reports/lens_physics_v3/ensemble/ensemble_auc_vs_weight.png",
+      "category": "report_or_result",
+      "size_bytes": 61077,
+      "sha256": "8ff0330ca904769d085608bfc179e1ca33d7a979a309ee2813b407e796b5cde8"
+    },
+    {
+      "path": "reports/lens_physics_v3/ensemble/ensemble_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 1459,
+      "sha256": "712de45caebd434788a8748da86434387531b4cfcc2b4020c5dcea2d8814b466"
+    },
+    {
+      "path": "reports/lens_physics_v3/ensemble/ensemble_results.json",
+      "category": "report_or_result",
+      "size_bytes": 21363,
+      "sha256": "eb8b61b5f6035f30d1a8acc0c276a39a02b1cda37454d0666b68ba9e61541a8a"
+    },
+    {
+      "path": "reports/lens_physics_v3/ensemble/ensemble_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 2893,
+      "sha256": "90cccd9dfd70eaef02db7b396ccc39599511754aee5e3dbef3689b6ad13f03e2"
+    },
+    {
+      "path": "reports/lens_physics_v3/ensemble/ensemble_weight_sweep.csv",
+      "category": "report_or_result",
+      "size_bytes": 1544,
+      "sha256": "742113dd8d3a78ca1f54c9d62e72ef631a4a4692bb45e4777d1f7a5032306b58"
+    },
+    {
+      "path": "reports/lens_physics_v3/extended_features/extended_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 852,
+      "sha256": "1afa8eae24da0e55283fde70e511bfc74d8d424a95d857bb8684405ea72dc717"
+    },
+    {
+      "path": "reports/lens_physics_v3/extended_features/extended_permutation_importance.csv",
+      "category": "report_or_result",
+      "size_bytes": 430,
+      "sha256": "9bb9df3b27b5dff35c27ab656c6d28a90769ac45b01db4daa340c944457334d0"
+    },
+    {
+      "path": "reports/lens_physics_v3/extended_features/extended_results.json",
+      "category": "report_or_result",
+      "size_bytes": 7219,
+      "sha256": "6702267f4de6e6d89fbcd68bf9520c8cc8bfc0f0b2d96dc0ef3283b7eccde5e0"
+    },
+    {
+      "path": "reports/lens_physics_v3/extended_features/extended_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 565,
+      "sha256": "0eae2078635f69b56ff2d7242b4b77c4c5d723dcfd9a07852c154778224b3b6a"
+    },
+    {
+      "path": "reports/lens_physics_v3/extended_features/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 2793,
+      "sha256": "d7ec71e32c078a6ea3709a49045aaacd4b27080ef2e51e389555b5f739cdbffe"
+    },
+    {
+      "path": "reports/lens_physics_v3/EXTERNAL_VALIDATION.md",
+      "category": "report_or_result",
+      "size_bytes": 2486,
+      "sha256": "4ab958e134b625a81297285bbe309416b12a7fade7da7e6f73bf89a3cb653257"
+    },
+    {
+      "path": "reports/lens_physics_v3/feature_evidence/class_conditional_ecdfs.png",
+      "category": "report_or_result",
+      "size_bytes": 198483,
+      "sha256": "326134cdc54e70eb71b219ebb52fe2721fc96e0c2590797da512161cef7eaf8e"
+    },
+    {
+      "path": "reports/lens_physics_v3/feature_evidence/feature_evidence.csv",
+      "category": "report_or_result",
+      "size_bytes": 11614,
+      "sha256": "385ee200da4530040357d6c15b00bde95fcc37dfe3621978ab6316b8a71d155d"
+    },
+    {
+      "path": "reports/lens_physics_v3/feature_evidence/FEATURE_EVIDENCE_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 7004,
+      "sha256": "80ca348d75f9eda4947c1de50336d9449c4e6bf9c8ceddd573174ea9fa59817d"
+    },
+    {
+      "path": "reports/lens_physics_v3/feature_evidence/feature_evidence_results.json",
+      "category": "report_or_result",
+      "size_bytes": 49599,
+      "sha256": "ccd0678bf90dc92cf37e9744c95b303822cb85f0965b1f6654e926b7bc183958"
+    },
+    {
+      "path": "reports/lens_physics_v3/feature_evidence/importance_seed_stability.json",
+      "category": "report_or_result",
+      "size_bytes": 187,
+      "sha256": "d7c189f55a5406097bb695141a91dba5e9db7f886dbd506cbb597055183a03b1"
+    },
+    {
+      "path": "reports/lens_physics_v3/incomplete_by_n_bands.csv",
+      "category": "report_or_result",
+      "size_bytes": 1027,
+      "sha256": "7ca9450dfe867cd51bae9bf1ef6adb66b1ec8249c8b157bf852112b52ebe8415"
+    },
+    {
+      "path": "reports/lens_physics_v3/incomplete_by_n_bands.png",
+      "category": "report_or_result",
+      "size_bytes": 39846,
+      "sha256": "9e37a432360741b1f8d5af0776e9333bf5457da641cdb1266d6648d2e900123d"
+    },
+    {
+      "path": "reports/lens_physics_v3/interventions/intervention_auc_comparison.png",
+      "category": "report_or_result",
+      "size_bytes": 52989,
+      "sha256": "dd1e17f1b48028159a0d075fd86fa6ac893c3f4f41af6f108b4440821aab7f54"
+    },
+    {
+      "path": "reports/lens_physics_v3/interventions/intervention_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 4168,
+      "sha256": "ce05eb521d75ae2d4a9a5fa6915f3222214a0c1dd9d4a79e67b670ffd511ca81"
+    },
+    {
+      "path": "reports/lens_physics_v3/interventions/intervention_results.json",
+      "category": "report_or_result",
+      "size_bytes": 21716,
+      "sha256": "db431c9fe2d1a476318cae7a572f3cfa52d18031f1e34ef6a7bb871506de0214"
+    },
+    {
+      "path": "reports/lens_physics_v3/interventions/intervention_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 2414,
+      "sha256": "7dcfd9102521c35419b7ab52fd6184c1b5bda9a8dd7d35d31f55ed44bafb994c"
+    },
+    {
+      "path": "reports/lens_physics_v3/lens115_domain_permutation_importance.csv",
+      "category": "report_or_result",
+      "size_bytes": 8811,
+      "sha256": "fa612b79a904bcb5a7b9d420c49d32d3e782ffa9521979eb2f59282142fa5a35"
+    },
+    {
+      "path": "reports/lens_physics_v3/lens_domain_diagnostics.json",
+      "category": "report_or_result",
+      "size_bytes": 34396,
+      "sha256": "d46f3d0b57ca37aa55f83b28f79105a896af7788a233d3cbf880c76a848aa591"
+    },
+    {
+      "path": "reports/lens_physics_v3/lens_feature_domain_group_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 2065,
+      "sha256": "b987d320ccb74cf6574ccd538be03c37c651a6ef133a8eccb003ba1d62fb50a5"
+    },
+    {
+      "path": "reports/lens_physics_v3/lens_feature_domain_stats.csv",
+      "category": "report_or_result",
+      "size_bytes": 85926,
+      "sha256": "84d4cf3097cfacc0515c9ae659e5772763bb1a849c5dac2a2e5de09916db19c1"
+    },
+    {
+      "path": "reports/lens_physics_v3/LENS_PHYSICS_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 29067,
+      "sha256": "e62072690b792f526dbb088be6475c55cdade0c2322541e97ca45063db20f2b1"
+    },
+    {
+      "path": "reports/lens_physics_v3/lens_v3_results.json",
+      "category": "report_or_result",
+      "size_bytes": 463893,
+      "sha256": "8cce3a815f0614ca509d2b71cf3a44b913ca397f5b685dbb5df156bd6117fa47"
+    },
+    {
+      "path": "reports/lens_physics_v3/lens_v3_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 15206,
+      "sha256": "df00021c51a3120c72466c8ef7ab44d1e2fef4d854b5bf2afe3a6ceca6d0f9e3"
+    },
+    {
+      "path": "reports/lens_physics_v3/main_comparison_auc.png",
+      "category": "report_or_result",
+      "size_bytes": 83063,
+      "sha256": "123c97ea61ddee281473ec4159c6a4d0776f545330d56caa0cbb0a1430ccf08a"
+    },
+    {
+      "path": "reports/lens_physics_v3/morphology_interventions/morphology_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 3962,
+      "sha256": "95b95f38ad293e16a22a596b81ef659b92b7fed6fa109248ffe1a6f95a4dd68f"
+    },
+    {
+      "path": "reports/lens_physics_v3/morphology_interventions/morphology_results.json",
+      "category": "report_or_result",
+      "size_bytes": 20401,
+      "sha256": "adb5858de876aeb7ca330428793d3bd72ea237cd5dea8f50d340396088649e12"
+    },
+    {
+      "path": "reports/lens_physics_v3/morphology_interventions/morphology_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1970,
+      "sha256": "7d8a4b831c1c527a403b303c4302fd1b1fe03fa9b7548982e6acd1a23990822f"
+    },
+    {
+      "path": "reports/lens_physics_v3/morphology_interventions/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 3388,
+      "sha256": "3b64ca4143cc68ed22c4c645fc92afa0cf23eeb4eb99ff29119d3b007c70f0c2"
+    },
+    {
+      "path": "reports/lens_physics_v3/multiseed/multiseed_auc.png",
+      "category": "report_or_result",
+      "size_bytes": 79322,
+      "sha256": "0f078a457ae998eca6bb6a6a86a56289a0543f11b7a3d53e87bda66f88e14225"
+    },
+    {
+      "path": "reports/lens_physics_v3/multiseed/multiseed_auc_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 4065,
+      "sha256": "a8a627ba6e6378ad48a7ebc434ad02b864cd97bbc0ab764796e1bd20fedc14dd"
+    },
+    {
+      "path": "reports/lens_physics_v3/multiseed/multiseed_delta_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1635,
+      "sha256": "f81c0782ccae2b2e72fa65d7af43c2099f4c33931918c9467a0210b315071a2e"
+    },
+    {
+      "path": "reports/lens_physics_v3/multiseed/multiseed_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 5129,
+      "sha256": "faeb4c178cdf45a23bb539b102671714513603092077d2c65b40f5961142affc"
+    },
+    {
+      "path": "reports/lens_physics_v3/multiseed/multiseed_results.json",
+      "category": "report_or_result",
+      "size_bytes": 7350,
+      "sha256": "f99fe4cf772f345feaeb37f84d90534386a61f4bc97d2d058d8b603b79ff40e7"
+    },
+    {
+      "path": "reports/lens_physics_v3/multiseed/multiseed_runs.csv",
+      "category": "report_or_result",
+      "size_bytes": 6994,
+      "sha256": "511eecdfec0a5375eb475281a5c38f40a1150fc8a637a2ba78006b21631f368a"
+    },
+    {
+      "path": "reports/lens_physics_v3/operational/operational_prevalence.csv",
+      "category": "report_or_result",
+      "size_bytes": 3937,
+      "sha256": "2ef509be7fcb93a9fc7f3bbbca4222c6b02daf7304ba071fc551b515d51a4b04"
+    },
+    {
+      "path": "reports/lens_physics_v3/operational/OPERATIONAL_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 5292,
+      "sha256": "4b47a4383e79ba6deabd7273ad8a85a05012462bf28fced9ae7d16d5f10b5065"
+    },
+    {
+      "path": "reports/lens_physics_v3/operational/operational_results.json",
+      "category": "report_or_result",
+      "size_bytes": 30506,
+      "sha256": "699f5e153c141edbce419201294e373b4e2bb678ac3b5f9d23bdc94439a697f8"
+    },
+    {
+      "path": "reports/lens_physics_v3/operational/operational_threshold.csv",
+      "category": "report_or_result",
+      "size_bytes": 939,
+      "sha256": "035f858013b7b0f458676ebd02d8e4043fac75adb6fd07ecf56dbd16c815c1fd"
+    },
+    {
+      "path": "reports/lens_physics_v3/operational/pr_curves_by_prevalence.png",
+      "category": "report_or_result",
+      "size_bytes": 342711,
+      "sha256": "487661904c27bb42bf9f3c13af1ee15e9144f3af5c9948705d5c4d3bd8e1b9bb"
+    },
+    {
+      "path": "reports/lens_physics_v3/paired_bootstrap_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 8343,
+      "sha256": "86d60f11218953aa2ca69a25c8383c07f35cbb71b7f0fa61069f61c567260bdb"
+    },
+    {
+      "path": "reports/lens_physics_v3/PROTOCOL_AUDIT.md",
+      "category": "report_or_result",
+      "size_bytes": 6221,
+      "sha256": "f8552ea6c773a7296affaa7c47dc6ccdb4d44028f5a807b449bd5c007c9742de"
+    },
+    {
+      "path": "reports/lens_physics_v3/psf_matching/psf_matching_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 680,
+      "sha256": "94ee64c404bf665521a74ffb1f85acbdd59b2ab4bd5d751d48b4b392c533b02c"
+    },
+    {
+      "path": "reports/lens_physics_v3/psf_matching/psf_matching_results.json",
+      "category": "report_or_result",
+      "size_bytes": 7845,
+      "sha256": "7d397f3298f22a8bde4810766b4cc35e7401e5e1052d264d2c5ee3bc8b599664"
+    },
+    {
+      "path": "reports/lens_physics_v3/psf_matching/psf_matching_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1130,
+      "sha256": "8ac24a6df9d0dd10c920c7b977b4abddeb161fb9c7b9db1c14765a328eaae239"
+    },
+    {
+      "path": "reports/lens_physics_v3/psf_matching/psf_sigma_estimates.csv",
+      "category": "report_or_result",
+      "size_bytes": 270,
+      "sha256": "bb02ec687ffb11a8af8d37acdd2fc5e7e94e7f04ea37327c21e5fea910c39133"
+    },
+    {
+      "path": "reports/lens_physics_v3/psf_matching/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 3487,
+      "sha256": "ac2a872e9b6666f4c2e4a2e53749b57eb5c4731dcb84affe2c190d6343bb1f39"
+    },
+    {
+      "path": "reports/lens_physics_v3/robust_selection/feature_stability_scores.csv",
+      "category": "report_or_result",
+      "size_bytes": 8728,
+      "sha256": "7da6c241f9410695f27653f8ada8e817a6f0bd3fe4c7032f327725d37f133e4b"
+    },
+    {
+      "path": "reports/lens_physics_v3/robust_selection/robust_selection_auc.png",
+      "category": "report_or_result",
+      "size_bytes": 93415,
+      "sha256": "73401a0854b7dccba1a1ced24384c3e1b498e7a023f0435c10b83a4eb4e10c74"
+    },
+    {
+      "path": "reports/lens_physics_v3/robust_selection/robust_selection_results.json",
+      "category": "report_or_result",
+      "size_bytes": 36739,
+      "sha256": "a85a3bd02d85380890676537c322dd58c0ea90b78a6ad8a6cfecd551d5123f01"
+    },
+    {
+      "path": "reports/lens_physics_v3/robust_selection/robust_selection_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 4676,
+      "sha256": "691716eb9890ca530555b168259c866fcdb62726bc18acc0cca23106afbdd0b5"
+    },
+    {
+      "path": "reports/lens_physics_v3/roc_pr_comparison.png",
+      "category": "report_or_result",
+      "size_bytes": 358456,
+      "sha256": "1229ebde4f36839b0d0fc584373f81190c2d65779bb1198a33ae309c32394c47"
+    },
+    {
+      "path": "reports/lens_physics_v3/shift_aware_fusion/fusion_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 3255,
+      "sha256": "f35569b0377c83a3463e77de5a2e43fb7848a1f94986e4e892e1d37ecc498eea"
+    },
+    {
+      "path": "reports/lens_physics_v3/shift_aware_fusion/fusion_results.json",
+      "category": "report_or_result",
+      "size_bytes": 16112,
+      "sha256": "d902737b37d06881110f837e337e08257503b971ce947a3e45e8e6e098309db1"
+    },
+    {
+      "path": "reports/lens_physics_v3/shift_aware_fusion/fusion_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1328,
+      "sha256": "af1b575d0bfd4dfa7a989ff2dd99b6e6e2bb8310be93597c4d7d26229a64a480"
+    },
+    {
+      "path": "reports/lens_physics_v3/shift_aware_fusion/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 2447,
+      "sha256": "7e13567f55b1bbc513ccfa79d2ea9dfc4941cb97dd73bf4a745a86d6d86c0c19"
+    },
+    {
+      "path": "reports/lens_physics_v3/svm/predictions/D1_TO_D2/linear_svm.parquet",
+      "category": "report_or_result",
+      "size_bytes": 152071,
+      "sha256": "7126170ab0435d25d813a7cadc84f3da2dc48ca9b1a0465945e881ed3a878c1f"
+    },
+    {
+      "path": "reports/lens_physics_v3/svm/predictions/D1_TO_D2/rbf_svm.parquet",
+      "category": "report_or_result",
+      "size_bytes": 152127,
+      "sha256": "1fa4eb527f7e53760ceafe42cc0217cef9ae764c0a38371c871e27a934c826ee"
+    },
+    {
+      "path": "reports/lens_physics_v3/svm/predictions/D2_TO_D1/linear_svm.parquet",
+      "category": "report_or_result",
+      "size_bytes": 151477,
+      "sha256": "516683d6cbf5b3d267c323cd7ee0079438d5b17e4f06f210160273ea57ce68c0"
+    },
+    {
+      "path": "reports/lens_physics_v3/svm/predictions/D2_TO_D1/rbf_svm.parquet",
+      "category": "report_or_result",
+      "size_bytes": 149722,
+      "sha256": "0393fb7cc4924c1b2fdbecc4cabd664432025c61b2521e1c06b21eac56a3ae97"
+    },
+    {
+      "path": "reports/lens_physics_v3/svm/predictions/MIXED/linear_svm.parquet",
+      "category": "report_or_result",
+      "size_bytes": 305669,
+      "sha256": "76bfc08ca6077b8af5d6fc62efe6f8928ce58538fa0e3ddabe033b982d845d2f"
+    },
+    {
+      "path": "reports/lens_physics_v3/svm/predictions/MIXED/rbf_svm.parquet",
+      "category": "report_or_result",
+      "size_bytes": 305637,
+      "sha256": "6d21c5d948f17c86fe8827e8bb9ad28aaba37b83ea822075737c082152f40dc9"
+    },
+    {
+      "path": "reports/lens_physics_v3/svm/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 2473,
+      "sha256": "29b9e54c0e9452ca59b25ad4ffae2753b57bbfe2643ccb1b9d06df57f4251858"
+    },
+    {
+      "path": "reports/lens_physics_v3/svm/svm_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 1548,
+      "sha256": "04b6800b4c8fc82b96bc76a47b7a3f103926243107f0aad917124b5fed8192af"
+    },
+    {
+      "path": "reports/lens_physics_v3/svm/svm_results.json",
+      "category": "report_or_result",
+      "size_bytes": 8309,
+      "sha256": "718a6fd6a8f437f19aa0ccd2636cc1f0c473952e6d715b19c543dc4fff1c31c2"
+    },
+    {
+      "path": "reports/lens_physics_v3/svm/svm_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 542,
+      "sha256": "00e1125e2be2f4db1cbcb1da4d6ca0292abcc3f223f7bd00397474f2f433e979"
+    },
+    {
+      "path": "reports/lens_physics_v3/target_normalization/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 3987,
+      "sha256": "84c014576556675cde531cf389708e3bc43be788361dead20904cb6c8822dd99"
+    },
+    {
+      "path": "reports/lens_physics_v3/target_normalization/target_normalization_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 3186,
+      "sha256": "f07ba5a9fc658fb4e209fc9a08b8c4bcae7fcc692516e5b87719f799ecc9c2da"
+    },
+    {
+      "path": "reports/lens_physics_v3/target_normalization/target_normalization_results.json",
+      "category": "report_or_result",
+      "size_bytes": 15614,
+      "sha256": "c133e5f34ad5eb24266c9ff2e622804c4c92ab882dbf67f1938d3ce0cd29db2b"
+    },
+    {
+      "path": "reports/lens_physics_v3/target_normalization/target_normalization_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1251,
+      "sha256": "fbcda9784b931138508d2eeb27c2666055454d52a71a2bba728f34f7c59fe378"
+    },
+    {
+      "path": "reports/lens_physics_v3/top15_lens_domain_ks.png",
+      "category": "report_or_result",
+      "size_bytes": 57642,
+      "sha256": "dcbf5b2e367c224aa295e74a961bbeb2d86b02975528d7b63c55c9b796bde32c"
+    },
+    {
+      "path": "reports/lens_physics_v3/top15_lens_domain_permutation.png",
+      "category": "report_or_result",
+      "size_bytes": 64614,
+      "sha256": "e493a0db3f9f1c2399f6ba525226fa712e64c94f87555789de22769087a23167"
+    },
+    {
+      "path": "reports/lens_physics_v4/ablation_heatmap.png",
+      "category": "report_or_result",
+      "size_bytes": 132008,
+      "sha256": "d49feb86d1245250c24b7182865fdcbfd8fc90827ed2d611551e19d20e79f280"
+    },
+    {
+      "path": "reports/lens_physics_v4/bootstrap_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 4482,
+      "sha256": "0baea7930e2fca0780ab3392ce344c064e231789e05b31792c0b27cb1deb4cf8"
+    },
+    {
+      "path": "reports/lens_physics_v4/ensemble/ensemble_results.json",
+      "category": "report_or_result",
+      "size_bytes": 85994,
+      "sha256": "e0d9ddb2c6c33c7e982f29ec64567710aceb18fa723e7ba7687a87ec5227bfd7"
+    },
+    {
+      "path": "reports/lens_physics_v4/ensemble/ensemble_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 4342,
+      "sha256": "36f961a5cfe60d0e2e03469a59fa98f6e39dfa3b44466c2600bb87080e1702b9"
+    },
+    {
+      "path": "reports/lens_physics_v4/ensemble/paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 8467,
+      "sha256": "442e67fb26d4788c5f5a3f7dba52f5109b247772e2f1023024302c59dbb0c70e"
+    },
+    {
+      "path": "reports/lens_physics_v4/ensemble/reliability_gate_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 450,
+      "sha256": "8b5ddfe92633da1689bea93bea58334fbd5b56fcd78003e8472822440184e40f"
+    },
+    {
+      "path": "reports/lens_physics_v4/ensemble/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 17934,
+      "sha256": "c88c23cbb4f043e2010d8a0a227d85f87ec72e1173014d135e2652277269d74b"
+    },
+    {
+      "path": "reports/lens_physics_v4/ensemble/selected_feature_weights.csv",
+      "category": "report_or_result",
+      "size_bytes": 504,
+      "sha256": "fc4ab94c2d73610711e8b129eec601977ccb45e019be932138f555cd5d4f9cdf"
+    },
+    {
+      "path": "reports/lens_physics_v4/ensemble/validation_candidates.csv",
+      "category": "report_or_result",
+      "size_bytes": 4652,
+      "sha256": "8111b9d43a28d787b7027211edf6827765ef0c7dfdbe55148f951ee65607ca91"
+    },
+    {
+      "path": "reports/lens_physics_v4/feature_provenance.json",
+      "category": "report_or_result",
+      "size_bytes": 1212,
+      "sha256": "dfb0e9d66189196872b57d4d286450dc2da53c96d25945ce4f7fed0d62624764"
+    },
+    {
+      "path": "reports/lens_physics_v4/incomplete/all_objects_paired_bootstrap.csv",
+      "category": "report_or_result",
+      "size_bytes": 3971,
+      "sha256": "537f27e087cb27f806eb175c651fb024df77240a426ddca0ea1e59198c303a36"
+    },
+    {
+      "path": "reports/lens_physics_v4/incomplete/all_objects_seed_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 11243,
+      "sha256": "c3ed0b4061288bb40cb7023e85c48341a405fbe112b3d32b104378432bf9232d"
+    },
+    {
+      "path": "reports/lens_physics_v4/incomplete/all_objects_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 17983,
+      "sha256": "fea16962cd47546fd68369a3d78e1872d91b8c60dbf9be27a045be583b815430"
+    },
+    {
+      "path": "reports/lens_physics_v4/incomplete/incomplete_by_n_bands.csv",
+      "category": "report_or_result",
+      "size_bytes": 6058,
+      "sha256": "ca09ca0f8b8fc6c9ebbadf66e138d794b87205400c87a247b324096efa19c740"
+    },
+    {
+      "path": "reports/lens_physics_v4/incomplete/incomplete_results.json",
+      "category": "report_or_result",
+      "size_bytes": 142012,
+      "sha256": "4ceb70767d56999a63cb67bd5222885d3b7db91cb0973badf0eeec5facbcc6ef"
+    },
+    {
+      "path": "reports/lens_physics_v4/incomplete/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 8807,
+      "sha256": "1a8cac390ebf41c04386bcbe957cd37cd562caf9a5cd828b417d362a9b9ed85a"
+    },
+    {
+      "path": "reports/lens_physics_v4/incomplete_feature_provenance.json",
+      "category": "report_or_result",
+      "size_bytes": 1197,
+      "sha256": "0f6d5fbbc47994830f7610763f7aa12280605a524f5aee611a6b758612397a7b"
+    },
+    {
+      "path": "reports/lens_physics_v4/main_retrieval_summary.png",
+      "category": "report_or_result",
+      "size_bytes": 111632,
+      "sha256": "649762449a2d37bd8999ed19dd877ebe433616e56170b84a647c48f7949088af"
+    },
+    {
+      "path": "reports/lens_physics_v4/paired_seed_delta_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 7182,
+      "sha256": "b95aaa49b4b8bc28d42210d5bdf15a1a91301994db5c9f32a969249edd02f590"
+    },
+    {
+      "path": "reports/lens_physics_v4/paired_seed_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 30360,
+      "sha256": "845b7a05cb1cc2dce6f93766318bfb60992c90a41630b4141174e442e5f23383"
+    },
+    {
+      "path": "reports/lens_physics_v4/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 17736,
+      "sha256": "120f2746eb2bea29db8de5695c483aa391ba54bf4a3ef177a9f71b89e8323ee9"
+    },
+    {
+      "path": "reports/lens_physics_v4/runs.csv",
+      "category": "report_or_result",
+      "size_bytes": 184530,
+      "sha256": "6a46e00e0ca2ad62fa1d0bc6ef2307047991941dcb8f3bd17009058713c4cb2c"
+    },
+    {
+      "path": "reports/lens_physics_v4/summary_ablation.csv",
+      "category": "report_or_result",
+      "size_bytes": 45809,
+      "sha256": "023bc35333abccadcdb4f7351b235a343032eafe40879d11f8b28e24f2d76cad"
+    },
+    {
+      "path": "reports/lens_physics_v4/summary_main.csv",
+      "category": "report_or_result",
+      "size_bytes": 20567,
+      "sha256": "828fe6296026310bf7f6d40c4d35b0345805f2132713e5fab97848ee7bf0ba37"
+    },
+    {
+      "path": "reports/lens_physics_v4/v4_results.json",
+      "category": "report_or_result",
+      "size_bytes": 2794,
+      "sha256": "fa52483b55b3eaa274e7a1f7dad158383e564c64b98017bd54f2087727f04123"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_feature_provenance.json",
+      "category": "report_or_result",
+      "size_bytes": 1934,
+      "sha256": "4188fa6fd25233828f971fd11bc2c7040b1a3759be1d30f051797041c76e16a5"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/baseline_runs.csv",
+      "category": "report_or_result",
+      "size_bytes": 21820,
+      "sha256": "85b4a0e6e38424e72749139c165b237d0f3f1821dc0b0b4781cb3749bd8d12b9"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/bootstrap_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 20396,
+      "sha256": "4fce44bd4a5469eef5df56e3b9e3c75598f0cc0b55e236bbf2cf6a85f8bbb2a0"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/fusion_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 4914,
+      "sha256": "b6881fbfabdceab1ef57fcbfc970d1277d70815df598d3ce9607882f7cd7612f"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/fusion_weights.csv",
+      "category": "report_or_result",
+      "size_bytes": 8392,
+      "sha256": "f94080f53c8eb5440978f42a23092475fea7e2db576d0e0c81048fab47ebb480"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/paired_seed_delta_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 12248,
+      "sha256": "d99d98868758858a9d92d83f3b034de7dc61415c25a66f86ed0afba7bccddb7e"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/paired_seed_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 53751,
+      "sha256": "229115473ca39f5deb41ea2552aa55a1557b9a83c21a355de04ed0efcd0dd8a1"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 38081,
+      "sha256": "6b3f92596391b4360ceccfd943d000c8b4bfd01bff85fd3ceed8711e25fffc9c"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/runs.csv",
+      "category": "report_or_result",
+      "size_bytes": 28301,
+      "sha256": "f4ae20701657af83c386cc6697d9a08c630a74494cbbaf2cf20c0b1931b5f6b5"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 19993,
+      "sha256": "6fb571bfdb33f0281c51ceb8b3ceb6dc93f9ce53fb0c670c50d881f9f1f0dc42"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/verifier_pilot_bars.png",
+      "category": "report_or_result",
+      "size_bytes": 79860,
+      "sha256": "04a58fddd86e03b03c9eab1afa489c7c667ce2adf5d90f60d9779cd64da825d7"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/verifier_results.json",
+      "category": "report_or_result",
+      "size_bytes": 3300,
+      "sha256": "3c63b6f557a7261c9221815a50927fccea2b3ed932711cd74053b6354668c34a"
+    },
+    {
+      "path": "reports/logs/e1_run.err.log",
+      "category": "report_or_result",
+      "size_bytes": 20617,
+      "sha256": "90d00d057945dc02e0dde36af7ea50022eda3450f45f2dc9d29091fb3fae2790"
+    },
+    {
+      "path": "reports/logs/e1_run.out.log",
+      "category": "report_or_result",
+      "size_bytes": 100,
+      "sha256": "fed74c683492cb3aa4789b7fa0459641e511438829d724134a8d0ea7ee4e19ce"
+    },
+    {
+      "path": "reports/MODEL_SELECTION_2026-12-24.md",
+      "category": "report_or_result",
+      "size_bytes": 16101,
+      "sha256": "5eae0d8dd697ac10f644fb944f11c8307f4920872861a853f1c387081663b11a"
+    },
+    {
+      "path": "reports/phase12_physics_features/feature_provenance.json",
+      "category": "report_or_result",
+      "size_bytes": 1196,
+      "sha256": "84462da0eedbf89a712ea281f08cb0b4877cfb12fa1a693c64c49b05625a6d13"
+    },
+    {
+      "path": "reports/phase12_physics_features/incomplete_feature_provenance.json",
+      "category": "report_or_result",
+      "size_bytes": 1285,
+      "sha256": "fb2ed3e1a8fdebe16f08b4fe204bb6c7067716fa2be3acd761be4a8a0d2670d6"
+    },
+    {
+      "path": "reports/physics_vs_fingerprint/fingerprint_auc_by_style_bin.png",
+      "category": "report_or_result",
+      "size_bytes": 135403,
+      "sha256": "22a1e4c73fdb6e5a6894e5b87d712069cf4014bc2e992f92e3e6ab739ce1e99f"
+    },
+    {
+      "path": "reports/physics_vs_fingerprint/fingerprint_results.json",
+      "category": "report_or_result",
+      "size_bytes": 45173,
+      "sha256": "3168917eeffa39988487f123f88629229d8d7e2d175ba70215f6ce87059ad76f"
+    },
+    {
+      "path": "reports/physics_vs_fingerprint/fingerprint_style_bins.csv",
+      "category": "report_or_result",
+      "size_bytes": 12080,
+      "sha256": "4d181d29db58513a438ba8230f58ad6d207bd56c6574fc3cbd07fcef511ad5b8"
+    },
+    {
+      "path": "reports/physics_vs_fingerprint/fingerprint_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 2600,
+      "sha256": "ba1e574ce27676f625da262873dd4af1fb7f96838864b9a9a89fd775b6b5ff18"
+    },
+    {
+      "path": "reports/physics_vs_fingerprint/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 5603,
+      "sha256": "09a7b4c209b1ea2ef1e63184a142fd6e2c1b1a3f0d57f5a856fab014fd822000"
+    },
+    {
+      "path": "reports/PROJECT_HANDOFF.md",
+      "category": "report_or_result",
+      "size_bytes": 10827,
+      "sha256": "39c52ee2801af4929bce01c46f0eef18b63e902a6ec7a2bed68856cc81dea93b"
+    },
+    {
+      "path": "reports/README.md",
+      "category": "report_or_result",
+      "size_bytes": 5132,
+      "sha256": "b07ca562b8c29ed21f681598c53d2e63acaef9ff0228e7141a55d199c87c7971"
+    },
+    {
+      "path": "reports/RESEARCH_PLAN_JAN.md",
+      "category": "report_or_result",
+      "size_bytes": 10345,
+      "sha256": "004a413f50a65addc250e2cef9766203603ba3365d15a51144a5ec360ad0072c"
+    },
+    {
+      "path": "reports/retrieval_audit_v3/contact_sheet_D1_TO_D2.png",
+      "category": "report_or_result",
+      "size_bytes": 137143,
+      "sha256": "fb855f64374091f4f2596e62baa8a400cc46a13a5701af289f05fcf6c282dc30"
+    },
+    {
+      "path": "reports/retrieval_audit_v3/contact_sheet_D2_TO_D1.png",
+      "category": "report_or_result",
+      "size_bytes": 126897,
+      "sha256": "605b8cd8b78b66140ad5acb6a7c477e4abcdead06eddc09fc9248e37e7248d97"
+    },
+    {
+      "path": "reports/retrieval_audit_v3/contact_sheet_MIXED.png",
+      "category": "report_or_result",
+      "size_bytes": 135455,
+      "sha256": "cd1562b4fa0a669ede45478d190a6ab6451615ffa0bf6d153fd02e3ad6198d8c"
+    },
+    {
+      "path": "reports/retrieval_audit_v3/error_group_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 15049,
+      "sha256": "1ec56653b0c5d1ee75d03fb633c34ab03d267186aaee7780b0479f0ce5b2d3cb"
+    },
+    {
+      "path": "reports/retrieval_audit_v3/failure_taxonomy_by_bin.csv",
+      "category": "report_or_result",
+      "size_bytes": 47934,
+      "sha256": "aa972518e763bfda8d8719a37893ef9e18f9052bbfa939eab18d0f823e89618f"
+    },
+    {
+      "path": "reports/retrieval_audit_v3/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 14790,
+      "sha256": "c9c835c61b757d42a5b824a7d213132d577b0333af2413b143e6c6b22bea2799"
+    },
+    {
+      "path": "reports/retrieval_audit_v3/retrieval_audit_results.json",
+      "category": "report_or_result",
+      "size_bytes": 2370,
+      "sha256": "bfe59916945baae56a8dfd76b6b38844263143f09a609d9a529ecdce2198177a"
+    },
+    {
+      "path": "reports/retrieval_audit_v3/retrieval_paired_deltas.csv",
+      "category": "report_or_result",
+      "size_bytes": 2957,
+      "sha256": "a76038ca01ea5724c0382c94b9e6e9aa10eb375710ee8fbc6a1de23a362ed01c"
+    },
+    {
+      "path": "reports/retrieval_audit_v3/retrieval_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 7084,
+      "sha256": "ad1db11eea19daa03791d4f49a89de6417cef9bec908be234a47fcb40b480f33"
+    },
+    {
+      "path": "reports/retrieval_audit_v3/threshold_transfer.csv",
+      "category": "report_or_result",
+      "size_bytes": 1659,
+      "sha256": "85a06a67a906986f8c8b358b4c78f88a251867ea02b88181b5e1aefae40253a2"
+    },
+    {
+      "path": "reports/self_supervised_v4/pilot_paired_bootstrap.csv",
+      "category": "report_or_result",
+      "size_bytes": 1356,
+      "sha256": "319b855ab2b91cf87b99dfea477b5f96cac7c0ea064b4558852610b40ef6f3fa"
+    },
+    {
+      "path": "reports/self_supervised_v4/pilot_results.json",
+      "category": "report_or_result",
+      "size_bytes": 16418,
+      "sha256": "38b21733ec668cc6f360daa68760de35937feb2724eec1cd373b7323801d9a46"
+    },
+    {
+      "path": "reports/self_supervised_v4/pilot_summary.csv",
+      "category": "report_or_result",
+      "size_bytes": 1493,
+      "sha256": "2e77b8240363e1ff5f02d92329e83a3ce9dfa2d70cf5c8d3153db6d21655abcd"
+    },
+    {
+      "path": "reports/self_supervised_v4/REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 3445,
+      "sha256": "6cf3a9294668443ed8dc840e5d0515e23945271660826b4ba0c97dd9e8eb537b"
+    },
+    {
+      "path": "reports/splits_v3/duplicate_groups.csv",
+      "category": "report_or_result",
+      "size_bytes": 427978,
+      "sha256": "37487a52d851927d250094c2d3d3533ff4e2f1d4d844b40c0b3f577b247b572c"
+    },
+    {
+      "path": "reports/splits_v3/GROUPING_DECISION.md",
+      "category": "report_or_result",
+      "size_bytes": 2307,
+      "sha256": "a5b4a4034bd88613b90422765344d6af37414348ec241321d04d22dc209c75b2"
+    },
+    {
+      "path": "reports/splits_v3/near_duplicate_summary.json",
+      "category": "report_or_result",
+      "size_bytes": 2349,
+      "sha256": "8d9c6342a0473b80d6e55e40ef1539f9d382ad96fa5b79e2a55f4c96fd556ecd"
+    },
+    {
+      "path": "reports/transformation_impact_v2/TRANSFORMATION_IMPACT_REPORT.md",
+      "category": "report_or_result",
+      "size_bytes": 3890,
+      "sha256": "67d11316ad493956cbaf2fc9cf096193d57d65214eb7a9aa3f93a639da179fd2"
+    },
+    {
+      "path": "experiments/baseline_v2/D1_TO_D2/dummy/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 129,
+      "sha256": "ccb511c797a84119ee9f2538a1b0a057aa4cab853a93a8e3b4564f4e052c4977"
+    },
+    {
+      "path": "experiments/baseline_v2/D1_TO_D2/dummy/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 1696,
+      "sha256": "4801b24349c981e3db4be5740720b9070afe4a7e06a6b48b50ec3eb9b205a54f"
+    },
+    {
+      "path": "experiments/baseline_v2/D1_TO_D2/extra_trees/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 255,
+      "sha256": "58b920917b703b939528b3f2597de550c9b336382237b151d49674875da609ee"
+    },
+    {
+      "path": "experiments/baseline_v2/D1_TO_D2/extra_trees/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2389,
+      "sha256": "43108b92e23ce03f8dbd0d150d70e4dc39464ee6cc9d3258be662dfb363a9674"
+    },
+    {
+      "path": "experiments/baseline_v2/D1_TO_D2/hist_gb/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 228,
+      "sha256": "dc7536337a2dfda64d804f7a8c214d954c184171b6a0e268b39d278fb5f13fb1"
+    },
+    {
+      "path": "experiments/baseline_v2/D1_TO_D2/hist_gb/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2376,
+      "sha256": "b0af2f99a60b3ed6de1a4dcb2c616318ce0692c4177aa31bdf1710d9ee3b07ec"
+    },
+    {
+      "path": "experiments/baseline_v2/D1_TO_D2/logreg/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 204,
+      "sha256": "95aa2c4792e2d16843d54def9584db0d70731ae53c016243485711ef846e1e31"
+    },
+    {
+      "path": "experiments/baseline_v2/D1_TO_D2/logreg/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2309,
+      "sha256": "c0aba91982ae1349264722641419bca629647e4f51f70844d576121a52788c5d"
+    },
+    {
+      "path": "experiments/baseline_v2/D2_TO_D1/dummy/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 129,
+      "sha256": "4883c0d70eb4856b5f7a1c0e084f165585a64b33c0d7dab3212f2cf3e49f78b9"
+    },
+    {
+      "path": "experiments/baseline_v2/D2_TO_D1/dummy/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 1696,
+      "sha256": "b6f562d7f93b902eb0744d90c9fc008c69197d3b1c570b58edce3b53957493fe"
+    },
+    {
+      "path": "experiments/baseline_v2/D2_TO_D1/extra_trees/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 255,
+      "sha256": "17218f53f1e8d27d189acf53dda9bc843a5c9f491d26c80cc7854f81e65bae4d"
+    },
+    {
+      "path": "experiments/baseline_v2/D2_TO_D1/extra_trees/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2366,
+      "sha256": "16ebae817cf5f227deb694a4b8464c49af9135f59c0d435d7ce4f238948816f3"
+    },
+    {
+      "path": "experiments/baseline_v2/D2_TO_D1/hist_gb/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 228,
+      "sha256": "9ca092200f52860f71d2667a2278451806aad94043e84d64924cf87131422482"
+    },
+    {
+      "path": "experiments/baseline_v2/D2_TO_D1/hist_gb/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2363,
+      "sha256": "8a4d722acfe9a75330c4fbe8bfa4fb777445591e7e7a268f0660cf8750ce63d4"
+    },
+    {
+      "path": "experiments/baseline_v2/D2_TO_D1/logreg/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 204,
+      "sha256": "867635469bcf1752bc21232764193fd65d0438128e4feaf97b7b95d5aad9ff0d"
+    },
+    {
+      "path": "experiments/baseline_v2/D2_TO_D1/logreg/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2349,
+      "sha256": "dfa3a5ae757ab1a4f06576dc49791674f896f6c6d12f416ab18754f6adf046b3"
+    },
+    {
+      "path": "experiments/baseline_v2/MIXED/dummy/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 126,
+      "sha256": "935d5d72d39ab363cafe1a913e45cecb04d3d1955983ecb02e0267b45c9a67cd"
+    },
+    {
+      "path": "experiments/baseline_v2/MIXED/dummy/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2995,
+      "sha256": "4626cac0e5d1e8804f33d741e3d16bfbca1712cb6535f64c608285ea9f93f901"
+    },
+    {
+      "path": "experiments/baseline_v2/MIXED/extra_trees/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 252,
+      "sha256": "e1dd81dc1da493f79ee8cb2da3c63ae2fcbf4564cdc2d6180fdfddf5f73764ac"
+    },
+    {
+      "path": "experiments/baseline_v2/MIXED/extra_trees/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 4793,
+      "sha256": "07eeaa1db676b833923b3df38cd3ce47e515707fd61f01b5fcc2268024a8bf74"
+    },
+    {
+      "path": "experiments/baseline_v2/MIXED/hist_gb/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 225,
+      "sha256": "94658d6869d24b1c4bacefad983b6279dca05ebc6620ef2f6e4b537a1b5d8d50"
+    },
+    {
+      "path": "experiments/baseline_v2/MIXED/hist_gb/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 4712,
+      "sha256": "9ad09847c8f1b9c018ee63f4f45009d7bb9cc6c98d3892527980955db655b973"
+    },
+    {
+      "path": "experiments/baseline_v2/MIXED/logreg/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 201,
+      "sha256": "45a69f42d48130845fd84434239cb2818f88335a4a87df805ae30d9e3e1cff1a"
+    },
+    {
+      "path": "experiments/baseline_v2/MIXED/logreg/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 4743,
+      "sha256": "4ca311f6f8f9cf0c8e41146f366fa452f3bc39cdd71a82c87ede6bb43ccce0e4"
+    },
+    {
+      "path": "experiments/cnn_v2/D1_TO_D2/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 349,
+      "sha256": "b2f9b2d3b5fd9690477ae45b868545f4ce3b7c7482192ed7b6daa94339047115"
+    },
+    {
+      "path": "experiments/cnn_v2/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 1948,
+      "sha256": "fd1adb7a21356ec30f203c713d815d36dc5d373de16bd3eb522eef9e10b5f9bf"
+    },
+    {
+      "path": "experiments/cnn_v2/D2_TO_D1/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 349,
+      "sha256": "cf735ec62cedde6ed6893138a18f757acabc75a25e53b3290e6a1e8c4f4d150f"
+    },
+    {
+      "path": "experiments/cnn_v2/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 1953,
+      "sha256": "40364e42b76917f33cac14b365834e6645abe79ebb6ff208b2d4365d26ca4d76"
+    },
+    {
+      "path": "experiments/cnn_v2/MIXED/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 346,
+      "sha256": "9510d4ca592e38912ed5dc6c4bc4ab9d6a5d60f6808c3c3becdae5760ae870ca"
+    },
+    {
+      "path": "experiments/cnn_v2/MIXED/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 4319,
+      "sha256": "d66f2ada89d3b20762e1415ce05b24ce05d27ab4dc85a62e0955b0a1ec7c55e5"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-1_seed42/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 727,
+      "sha256": "aed63733dd37c8f549592ab78dea67790fb3c44e3b244f48d35b16dff9824f7c"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-1_seed42/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 733,
+      "sha256": "f972f838856c1c2ded5694ab20f99ee8bac1422f7b45e95a43d1cfffb09e0bcc"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-1_seed42/MIXED/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 729,
+      "sha256": "844fbcfe405126a9e7f8ada3fc687585eb5e8545db05f7f81d5ec68be131efbb"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-2_seed101/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 713,
+      "sha256": "3f0c53db7918bb2570abcbd288fffd63bab7e119bbd438fd8f56167a23893bfd"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-2_seed101/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 735,
+      "sha256": "06fe6b25d7126e472ec570f341d80ddeab030de56cce891b8ee793e87c8b471b"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-2_seed101/MIXED/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 728,
+      "sha256": "b69df25a36bf10370b6e6588a223e1b07856dc0706ec9b845dbc2c64b30fcede"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-2_seed202/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 726,
+      "sha256": "96c7095a3cc8e0680e4d488f316666db2734935091b9c58692c72ae0b2731eeb"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-2_seed202/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 736,
+      "sha256": "eb25f9da103cc5c2c59cfaac32840300984f9129e934b33c67e442690c02184b"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-2_seed202/MIXED/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 729,
+      "sha256": "8b9f8b215160b37bf3bc9bb2e00386c0406f1fc54de261a3c706eaf1a2e7d78b"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-2_seed42/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 726,
+      "sha256": "25d06931583d7e451462b41495eff1e13ddd4e949546ea4098ce2db7025c87c9"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-2_seed42/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 723,
+      "sha256": "192fdddc48dfcc466123b7e12a68d24a03e6fb80264eb6f7419f1d3bd0e9eedb"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-2_seed42/MIXED/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 727,
+      "sha256": "004b22f585474e739f2d5e4aaf9f063c5243bb0c6ddf46f4f0dc618c648edf27"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-3_seed42/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 891,
+      "sha256": "4fbf27005e4f7213609cef5cd3be25f8f23a816c1b3f3df818ee79908b925f19"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-3_seed42/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 897,
+      "sha256": "5f0a1e3f30ddaa10c5f87ee2b6df96df2ba51a3bedfc1a51c73da1eea0372348"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-3_seed42/MIXED/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 893,
+      "sha256": "8d3a9a06f54a817b1c6c62bfc17776eb4f05c1c5e7f689c7afa2ab0aac00c620"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-4_seed101/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 896,
+      "sha256": "e1373fd34bd1021dd0dd3fe027d1acf53de355c8d9502d3473ee6bcdb06cd796"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-4_seed101/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 895,
+      "sha256": "e7275cd8e57fdadad25f6262b91591b1ec034aeeb676ef350449fcaab42660ab"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-4_seed101/MIXED/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 892,
+      "sha256": "e8f15a4160729392f133c1a542ea021bbaa6338720aa85cdf0217ce4dc777125"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-4_seed202/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 896,
+      "sha256": "3fef23e67849488d5c0e7381417564d62b29bcfc35f1cff39668914a5f68b060"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-4_seed202/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 895,
+      "sha256": "d9dd270d67c5229ccef6f11cbc33c935a6a067fef5723cb87cb8c2b9ef6698b5"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-4_seed202/MIXED/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 890,
+      "sha256": "a19c71cafbdf0849d86a8b9cff643c55cf64914bbe9785dd375614a54ad1a521"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-4_seed42/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 895,
+      "sha256": "510f637ac4ee0736aff5b06632020a3d963e8a1afa543dbf66e43be4a3892bf5"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-4_seed42/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 893,
+      "sha256": "2471b4a406e05f2ad9133e0dd5fdab13b3fee23d39a688300dd8abc0d73f4895"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/CNN-4_seed42/MIXED/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 879,
+      "sha256": "17caa592e8eabad6ddcc0b6ba7668ba52330a17a7f54eeaf2f6a223d43f7a02b"
+    },
+    {
+      "path": "experiments/cnn_v2/phase11/frozen_embedding_domain_sep.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 125,
+      "sha256": "084413edd799b37fd3c0a718982584849970c636512bd9b9fb11807b33a62067"
+    },
+    {
+      "path": "experiments/cnn_v3/baseline/D1_TO_D2/seed_42/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 865,
+      "sha256": "6de27440fcdc53426f61e550a939e815719b0db83f6ddeaf3e8e98450701ad96"
+    },
+    {
+      "path": "experiments/cnn_v3/baseline/D2_TO_D1/seed_42/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 1881,
+      "sha256": "e8c1d6397aec06a2ecb42ee297bc4188bebbfc15ff899e44409a11bb37884c0e"
+    },
+    {
+      "path": "experiments/cnn_v3/baseline/MIXED/seed_42/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 1002,
+      "sha256": "e0752d78e040617e47cd5249428a621196179cf8f52fab9596080fdb306acd36"
+    },
+    {
+      "path": "experiments/cnn_v3/cnn4/D1_TO_D2/seed_101/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2905,
+      "sha256": "575bc9d35e465099a498eb61854bc563932053f9737a498c99c5b95031915aa5"
+    },
+    {
+      "path": "experiments/cnn_v3/cnn4/D1_TO_D2/seed_202/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2904,
+      "sha256": "09625c4180e1ffae7a8482b2608eeea9009316951dbad6d5f9a031cd6a569748"
+    },
+    {
+      "path": "experiments/cnn_v3/cnn4/D1_TO_D2/seed_42/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2894,
+      "sha256": "295baa54c9175489ae38716da027d16b06d8acc279e647f84510bfe1202515a9"
+    },
+    {
+      "path": "experiments/cnn_v3/cnn4/D2_TO_D1/seed_101/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2899,
+      "sha256": "8d67ec0e4467c788a96399e7c14b1b9b3e7124fb739776c9c6c01d33a6a59ab4"
+    },
+    {
+      "path": "experiments/cnn_v3/cnn4/D2_TO_D1/seed_202/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2893,
+      "sha256": "74b55573744f5b9be4eddba14c1a8ce2829226aa0884859456ad646e1a08d3fa"
+    },
+    {
+      "path": "experiments/cnn_v3/cnn4/D2_TO_D1/seed_42/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2897,
+      "sha256": "f8c099322f386bef8b30aa16a38da349b5bf7ca3bbb332400b7f1b67d2ad16d0"
+    },
+    {
+      "path": "experiments/cnn_v3/cnn4/MIXED/seed_101/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2898,
+      "sha256": "3de1a158e5d0eb3a33838ba3ee9552c1840e095b058e5c23593e7a88c697337f"
+    },
+    {
+      "path": "experiments/cnn_v3/cnn4/MIXED/seed_202/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2900,
+      "sha256": "c403ce3f037dc5445a7765bba83c91b056888d3d15e1ac841ccc3ffd2d91a0c6"
+    },
+    {
+      "path": "experiments/cnn_v3/cnn4/MIXED/seed_42/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2896,
+      "sha256": "5c33ec983de7b5a0312176464fa385a1a5e3a49380c76af8dfe97a85f14b4370"
+    },
+    {
+      "path": "experiments/coral_v2/coral_results.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 7434,
+      "sha256": "9d581a1a4632a0d63e6dcbf6c22c940e125ae05aaed11c186897e3ea6bbcbe11"
+    },
+    {
+      "path": "experiments/dann_v2/DANN_lam0.25_seed101/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 553,
+      "sha256": "371c226598a8a1289ecdf472ec4b78d7301c1e5aa35b34ad04cdbd782874d9fc"
+    },
+    {
+      "path": "experiments/dann_v2/DANN_lam0.25_seed101/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 547,
+      "sha256": "870d5feb04c55b2045311ff3b5b724669724936bcc176a12816367a899e6e4fa"
+    },
+    {
+      "path": "experiments/dann_v2/DANN_lam0.25_seed202/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 552,
+      "sha256": "2940c870c2ab15c722749b9f79d9753559b3affbc8b3195aacfab384d817c942"
+    },
+    {
+      "path": "experiments/dann_v2/DANN_lam0.25_seed202/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 541,
+      "sha256": "b263efa3d9e9f2401015b50d6945d27b97d529f525d07fc566bf7860b8fff80c"
+    },
+    {
+      "path": "experiments/dann_v2/DANN_lam0.25_seed42/D1_TO_D2/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 538,
+      "sha256": "2631541f199320e8ffe3c9e1df3f1a5c2eaece90b30a1cb413b3bd91f73f31fd"
+    },
+    {
+      "path": "experiments/dann_v2/DANN_lam0.25_seed42/D2_TO_D1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 544,
+      "sha256": "a8958e34e6ed78415a3da31aae7fbda6ae1daef089bb7727d253bf61c9435ea8"
+    },
+    {
+      "path": "experiments/domain_shift_v2/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2575,
+      "sha256": "92606828d167d15f76c31330023deb09728c4b1f052c6f584cc4a05477d368ca"
+    },
+    {
+      "path": "experiments/domain_shift_v2/pipeline_classifier_metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2096,
+      "sha256": "5cb1d3f4228e93f8c0120dfb748278a29f47c9050222ada8e839b131d57725f5"
+    },
+    {
+      "path": "experiments/E4_cross_domain/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 718,
+      "sha256": "2e933f5c0bbc6358718218abad8e2842953bae1d61709f6fe84ce550d610d597"
+    },
+    {
+      "path": "experiments/E4_cross_domain/outputs_v1/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 743,
+      "sha256": "280f64018f4e62238dad7c67b787db4c84e5461b8b08b117df8ba71fd36d51e5"
+    },
+    {
+      "path": "experiments/E4_cross_domain/outputs_v1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 32429,
+      "sha256": "02d975730d45256c86a424bae153761b97f580b21bc4bc0e0228486934f21bee"
+    },
+    {
+      "path": "experiments/E5_feature_ablation/outputs_v1/metadata.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 8708,
+      "sha256": "b474cfd1e448c5ef428b3acc5a1371334f28f56fc3863d5b56de8d78f9e0c428"
+    },
+    {
+      "path": "experiments/E6_band_ablation/outputs_v1/metadata.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 9219,
+      "sha256": "e666c1a08f1cb780d24eecc69ab6a3c9411c023e0d067716ab39769efae05aab"
+    },
+    {
+      "path": "experiments/E7A_brightness_decomposition/outputs_v1/metrics.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 20202,
+      "sha256": "3cfba6ec94a7dbc6467b4a6774deb484cfc488fa69be9c3a59617777a35f200f"
+    },
+    {
+      "path": "experiments/E7B_domain_analysis/outputs_v1/domain_classifier_report.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 1696,
+      "sha256": "400ea8edab04b207e9a7acdf25cacc969544d714e0515eecdd3e0e5f601ddbfc"
+    },
+    {
+      "path": "experiments/E7C_astronomy_aware_features/outputs_poc_v2/source_detection_summary.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 1022,
+      "sha256": "1f4c6348008945d46d388a8be5f90ad4a3c8e3c682a6d7f34a43865b609c2879"
+    },
+    {
+      "path": "experiments/E8A_detection_visual_audit/outputs_v1/audit_summary.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 1004,
+      "sha256": "38b36770de2f4596bf05796c453be1754bf31980f70487cc57ef1c4a0aeb83ef"
+    },
+    {
+      "path": "experiments/feature_ablation_v2/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 2362,
+      "sha256": "70d2f0e9d0f72ecf6cb6e684be9e90508a76ac0fb0ff42a9b903d694e4d1f460"
+    },
+    {
+      "path": "experiments/image_interventions_v2/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 956,
+      "sha256": "8652d7aeb495da3ec03a0061553f4a1c6e5b4c64e6d9f29d6a9499cb8dcb7d2a"
+    },
+    {
+      "path": "experiments/image_interventions_v2/domain_metrics/domain_separability.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 6384,
+      "sha256": "c72e3c40d401ed574a0b4ba8e3b3e37fe90b6366d245ecbdccb497bcfc827235"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D1_TO_D2/combined_masked/seed_101/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 314,
+      "sha256": "dcfc107e7caea8ae25dccf589e024ccf37d68b6af43825d82def8b4c0027b799"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D1_TO_D2/combined_masked/seed_202/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 315,
+      "sha256": "bcfe9e6fa8da153145b5d49c60f140dfc4a1e6ad1256df29a9bbba409b0a1cc5"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D1_TO_D2/combined_masked/seed_303/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 311,
+      "sha256": "158eeb78b059cf9cef4998282016fd2759b48b7a667f3f347a88fe51dd08f988"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D1_TO_D2/combined_masked/seed_404/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 313,
+      "sha256": "3729d48d08dc822a502850e2f4368092f9549eb5a889caebbf0bcc15d7513a15"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D1_TO_D2/combined_masked/seed_42/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 312,
+      "sha256": "d45e4f920f613db43b6604f8a8873d8c8f1513a691ed7070e945478722756d7a"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D1_TO_D2/complete_only/seed_101/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 311,
+      "sha256": "6428714351b523abd5a53d318d5cd29998a3468048c2c0f59eb9bce97ae3beca"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D1_TO_D2/complete_only/seed_202/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 311,
+      "sha256": "29a64ca4cac0e22735a92e962e8421abaf6476bb53ca01ada3c3b4ddcfad1087"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D1_TO_D2/complete_only/seed_303/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 312,
+      "sha256": "76fc2ef59be809c7bb76922abf9a6aa142455acf7f4c94d156897b64fabb6ea8"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D1_TO_D2/complete_only/seed_404/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 310,
+      "sha256": "490491ab212168754685baa48493059492987cedf04c5e12c8a9698ad5c0e5bf"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D1_TO_D2/complete_only/seed_42/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 309,
+      "sha256": "c092f55c0f6424a5dbccd848c166d3a12f951c3f5246d49556591bb1e0203c59"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D2_TO_D1/combined_masked/seed_101/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 314,
+      "sha256": "336dbfa39f96fe06fd84258da549514ec387c0b6186f63bef5ce1c4884d39fd1"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D2_TO_D1/combined_masked/seed_202/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 314,
+      "sha256": "3c3c167199f837d82f5a05cb3fdf4dcc4c6f5921f79624872d029186b5a64fec"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D2_TO_D1/combined_masked/seed_303/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 314,
+      "sha256": "d91c2023b19a454086d2dcd7a91fd8ec7a6ab149f6a52d81acdae93848740043"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D2_TO_D1/combined_masked/seed_404/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 313,
+      "sha256": "3c9b9af0887bbf1fe20ceb80870398c5f9e894a45ffe7fec2d6a7d6c6c465a74"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D2_TO_D1/combined_masked/seed_42/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 312,
+      "sha256": "dc38f1ca824e8ce7cd19eb495c9dc63da024ecf8b33b465636f84ea2654c768f"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D2_TO_D1/complete_only/seed_101/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 311,
+      "sha256": "90226c743fa5c21d8ccd30622143a64e8f74b5be33f50b1a68424d0752404bf7"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D2_TO_D1/complete_only/seed_202/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 311,
+      "sha256": "b45b0c781dbd25a208c2e219540353a3fe7a4b618cba30e9b379c7fef1c8114c"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D2_TO_D1/complete_only/seed_303/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 311,
+      "sha256": "8de65b38254c48fae1405139d9240bd87e166e45a590c47e0a254fa8d37d3427"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D2_TO_D1/complete_only/seed_404/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 312,
+      "sha256": "ec0f2d50fd39a395cd90d86e159240b20e4e23b2236546dfc1c5bdb2e270625c"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_D2_TO_D1/complete_only/seed_42/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 309,
+      "sha256": "cf0ef68de903774c2a6fc9d9e6b223b37cd031512a66626dc6805a147e6e0bbe"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_MIXED/combined_masked/seed_101/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 311,
+      "sha256": "8d286841299c2eef8efd12862a2bac498f10744bbd406e94d84a4f5d915d5ec4"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_MIXED/combined_masked/seed_202/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 312,
+      "sha256": "6dc4c3a4707dd21381fef1693cfc87e04936e6107de764ebd6501a1faf532dd0"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_MIXED/combined_masked/seed_303/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 312,
+      "sha256": "d6e9e93ec673d225ec48e3bec3df28db4e7ff932ca560053cef7798b2251e82e"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_MIXED/combined_masked/seed_404/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 311,
+      "sha256": "2448f98a24bea4946db2d723a0799d21fcdda291766acdd9b0515e4d546db43c"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_MIXED/combined_masked/seed_42/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 309,
+      "sha256": "71cd40ed92e32c88f549efef9c292367696784a2d3881405f126ef0b986ea460"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_MIXED/complete_only/seed_101/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 309,
+      "sha256": "f1c3dc2699b132c299e6a13a074d9d5b752e7e8023b28b198f022ee7b9f3a8ef"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_MIXED/complete_only/seed_202/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 308,
+      "sha256": "5072ec3f7d8aea369a2abf4a151abdf031454e2a27743f676912ec1a39915eac"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_MIXED/complete_only/seed_303/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 308,
+      "sha256": "548aed5dfb468c99297baa70da5861ec4f524440ade989855049c68018c0fa24"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_MIXED/complete_only/seed_404/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 308,
+      "sha256": "e9f16c248e491be0addd703bb20edbc280e20b62d1f38aac511574be063ae186"
+    },
+    {
+      "path": "experiments/lens_v4_incomplete/ALL_MIXED/complete_only/seed_42/run_config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 306,
+      "sha256": "80bccba5a09f588b44e4470623af69629d8cbb903395a471b945276514be9f19"
+    },
+    {
+      "path": "experiments/self_supervised_v4/D1_TO_D2/seed_42/pretrained/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 269,
+      "sha256": "e3647d6a0697a1c334658c11bc3b5942dfbc40407934041e9585be315458043c"
+    },
+    {
+      "path": "experiments/self_supervised_v4/D1_TO_D2/seed_42/scratch/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 270,
+      "sha256": "91a6d1fe8daaa4bc7ad0640d1e3d727046fc06c01b35f13ac693c09091edbc7e"
+    },
+    {
+      "path": "experiments/self_supervised_v4/D2_TO_D1/seed_42/pretrained/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 269,
+      "sha256": "fd23c0d733e3a201764675c4dea3cd678bdbd34e8b97f3dc39fa9542df2635f6"
+    },
+    {
+      "path": "experiments/self_supervised_v4/D2_TO_D1/seed_42/scratch/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 268,
+      "sha256": "933de62a363c9d0b70f85f020e39d9ad77beddba0f01d51d9fe32039a4a18f93"
+    },
+    {
+      "path": "experiments/self_supervised_v4/MIXED/seed_42/pretrained/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 269,
+      "sha256": "a51e2391a19696e876e6de92c10c4afba9a5fb1f09d68b67dfd25c123d812d03"
+    },
+    {
+      "path": "experiments/self_supervised_v4/MIXED/seed_42/scratch/history.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 268,
+      "sha256": "85b29e3a3549bdd8da065df8962de5b3f0fb5f675d49619fab44ebd22d647c26"
+    },
+    {
+      "path": "experiments/transformation_impact_v2/config.json",
+      "category": "experiment_config_or_metadata",
+      "size_bytes": 727,
+      "sha256": "1dd5a160b72c33f27f509289edfc7497f9e3c9af6a95af9bfda21127240c1138"
+    }
+  ],
+  "artifacts_excluded_from_hash_inventory": [
+    "data/raw/** (external untracked 15.5 GB FITS; manifest/file_audit and HDF5 archive audited instead)",
+    "experiments/**/model.joblib,*.pt,pretrained_encoder.pt (generated checkpoints gitignored)",
+    "reports/splits_v3/near_duplicate_pairs.csv (large regenerable pair table)",
+    "logs and transient caches"
+  ],
+  "limitations": [
+    "Near-duplicate g-band correlations cross object-level splits (known limitation; bounded in reports/leakage_sensitivity_v3).",
+    "v4, verifier, ensemble/fusion, masked-band, and SSL results are post-hoc/target-informed exploratory evidence, not prospective validation.",
+    "Official test set labels/metric/schema/prevalence/license unavailable on 2026-12-26; no confirmatory claim is made.",
+    "Absence of undocumented exploratory peeking and full end-to-end clean-clone reproduction remain UNVERIFIED.",
+    "Exact raw-byte hashing covers the 119,049 complete objects stored in images_v3.h5; incomplete-band raw FITS pixels are not rehashed here."
+  ]
+}

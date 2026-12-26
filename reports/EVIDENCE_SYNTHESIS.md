@@ -1,6 +1,6 @@
 # Evidence Synthesis Against the Research Questions (`raw_v2` + `raw_v3`)
 
-**Date:** 2026-12-23 (revised 2026-12-24)
+**Date:** 2026-12-23 (revised 2026-12-24; v4 follow-ups added 2026-12-26)
 **Scope:** every experiment committed in this repository, summarised per
 [`docs/RESEARCH_QUESTIONS.md`](../docs/RESEARCH_QUESTIONS.md) (RQ1-RQ10).
 **Status labels:** *supported* (measured, consistent), *partial* (measured with
@@ -17,10 +17,20 @@ uncalibrated, so all brightness/colour statements are relative.
 | Multi-seed CNN | [`cnn_v3_multiseed/REPORT.md`](cnn_v3_multiseed/REPORT.md), `lens_physics_v3/analysis/cnn_multiseed_paired_deltas.csv` |
 | Domain-shift diagnostics (`raw_v3`) | [`domain_shift_v3/DOMAIN_SHIFT_REPORT.md`](domain_shift_v3/DOMAIN_SHIFT_REPORT.md) |
 | Physics-informed features and all follow-ups | [`lens_physics_v3/LENS_PHYSICS_REPORT.md`](lens_physics_v3/LENS_PHYSICS_REPORT.md) |
+| Candidate-retrieval failure audit | [`retrieval_audit_v3/REPORT.md`](retrieval_audit_v3/REPORT.md) |
+| Second-generation v4 features and main benchmark | [`lens_physics_v4/REPORT.md`](lens_physics_v4/REPORT.md) |
+| v4 feature ensemble and reliability-gated fusion | [`lens_physics_v4/ensemble/REPORT.md`](lens_physics_v4/ensemble/REPORT.md) |
+| Calibration-free lens-model verifier pilot | [`lens_physics_v4/verifier_pilot/REPORT.md`](lens_physics_v4/verifier_pilot/REPORT.md) |
+| Masked-band all-object v4 benchmark | [`lens_physics_v4/incomplete/REPORT.md`](lens_physics_v4/incomplete/REPORT.md) |
+| Masked-band SSL CNN feasibility pilot | [`self_supervised_v4/REPORT.md`](self_supervised_v4/REPORT.md) |
 | Interventions and mitigations (2026-12-23/24) | `lens_physics_v3/{psf_matching,morphology_interventions,target_normalization,shift_aware_fusion,extended_features,cnn_tta,svm,domain_randomized_features,combined_pipeline}/` |
 | Near-duplicate leakage sensitivity | [`leakage_sensitivity_v3/REPORT.md`](leakage_sensitivity_v3/REPORT.md) |
 | Earlier `raw_v2` phases (CORAL, DANN, interventions, ablations) | `reports/*_v2/*_REPORT.md` |
 | Post-hoc choices and January selection rule | [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md) |
+
+All v4 feature, ensemble/fusion, verifier, masked-band, and SSL results use the
+frozen `raw_v3` splits and are post-hoc/target-informed where noted below; they
+are exploratory evidence on these two simulators, not prospective validation.
 
 ---
 
@@ -130,6 +140,26 @@ Removing it and absolute brightness costs almost nothing in-distribution
 (0.7620 vs 0.7420), while `D2_TO_D1` prefers the full set (0.8965 vs 0.8799).
 There is no single best subset for both directions.
 
+Second-generation v4 feature benchmark (five-seed HistGB mean; post-hoc and
+target-informed; [`lens_physics_v4/REPORT.md`](lens_physics_v4/REPORT.md)):
+
+| Feature set | MIXED AUC / R@1%FPR | D1_TO_D2 AUC / R@1%FPR | D2_TO_D1 AUC / R@1%FPR |
+|---|---|---|---|
+| `e1_56` | 0.9558 / 0.5420 | 0.6393 / 0.0805 | 0.6722 / 0.0610 |
+| `lens_115` | 0.9807 / 0.7304 | 0.7420 / 0.1210 | 0.8965 / 0.3468 |
+| `lens_physics_core` (90) | 0.9794 / 0.7167 | 0.7620 / 0.1362 | 0.8799 / 0.3066 |
+| `lens_v4_83` | 0.9741 / 0.6647 | 0.8038 / 0.2032 | 0.8400 / 0.2029 |
+| `lens_v4_physics_core` (67) | 0.9726 / 0.6554 | 0.8064 / 0.2076 | 0.8337 / 0.2006 |
+| `lens_v3_v4_198` | 0.9854 / 0.7704 | 0.8015 / 0.1763 | 0.9012 / 0.3630 |
+
+v4 features raise `D1_TO_D2` retrieval substantially (seed-42 paired bootstrap
+vs `lens_115`: `lens_v4_physics_core` +0.0607 AUC / +0.0845 R@1%FPR;
+`lens_v3_v4_198` +0.0566 / +0.0665) and the v3+v4 union improves `MIXED`
+(+0.0048 / +0.0393). They do not replace v3 everywhere: v4-only sets lose
+`D2_TO_D1` ranking, while `lens_v3_v4_198` has the best `D2_TO_D1` AUC but a
+small R@1%FPR loss. The 14-set v4 group-only/leave-one-group-out ablation suite
+is reported in [`lens_physics_v4/REPORT.md`](lens_physics_v4/REPORT.md).
+
 ## RQ6 - Which data properties are associated with model failure?
 
 **Status: partial.**
@@ -207,14 +237,24 @@ gap, though several give small or model-specific gains.**
 | SVM baselines | No beat: linear `0.9323/0.5826/0.7636`, RBF (12k subsample) `0.9688/0.7139/0.8580`; both below HistGB reference (`0.9806/0.7446/0.8946`, seed 42) |
 | Domain-randomised feature training | Positive on randomised renderings (`+0.02..+0.05`), negative on clean transfer (`-0.003..-0.032`) |
 | Extended 120 invariant features | Neutral: `+0.0002/-0.0058/+0.0019` vs 115 |
+| Second-generation v4 physics features | **Positive for retrieval under shift:** `D1_TO_D2` AUC/R@1%FPR rises from `0.7420/0.1210` (`lens_115`) to `0.8064/0.2076` (`lens_v4_physics_core`) and `0.8015/0.1763` (`lens_v3_v4_198`); `MIXED` also improves (`0.9854/0.7704`, union) but v4-only sets lose `D2_TO_D1`; post-hoc/target-informed |
+| Calibration-free lens-model verifier | Mixed: standalone `verifier_13` matches `lens_115` under `D1_TO_D2` on AUC (`0.7402` vs `0.7420`) and improves R@1%FPR (`+0.0764` paired); weak in `MIXED`/`D2_TO_D1`; appended columns improve `MIXED`/`D2_TO_D1` AUC but slightly lower `D1_TO_D2` AUC; source-val fusion selects weight 1.0 (`MIXED`/`D1_TO_D2`) or 0.95 (`D2_TO_D1`, negligible gain) |
+| v4 feature ensemble + reliability-gated CNN fusion | Mixed: selected `val_optimized_all6` reaches `0.9858/0.8002/0.8993` AUC; reliability gate gives `0.9891` MIXED (R@1%FPR `0.8131`) but hurts under shift (`0.7746/0.7826` AUC); fixed-0.5 and agreement fusion reach `0.9922/0.9920` MIXED but remain below feature-only under shift; exploratory/post-hoc |
+| Masked-band v4 combined training (all 199,996 objects) | **Positive ranking gain:** native-NaN `combined_masked` vs median-imputed `complete_only` all-object AUC `+0.0032/+0.0178/+0.0082` (ALL_MIXED/ALL_D1_TO_D2/ALL_D2_TO_D1, seed-42 paired bootstrap); incomplete-object gains larger (`+0.0076/+0.0210/+0.0096`); caveat `ALL_D2_TO_D1` R@1%FPR `-0.0247` |
+| Masked-band SSL CNN pilot | Feasibility only (1 seed, 8,000-object subset, complete objects): pretrained − scratch AUC `+0.0104` MIXED, `-0.0163` D1_TO_D2, `+0.0831` D2_TO_D1; all test AUCs far below full-data baselines and near/below chance under shift |
 | Near-duplicate leakage sensitivity | Removing cross-split near-duplicate groups costs `0.0037/0.0021/0.0101` AUC (frozen full → cleaned `0.9769/0.7425/0.8845`); retrained cleaned `0.9773/0.7361/0.8893`; leakage is real but does not drive the conclusions |
 | Operational label-free top-1% mode (seed-42 models) | High purity (~1.0 for fusion) but only ~2% recall; no stable high-recall threshold cross-pipeline |
 
 The pattern is that **better features** help far more than **alignment or
 adaptation tricks** on this shift; none of the tested mitigations closes the
 gap, and several small gains are model-, seed-, or direction-specific.
+Second-generation v4 physics features strengthen this pattern for `D1_TO_D2`
+retrieval, while v4 reliability gating, the calibration-free verifier, and the
+small-scope masked SSL pilot do not close the shift gap (details above).
 Target-test-informed choices among these methods are disclosed in
-[`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md).
+[`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md); the v4
+feature design, verifier, ensemble candidates, and post-hoc evaluations are
+also disclosed there and in the v4 reports.
 
 ## RQ9 - How do classical ML and CNNs compare?
 
@@ -258,6 +298,14 @@ Target-test-informed choices among these methods are disclosed in
   finds only ≈2% of lenses; it has not been re-run for the 3-seed TTA/combined
   pipeline. See
   [`lens_physics_v3/operational/OPERATIONAL_REPORT.md`](lens_physics_v3/operational/OPERATIONAL_REPORT.md).
+- v4 follow-ups keep the same ordering: feature-only models remain stronger
+  than CNNs under shift. The source-validation-selected v4 feature ensemble
+  reaches `0.9858/0.8002/0.8993` AUC, whereas the three-seed TTA CNN alone is
+  `0.9909/0.6741/0.5671`; inverse-variance reliability-gated fusion reaches
+  `0.9891/0.7746/0.7826` (below fixed-0.5 and agreement fusion in `MIXED`, and
+  below the best feature-only model in both shift directions). The standalone
+  calibration-free verifier is competitive at low FPR in `D1_TO_D2` but much
+  weaker in `MIXED`/`D2_TO_D1`.
 
 ## RQ10 - How far can the findings generalise?
 
@@ -275,6 +323,12 @@ Target-test-informed choices among these methods are disclosed in
   observational validation.  The official challenge test set is not released,
   so external validation remains blocked
   ([`lens_physics_v3/EXTERNAL_VALIDATION.md`](lens_physics_v3/EXTERNAL_VALIDATION.md)).
+- v4/follow-up limits: all v4 features, verifier features, ensemble/fusion
+  candidates, and target-test comparisons are post-hoc/target-informed on the
+  frozen splits; the masked-band missingness pattern is `raw_v3`-specific and
+  its validation thresholds differ between variants; the SSL pilot uses one
+  seed, an 8,000-object subset, and complete objects only. These results do not
+  validate on a third pipeline, real observations, or the official test data.
 - The simulation family is intrinsically self-similar: same-ID simsets are
   independent, but a full scan finds near-duplicate images across unrelated
   IDs with no usable grouping threshold, so object-level splits cannot
@@ -293,25 +347,35 @@ Target-test-informed choices among these methods are disclosed in
 **Supported:** pipeline identity is highly predictable from images; domain
 shift severely degrades lens detection and is asymmetric; physics-informed
 normalised features transfer much better than absolute E1 features;
-shape/multi-peak information is both predictive and comparatively transferable;
-background/noise features hurt transfer; no tested mitigation closes the
-cross-pipeline gap, and several methods (naive calibration, AdaBN, CORAL,
-fixed-weight fusion, target moment matching on trees) are negative while a few
-give small or model-specific gains.
+second-generation v4 physics features further improve `D1_TO_D2` retrieval and
+a v3+v4 union improves `MIXED`; shape/multi-peak information is both predictive
+and comparatively transferable; background/noise features hurt transfer; no
+tested mitigation closes the cross-pipeline gap, and several methods (naive
+calibration, AdaBN, CORAL, fixed-weight fusion, target moment matching on
+trees, reliability-gated CNN fusion under shift, small-scope masked SSL under
+`D1_TO_D2`) are negative or direction-mixed while a few give small or
+model-specific gains; native-NaN masked-band v4 training improves all-object
+ranking over median imputation.
 
 **Not supported / open:** that any tested method closes the cross-pipeline gap;
-that the CNN attends to lens morphology rather than nuisance structure (raw_v3
-not tested); that the missing-band results apply to non-MCAR missingness; that
-the style decomposition or operational/fusion conclusions hold for the 3-seed
-CNN (not re-run); that the conclusions hold on a third simulator or real data.
+that the v4, verifier, ensemble, masked-band, or SSL follow-ups validate
+prospectively or on a third simulator/real data (all are post-hoc on two
+simulators); that the CNN attends to lens morphology rather than nuisance
+structure (raw_v3 not tested); that the missing-band results apply to
+non-MCAR missingness; that the style decomposition or operational/fusion
+conclusions hold for the 3-seed CNN (not re-run); that a small-scope SSL pilot
+establishes full-data masked pretraining value; that the conclusions hold on a
+third simulator or real data.
 
 ## Open questions for the next phase
 
 1. Which local feature interactions explain the remaining `D1_TO_D2` gap,
    given that single-property background/noise/brightness/PSF interventions,
    morphology interventions, and domain-randomised training do not close it?
-2. Would masked self-supervised pretraining or TENT/FDA-style adaptation
-   improve transfer without target labels?
+2. Would full-data masked self-supervised pretraining (including the 80,947
+   incomplete objects) or TENT/FDA-style adaptation improve transfer without
+   target labels? The one-seed 8,000-object complete-only pilot is only a
+   feasibility signal (mixed by direction and far below full baselines).
 3. Do the style decomposition, operational evaluation, and fusion conclusions
    survive re-running with the 3-seed plain/TTA CNN? (UNVERIFIED)
 4. Which source-only validation criterion best predicts unknown-pipeline

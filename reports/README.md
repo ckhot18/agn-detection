@@ -8,7 +8,7 @@ Scientific reports and machine-readable results for this project. Documents mark
 |---|---|
 | [`CHALLENGE_CONTEXT.md`](CHALLENGE_CONTEXT.md) | Official challenge description, data format, and open questions |
 | [`AUDIT_INCONSISTENCIES_2026-12-24.md`](AUDIT_INCONSISTENCIES_2026-12-24.md) | **Dated consistency audit** of claims against saved results (before doc edits) |
-| [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md) | **Dated disclosure** of target-test-informed choices and source-only rule for January |
+| [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md) | **Dated disclosure** of target-test-informed choices and frozen source-only rule for January |
 | [`JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md`](JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md) | **Frozen 2026-12-26** source-only January selection rule (config: `january_selection_freeze_2026-12-26.json`) |
 | [`DATA_TERMS_EMAIL_DRAFT.md`](DATA_TERMS_EMAIL_DRAFT.md) | **Draft, not sent.** Organizer email requesting explicit data terms and derived-artifact sharing permission |
 | [`DATA_TERMS_CORRESPONDENCE_LOG.md`](DATA_TERMS_CORRESPONDENCE_LOG.md) | Correspondence status log for data-terms request (no permission obtained yet) |
@@ -16,7 +16,7 @@ Scientific reports and machine-readable results for this project. Documents mark
 | [`physics_vs_fingerprint/`](physics_vs_fingerprint/) | **New.** Does the model recognise lensing or simulator style? Style-stratified and overlap-matched decomposition of HistGB and CNN predictions |
 | [`EVIDENCE_SYNTHESIS.md`](EVIDENCE_SYNTHESIS.md) | All evidence mapped to research questions RQ1-RQ10 (updated 2026-12-24) |
 | [`leakage_sensitivity_v3/`](leakage_sensitivity_v3/) | **New.** Near-duplicate grouped sensitivity: bounds the benchmark optimism |
-| [`RESEARCH_PLAN_JAN.md`](RESEARCH_PLAN_JAN.md) | Research plan until the January test set (status updated 2026-12-24) |
+| [`RESEARCH_PLAN_JAN.md`](RESEARCH_PLAN_JAN.md) | Research plan until the January test set (status updated 2026-12-26) |
 | [`PROJECT_HANDOFF.md`](PROJECT_HANDOFF.md) | Historical v1 handoff (4,000-object baseline; superseded) |
 | [`ELI5_EXPERIMENT_DECISIONS.md`](ELI5_EXPERIMENT_DECISIONS.md) | Plain-language v1 experiment decisions (historical) |
 | [`E1_E2_E3_AUDIT.md`](E1_E2_E3_AUDIT.md) | Audit of the v1 E1-E3 experiments (historical) |

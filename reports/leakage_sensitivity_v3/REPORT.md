@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-24
 **Script:** [`scripts/leakage_sensitivity_v3.py`](../../scripts/leakage_sensitivity_v3.py)
-**Tests:** [`tests/test_leakage_sensitivity_v3.py`](../tests/test_leakage_sensitivity_v3.py) (5 passed)
+**Tests:** [`tests/test_leakage_sensitivity_v3.py`](../../tests/test_leakage_sensitivity_v3.py) (5 passed)
 **Groups:** `reports/splits_v3/duplicate_groups.csv` (from the full near-duplicate scan)
 **Artifacts:** `leakage_sensitivity_summary.csv`, `leakage_sensitivity_paired_deltas.csv`, `leakage_sensitivity_results.json`
 

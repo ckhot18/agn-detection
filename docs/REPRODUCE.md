@@ -3,7 +3,7 @@
 This file contains the long command list moved out of the top-level
 [`README.md`](../README.md). All commands are PowerShell commands run from the
 repository root unless stated otherwise. They assume the challenge data are
-already available at `data/raw/all_data` (see [Data access](../README.md#data-access)
+already available at `data/raw/all_data` (see [Data access and terms](../README.md#data-access-and-terms)
 and [`reports/CHALLENGE_CONTEXT.md`](../reports/CHALLENGE_CONTEXT.md)).
 
 These commands regenerate report and experiment artifacts in place. Run them on

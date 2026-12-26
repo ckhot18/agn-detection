@@ -1,8 +1,8 @@
 # Candidate-Retrieval Audit and Failure Taxonomy (`raw_v3`)
 
 **Generated:** 2026-12-24 (script runtime 373.0s)
-**Script:** [`scripts/retrieval_failure_audit_v3.py`](../../../scripts/retrieval_failure_audit_v3.py)
-**Tests:** [`tests/test_retrieval_audit_v3.py`](../../../tests/test_retrieval_audit_v3.py)
+**Script:** [`scripts/retrieval_failure_audit_v3.py`](../../scripts/retrieval_failure_audit_v3.py)
+**Tests:** [`tests/test_retrieval_audit_v3.py`](../../tests/test_retrieval_audit_v3.py)
 **Inputs:** saved hold-out test predictions (already existing, nothing retrained) and `data/processed_v3/lens_features_v3.parquet`.
 
 **Scope caveat:** all feature models are seed-42 HistGradientBoosting models and the CNN member is the 3-seed dihedral-TTA ensemble (seeds 42/101/202), aligned on the identical frozen complete-object test splits. Bins are an exploratory, post-hoc description of saved errors; they are not a pre-registered analysis.

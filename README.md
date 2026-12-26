@@ -13,7 +13,7 @@ This repository studies binary lensed-AGN classification on five-band (`g r i z 
 - **Direction matters:** no single feature set is best in both transfer directions. Five-seed `lens_115` leads in `D2_TO_D1` (`0.8965`), while five-seed physics core leads in `D1_TO_D2` (`0.7620`).
 - **Fusion:** combining the small CNN with features helps in-distribution (`0.9918` `MIXED`) but does not beat the best feature-only model under either shift.
 - **Missing bands and v4:** masked-band training helps incomplete objects (`80,947` of `199,996`), and second-generation v4 features improve `D1_TO_D2` candidate retrieval; all v4/verifier/fusion/SSL follow-ups are post-hoc, target-test-informed **exploratory** evidence.
-- **What did not work:** no tested adaptation, augmentation, intervention, pretrained verifier, SSL pilot, or fusion rule closes the cross-pipeline gap.
+- **What did not work:** no tested adaptation, augmentation, intervention, verifier, SSL pilot, or fusion rule closes the cross-pipeline gap.
 
 ## Main result
 

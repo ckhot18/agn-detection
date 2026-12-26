@@ -472,8 +472,8 @@ def write_report(
     lines.append("# Candidate-Retrieval Audit and Failure Taxonomy (`raw_v3`)")
     lines.append("")
     lines.append(f"**Generated:** 2026-12-24 (script runtime {runtime_s:.1f}s)")
-    lines.append("**Script:** [`scripts/retrieval_failure_audit_v3.py`](../../../scripts/retrieval_failure_audit_v3.py)")
-    lines.append("**Tests:** [`tests/test_retrieval_audit_v3.py`](../../../tests/test_retrieval_audit_v3.py)")
+    lines.append("**Script:** [`scripts/retrieval_failure_audit_v3.py`](../../scripts/retrieval_failure_audit_v3.py)")
+    lines.append("**Tests:** [`tests/test_retrieval_audit_v3.py`](../../tests/test_retrieval_audit_v3.py)")
     lines.append("**Inputs:** saved hold-out test predictions (already existing, nothing retrained) and `data/processed_v3/lens_features_v3.parquet`.")
     lines.append("")
     lines.append(

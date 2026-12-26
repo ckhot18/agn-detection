@@ -26,7 +26,7 @@ uncalibrated, so all brightness/colour statements are relative.
 | Interventions and mitigations (2026-12-23/24) | `lens_physics_v3/{psf_matching,morphology_interventions,target_normalization,shift_aware_fusion,extended_features,cnn_tta,svm,domain_randomized_features,combined_pipeline}/` |
 | Near-duplicate leakage sensitivity | [`leakage_sensitivity_v3/REPORT.md`](leakage_sensitivity_v3/REPORT.md) |
 | Earlier `raw_v2` phases (CORAL, DANN, interventions, ablations) | [`archive/reports/`](../archive/reports/) (`*_v2/*_REPORT.md`, archived) |
-| Post-hoc choices and January selection rule | [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md) |
+| Post-hoc choices and January selection rule | [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md), [`JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md`](JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md) |
 
 All v4 feature, ensemble/fusion, verifier, masked-band, and SSL results use the
 frozen `raw_v3` splits and are post-hoc/target-informed where noted below; they
@@ -261,7 +261,10 @@ small-scope masked SSL pilot do not close the shift gap (details above).
 Target-test-informed choices among these methods are disclosed in
 [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md); the v4
 feature design, verifier, ensemble candidates, and post-hoc evaluations are
-also disclosed there and in the v4 reports.
+also disclosed there and in the v4 reports. The source-only rule for the
+January test set was frozen on 2026-12-26 in
+[`JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md`](JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md)
+(config `january_selection_freeze_2026-12-26.json`).
 
 ## RQ9 - How do classical ML and CNNs compare?
 
@@ -326,6 +329,11 @@ also disclosed there and in the v4 reports.
   Fixed-weight fusion, shift-aware fusion, operational evaluation, style
   decomposition, and the feature member of the combined pipeline use seed-42
   predictions; multi-seed re-runs of those analyses remain open/UNVERIFIED.
+- The CNN architecture scope is narrow: only the small five-band `CNN-4` was
+  tested here. ResNet-style or larger networks, ImageNet/astronomy pretrained
+  CNNs, and Fourier domain adaptation were not evaluated, so the comparison
+  supports "features transfer better than this small CNN", not claims about
+  modern CNNs generally.
 - Only two simulated pipelines exist here; no third pipeline, and no real
   observational validation.  The official challenge test set is not released,
   so external validation remains blocked
@@ -387,8 +395,10 @@ third simulator or real data.
    survive re-running with the 3-seed plain/TTA CNN? (UNVERIFIED)
 4. Which source-only validation criterion best predicts unknown-pipeline
    transfer? The minimax source-validation rule proposed in
-   [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md) still needs
-   prospective validation without target-test peeking.
+   [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md) and
+   frozen on 2026-12-26 in
+   [`JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md`](JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md)
+   still needs prospective validation without target-test peeking.
 5. Once the official validation/test metric, schema, prevalence, and pipeline
    mix are released, does the frozen source-only rule outperform the current
    direction-dependent defaults?

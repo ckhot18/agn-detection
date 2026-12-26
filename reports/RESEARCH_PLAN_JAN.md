@@ -1,6 +1,6 @@
 # Research Plan Until the January Test Set
 
-**Date:** 2026-12-23 (status updated 2026-12-24)
+**Date:** 2026-12-23 (status updated 2026-12-26)
 **Objectives:** (1) find lenses - binary yes/no per image; (2) produce genuinely
 publishable research together with the challenge team.
 **Constraints:** test set arrives in January; official metric and validation
@@ -57,7 +57,7 @@ the README and the evidence synthesis.
 | 6 | Doubles/quads sub-classifier | New capability, but **blocked**: subtype labels are not in our files; request the label tables from the organisers | blocked |
 | 7 | Larger/new CNN architecture | Diminishing returns vs the domain gap | high |
 
-**Status (2026-12-24):** dihedral TTA done for all three CNN seeds (per-seed gains for MIXED/D1_TO_D2, mixed D2_TO_D1; 3-seed TTA ensemble `0.9907/0.6844/0.5691`); multi-seed retraining done for three seeds (CNN `0.9879 ± 0.0013` MIXED, `0.6659 ± 0.0440` D1_TO_D2, `0.5661 ± 0.0264` D2_TO_D1; the single seed was optimistic under shift). Target normalisation done: moment matching is positive in both directions **for LogReg only** (`+0.0092` / `+0.0196`), aggressive target re-scaling is harmful, and prediction-time moment matching hurts HistGB (`-0.116` / `-0.140`) because it moves objects across learned bin thresholds (trees are invariant to monotone transforms during training, not at prediction time). Shift-aware fusion done (seed-42 CNN): agreement weighting improves the worst direction over fixed 0.5 (`0.8049 -> 0.8142`) but not feature-only (`0.8946`). Combined pipeline (3-seed TTA CNN + feature model, with/without moment matching and fixed/agreement fusion) done: best MIXED `0.9918`, no shift gain (fixed 0.5 plain `0.7438/0.7949`; agreement plain `0.7347/0.8085` vs plain feature `0.7446/0.8946`). Post-hoc choices and the proposed source-only January rule are in `reports/MODEL_SELECTION_2026-12-24.md`.
+**Status (2026-12-24):** dihedral TTA done for all three CNN seeds (per-seed gains for MIXED/D1_TO_D2, mixed D2_TO_D1; 3-seed TTA ensemble `0.9907/0.6844/0.5691`); multi-seed retraining done for three seeds (CNN `0.9879 ± 0.0013` MIXED, `0.6659 ± 0.0440` D1_TO_D2, `0.5661 ± 0.0264` D2_TO_D1; the single seed was optimistic under shift). Target normalisation done: moment matching is positive in both directions **for LogReg only** (`+0.0092` / `+0.0196`), aggressive target re-scaling is harmful, and prediction-time moment matching hurts HistGB (`-0.116` / `-0.140`) because it moves objects across learned bin thresholds (trees are invariant to monotone transforms during training, not at prediction time). Shift-aware fusion done (seed-42 CNN): agreement weighting improves the worst direction over fixed 0.5 (`0.8049 -> 0.8142`) but not feature-only (`0.8946`). Combined pipeline (3-seed TTA CNN + feature model, with/without moment matching and fixed/agreement fusion) done: best MIXED `0.9918`, no shift gain (fixed 0.5 plain `0.7438/0.7949`; agreement plain `0.7347/0.8085` vs plain feature `0.7446/0.8946`). Post-hoc choices and the frozen source-only January rule (2026-12-26) are in `reports/MODEL_SELECTION_2026-12-24.md` and `reports/JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md`.
 
 ### 1.3 Robustness
 - Matched-PSF intervention (estimate the effective PSF from point-like peaks,
@@ -112,7 +112,9 @@ SLSim to SIMCT, and what does not."**
 - Priority 0 resolved; multi-seed CNN, matched-PSF, and morphology interventions
   completed.
 - A final practical recommendation validated without target-test peeking
-  (proposed source-only rule in `reports/MODEL_SELECTION_2026-12-24.md`).
+  (frozen 2026-12-26 source-only rule in
+  `reports/JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md`, config
+  `reports/january_selection_freeze_2026-12-26.json`).
 - Re-runs of seed-42-only analyses (fixed/shift-aware fusion, style
   decomposition, operational evaluation, combined feature member) with the
   3-seed CNN, or explicit seed-scope limitations kept.

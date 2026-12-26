@@ -42,7 +42,23 @@ archive/experiments/**/*.pkl
 archive/experiments/**/*.h5
 archive/experiments/**/*.hdf5
 reports/**/*.parquet
+reports/**/*.pt
+reports/**/*.pth
+reports/**/*.npy
+reports/**/*.npz
+reports/**/*.joblib
+reports/**/*.pkl
+reports/**/*.h5
+reports/**/*.hdf5
 archive/reports/**/*.parquet
+archive/reports/**/*.pt
+archive/reports/**/*.pth
+archive/reports/**/*.npy
+archive/reports/**/*.npz
+archive/reports/**/*.joblib
+archive/reports/**/*.pkl
+archive/reports/**/*.h5
+archive/reports/**/*.hdf5
 
 # Large regenerable intermediate tables (run the producing script to rebuild).
 reports/splits_v3/near_duplicate_pairs.csv

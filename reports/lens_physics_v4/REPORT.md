@@ -2,7 +2,7 @@
 
 **Generated:** 2026-12-26 (script provenance commit `7dec80b7791a6c242f9f10484a86f1a62eacebc5`)
 
-**Scope:** five HistGB seeds (42, 101, 202, 303, 404), frozen `raw_v3` splits, complete five-band objects. Metrics are held-out test metrics; uncertainty across seeds is mean ± sample SD. Seed-42 paired bootstrap deltas use stratified resampling (`n_boot=1000`, seed 42, strata `pipeline_code_class_code`).
+**Scope:** five HistGB seeds (42, 101, 202, 303, 404), frozen `raw_v3` splits, complete five-band objects. Metrics are held-out test metrics; uncertainty across seeds is mean ± sample SD, which measures training-seed variability only, not uncertainty on new data or test objects. Seed-42 paired bootstrap deltas use stratified resampling (`n_boot=1000`, seed 42, strata `pipeline_code_class_code`).
 Ablation fits were run with `--n-boot 0`; Section 3 reuses the saved `n_boot=1000` seed-42 bootstrap table from the main run.
 
 ## 1. Main retrieval summary

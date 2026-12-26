@@ -1,9 +1,11 @@
-"""Fetch, safely extract, and verify a prediction release archive.
+"""Fetch, safely extract, and verify prediction release archive shard(s).
 
 Examples:
-    python scripts/fetch_prediction_release.py --archive release/prediction_artifacts.zip
     python scripts/fetch_prediction_release.py \\
-        --archive-url https://github.com/ckhot18/agn-detection/releases/download/data-artifacts-2026-12-26/prediction_artifacts.zip \\
+        --archive release/prediction_artifacts_part01.zip release/prediction_artifacts_part02.zip \\
+        --manifest release/prediction_artifacts_manifest.csv
+    python scripts/fetch_prediction_release.py \\
+        --archive-url https://github.com/ckhot18/agn-detection/releases/download/data-artifacts-2026-12-26/prediction_artifacts_part01.zip https://github.com/ckhot18/agn-detection/releases/download/data-artifacts-2026-12-26/prediction_artifacts_part02.zip \\
         --manifest-url https://github.com/ckhot18/agn-detection/releases/download/data-artifacts-2026-12-26/prediction_artifacts_manifest.csv
 """
 
@@ -14,12 +16,12 @@ import csv
 import shutil
 import sys
 from pathlib import Path, PurePosixPath
+import urllib.parse
 import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TAG = "data-artifacts-2026-12-26"
-DEFAULT_ASSET = "prediction_artifacts.zip"
 DEFAULT_MANIFEST = "prediction_artifacts_manifest.csv"
 RELEASE_BASE_URL = f"https://github.com/ckhot18/agn-detection/releases/download/{DEFAULT_TAG}/"
 
@@ -102,11 +104,28 @@ def download_file(url: str, destination: Path) -> Path:
     return destination
 
 
+def _download_name(url: str, index: int) -> str:
+    """Choose a safe local filename for a release asset URL."""
+    parsed_name = Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).name
+    if parsed_name and parsed_name not in (".", ".."):
+        return parsed_name
+    return f"prediction_artifacts_part{index:02d}.zip"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--archive", type=Path, help="Local prediction_artifacts.zip")
-    source.add_argument("--archive-url", help="Release asset URL to download")
+    source.add_argument(
+        "--archive",
+        type=Path,
+        nargs="+",
+        help="Local prediction_artifacts*.zip shard(s)",
+    )
+    source.add_argument(
+        "--archive-url",
+        nargs="+",
+        help="Release asset archive shard URL(s) to download",
+    )
     parser.add_argument("--manifest", type=Path, default=None, help="Local manifest CSV")
     parser.add_argument("--manifest-url", default=None, help="Manifest URL to download")
     parser.add_argument("--dest", type=Path, default=ROOT, help="Repository root to restore into")
@@ -117,10 +136,12 @@ def main(argv: list[str] | None = None) -> int:
     download_dir.mkdir(parents=True, exist_ok=True)
 
     if args.archive is not None:
-        archive_path = args.archive
+        archive_paths = list(args.archive)
     else:
-        archive_url = args.archive_url
-        archive_path = download_file(archive_url, download_dir / DEFAULT_ASSET)
+        archive_paths = [
+            download_file(url, download_dir / _download_name(url, index))
+            for index, url in enumerate(args.archive_url, start=1)
+        ]
 
     if args.manifest is not None:
         manifest_path = args.manifest
@@ -128,14 +149,18 @@ def main(argv: list[str] | None = None) -> int:
         manifest_url = args.manifest_url or f"{RELEASE_BASE_URL}{DEFAULT_MANIFEST}"
         manifest_path = download_file(manifest_url, download_dir / DEFAULT_MANIFEST)
 
-    extract_archive(archive_path, args.dest)
+    for archive_path in archive_paths:
+        extract_archive(archive_path, args.dest)
     count, errors = verify_manifest(manifest_path, args.dest)
     if errors:
         for error in errors:
             print(error, file=sys.stderr)
         print(f"Verification failed: {len(errors)} error(s) across {count} manifest entries.", file=sys.stderr)
         return 1
-    print(f"Restored and verified {count} heavy artifact(s) under {args.dest}")
+    print(
+        f"Restored and verified {count} heavy artifact(s) from "
+        f"{len(archive_paths)} archive(s) under {args.dest}"
+    )
     return 0
 
 

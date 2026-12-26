@@ -1,7 +1,7 @@
 # Feature Evidence: Which `lens_115` Signals Transfer?
 
 **Date:** 2026-12-23
-**Script:** [`scripts/feature_evidence_v3.py`](../../scripts/feature_evidence_v3.py)
+**Script:** [`scripts/feature_evidence_v3.py`](../../../scripts/feature_evidence_v3.py)
 **Data:** `feature_evidence/feature_evidence.csv`, `importance_seed_stability.json`,
 `class_conditional_ecdfs.png`
 **Protocol:** `splits_v3.json`, complete five-band objects; values are

@@ -183,6 +183,15 @@ any use of validation labels must be reported.
   `-0.0214..-0.0106`), and `+0.0831` D2_TO_D1 (CI `+0.0791..+0.0871`); both
   arms remained near/below chance under shift, so this is not evidence for a
   full-data or default-pipeline SSL model.
+- **v4 feature-group ablations (`reports/lens_physics_v4/REPORT.md` section 4).**
+  The seven v4 feature groups and the group-only/leave-one-group-out sets are
+  defined in the v4 schema, but the full ablation suite and its interpretation
+  are post-hoc/target-informed diagnostics on the frozen splits (five-seed
+  means, no paired ablation error bars). They show complementary group effects
+  (arc strongest in `MIXED`, pairs-only retrieval-efficient under `D1_TO_D2`,
+  scale/texture important under transfer, arc's `D2_TO_D1` AUC vs R@1%FPR
+  trade-off); no ablation set is promoted to a January default, and
+  `v4_minus_detection` duplicates the already-evaluated `lens_v4_physics_core`.
 - **No new target-side adaptation.** v4 ensembles and verifier fusion operate
   on source-fit models/predictions with label-free rank operations; no target
   moment matching, AdaBN, CORAL/DANN, or target-label fitting is used.

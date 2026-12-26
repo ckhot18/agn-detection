@@ -1,11 +1,11 @@
 {
-  "recorded_at_utc": "2026-12-24T16:12:19.671524+00:00",
-  "git_commit": "ac644f42e0829e4c96a9d2288dec36e7fd28ed7a",
+  "recorded_at_utc": "2026-12-26T13:15:40.378250+00:00",
+  "git_commit": "7dec80b7791a6c242f9f10484a86f1a62eacebc5",
   "git_dirty": true,
   "dirty_warning": "Git working tree is dirty; results may not be reproducible from commit alone.",
   "script": {
     "path": "D:\\Research\\agn-detection\\scripts\\train_lens_v4_features.py",
-    "sha256": "3ad7f8c3ea70beac86763af4d521fac84cb62903326f970caa2b56d6b2abb9a9"
+    "sha256": "09162a50d296ed95fbe6ebedb4e5d428ae56c209d1a841294364fb7fd217ee9a"
   },
   "source_sha256": {},
   "data_sha256": {
@@ -15,7 +15,7 @@
     "data\\interim_v3\\splits_v3.json": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c"
   },
   "config": {
-    "suite": "main",
+    "suite": "ablation",
     "seeds": [
       42,
       101,
@@ -29,7 +29,7 @@
       "D2_TO_D1"
     ],
     "model": "hist_gb",
-    "n_boot": 1000,
+    "n_boot": 0,
     "bootstrap_seed": 42,
     "feature_sets": {
       "e1_56": 56,
@@ -79,9 +79,10 @@
     "torch": "2.14.1+cu130",
     "h5py": "3.16.0"
   },
-  "generated_at": "2026-12-24T16:12:20.409819+00:00",
-  "runtime_seconds": 2044.89,
+  "generated_at": "2026-12-26T13:15:40.976379+00:00",
+  "runtime_seconds": 10.85,
   "n_main_runs": 90,
-  "n_ablation_runs": 0,
-  "n_bootstrap_rows": 36
+  "n_ablation_runs": 210,
+  "n_bootstrap_rows": 36,
+  "bootstrap_reused_from_saved": true
 }

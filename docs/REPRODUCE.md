@@ -127,7 +127,12 @@ python scripts/train_lens_v4_features.py --suite ablation --n-boot 0
 
 Predictions are saved under `experiments/lens_v4/{setting}/{feature_set}/seed_{seed}/`
 and summaries, ablations, plots, provenance, and `REPORT.md` under
-`reports/lens_physics_v4/`. v4 features use raw calibrated pixel flux for
+`reports/lens_physics_v4/`. After the main and ablation runs exist, adding
+`--skip-existing --n-boot 0` to the ablation command regenerates
+`summary_ablation.csv`, `ablation_heatmap.png`, `REPORT.md`, and provenance
+without refitting, reusing the saved 36-row `n_boot=1000` main bootstrap table
+(`bootstrap_reused_from_saved=true` in `v4_results.json`). v4 features use
+raw calibrated pixel flux for
 cross-band SED ratios and are not invariant to per-band scaling; shape,
 arc, azimuthal, and scale-texture features are affine-calibration invariant.
 v4 feature design was informed by the v3 retrieval audit, so these results are

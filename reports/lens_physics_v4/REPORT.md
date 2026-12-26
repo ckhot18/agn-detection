@@ -1,8 +1,9 @@
 # Second-Generation Physics-Informed Features (v4)
 
-**Generated:** 2026-12-24 (script provenance commit `ac644f42e0829e4c96a9d2288dec36e7fd28ed7a`)
+**Generated:** 2026-12-26 (script provenance commit `7dec80b7791a6c242f9f10484a86f1a62eacebc5`)
 
 **Scope:** five HistGB seeds (42, 101, 202, 303, 404), frozen `raw_v3` splits, complete five-band objects. Metrics are held-out test metrics; uncertainty across seeds is mean ± sample SD. Seed-42 paired bootstrap deltas use stratified resampling (`n_boot=1000`, seed 42, strata `pipeline_code_class_code`).
+Ablation fits were run with `--n-boot 0`; Section 3 reuses the saved `n_boot=1000` seed-42 bootstrap table from the main run.
 
 ## 1. Main retrieval summary
 
@@ -129,7 +130,79 @@
 
 ## 4. Feature-group ablations (5-seed mean)
 
-Ablations not run yet.
+### 4a. Delta vs full `lens_v4_83` (candidate - full)
+
+`v4_minus_*` removes one v4 group; `v4_only_*` keeps only that group. `v4_minus_detection` is the 67-feature `lens_v4_physics_core` main set. Values are differences of five-seed means; no paired error bars are attached to this diagnostic table.
+
+| Feature set | n | MIXED ΔAUC / ΔR@1%FPR | D1_TO_D2 ΔAUC / ΔR@1%FPR | D2_TO_D1 ΔAUC / ΔR@1%FPR |
+|---|---|---|---|---|
+| v4_only_detection | 16 | -0.1399 / -0.4132 | -0.1344 / -0.0666 | -0.1353 / -0.1108 |
+| v4_only_pairs | 21 | -0.1937 / -0.3313 | -0.0625 / -0.0075 | -0.1805 / -0.0633 |
+| v4_only_geometry | 10 | -0.1709 / -0.4366 | -0.1057 / -0.0174 | -0.1837 / -0.1343 |
+| v4_only_arc | 13 | -0.0346 / -0.1966 | -0.1057 / -0.0822 | -0.1096 / -0.0514 |
+| v4_only_azimuthal | 12 | -0.1392 / -0.4504 | -0.2300 / -0.1577 | -0.2048 / -0.1539 |
+| v4_only_map_coherence | 3 | -0.1745 / -0.4829 | -0.2726 / -0.1910 | -0.1387 / -0.1374 |
+| v4_only_scale_texture | 8 | -0.0917 / -0.3700 | -0.1537 / -0.0818 | -0.0024 / -0.0183 |
+| v4_minus_detection | 67 | -0.0016 / -0.0093 | +0.0026 / +0.0044 | -0.0064 / -0.0023 |
+| v4_minus_pairs | 62 | -0.0023 / -0.0349 | -0.0139 / -0.0153 | -0.0120 / -0.0203 |
+| v4_minus_geometry | 73 | -0.0006 / -0.0064 | +0.0078 / +0.0012 | +0.0003 / +0.0067 |
+| v4_minus_arc | 70 | -0.0069 / -0.0611 | +0.0016 / -0.0007 | +0.0239 / -0.0283 |
+| v4_minus_azimuthal | 71 | -0.0046 / -0.0339 | -0.0301 / -0.0028 | -0.0165 / -0.0042 |
+| v4_minus_map_coherence | 80 | -0.0018 / -0.0243 | +0.0080 / -0.0079 | -0.0068 / +0.0114 |
+| v4_minus_scale_texture | 75 | -0.0025 / -0.0178 | -0.0314 / -0.0115 | -0.0185 / -0.0398 |
+
+### 4b. Full ablation metrics
+
+| Feature set | Setting | n | ROC-AUC | R@1%FPR | P@top1% |
+|---|---|---|---|---|---|
+| v4_only_detection | MIXED | 16 | 0.8343 | 0.2515 | 1.0000 |
+| v4_only_pairs | MIXED | 21 | 0.7804 | 0.3334 | 1.0000 |
+| v4_only_geometry | MIXED | 10 | 0.8033 | 0.2281 | 1.0000 |
+| v4_only_arc | MIXED | 13 | 0.9395 | 0.4681 | 1.0000 |
+| v4_only_azimuthal | MIXED | 12 | 0.8350 | 0.2143 | 1.0000 |
+| v4_only_map_coherence | MIXED | 3 | 0.7996 | 0.1818 | 1.0000 |
+| v4_only_scale_texture | MIXED | 8 | 0.8825 | 0.2946 | 1.0000 |
+| v4_minus_detection | MIXED | 67 | 0.9726 | 0.6554 | 1.0000 |
+| v4_minus_pairs | MIXED | 62 | 0.9718 | 0.6298 | 1.0000 |
+| v4_minus_geometry | MIXED | 73 | 0.9736 | 0.6583 | 1.0000 |
+| v4_minus_arc | MIXED | 70 | 0.9672 | 0.6036 | 1.0000 |
+| v4_minus_azimuthal | MIXED | 71 | 0.9696 | 0.6308 | 1.0000 |
+| v4_minus_map_coherence | MIXED | 80 | 0.9723 | 0.6404 | 1.0000 |
+| v4_minus_scale_texture | MIXED | 75 | 0.9716 | 0.6469 | 1.0000 |
+| v4_only_detection | D1_TO_D2 | 16 | 0.6694 | 0.1366 | 0.9955 |
+| v4_only_pairs | D1_TO_D2 | 21 | 0.7413 | 0.1957 | 1.0000 |
+| v4_only_geometry | D1_TO_D2 | 10 | 0.6981 | 0.1858 | 1.0000 |
+| v4_only_arc | D1_TO_D2 | 13 | 0.6981 | 0.1210 | 0.9843 |
+| v4_only_azimuthal | D1_TO_D2 | 12 | 0.5738 | 0.0455 | 0.9438 |
+| v4_only_map_coherence | D1_TO_D2 | 3 | 0.5312 | 0.0122 | 0.5685 |
+| v4_only_scale_texture | D1_TO_D2 | 8 | 0.6501 | 0.1214 | 0.9910 |
+| v4_minus_detection | D1_TO_D2 | 67 | 0.8064 | 0.2076 | 1.0000 |
+| v4_minus_pairs | D1_TO_D2 | 62 | 0.7899 | 0.1879 | 1.0000 |
+| v4_minus_geometry | D1_TO_D2 | 73 | 0.8116 | 0.2044 | 1.0000 |
+| v4_minus_arc | D1_TO_D2 | 70 | 0.8054 | 0.2025 | 0.9978 |
+| v4_minus_azimuthal | D1_TO_D2 | 71 | 0.7737 | 0.2004 | 0.9978 |
+| v4_minus_map_coherence | D1_TO_D2 | 80 | 0.8118 | 0.1953 | 1.0000 |
+| v4_minus_scale_texture | D1_TO_D2 | 75 | 0.7724 | 0.1917 | 1.0000 |
+| v4_only_detection | D2_TO_D1 | 16 | 0.7048 | 0.0921 | 1.0000 |
+| v4_only_pairs | D2_TO_D1 | 21 | 0.6596 | 0.1396 | 1.0000 |
+| v4_only_geometry | D2_TO_D1 | 10 | 0.6563 | 0.0686 | 1.0000 |
+| v4_only_arc | D2_TO_D1 | 13 | 0.7304 | 0.1515 | 1.0000 |
+| v4_only_azimuthal | D2_TO_D1 | 12 | 0.6352 | 0.0490 | 0.9800 |
+| v4_only_map_coherence | D2_TO_D1 | 3 | 0.7014 | 0.0655 | 0.9467 |
+| v4_only_scale_texture | D2_TO_D1 | 8 | 0.8377 | 0.1846 | 0.9933 |
+| v4_minus_detection | D2_TO_D1 | 67 | 0.8337 | 0.2006 | 1.0000 |
+| v4_minus_pairs | D2_TO_D1 | 62 | 0.8281 | 0.1826 | 1.0000 |
+| v4_minus_geometry | D2_TO_D1 | 73 | 0.8403 | 0.2096 | 1.0000 |
+| v4_minus_arc | D2_TO_D1 | 70 | 0.8640 | 0.1746 | 1.0000 |
+| v4_minus_azimuthal | D2_TO_D1 | 71 | 0.8236 | 0.1987 | 1.0000 |
+| v4_minus_map_coherence | D2_TO_D1 | 80 | 0.8332 | 0.2143 | 1.0000 |
+| v4_minus_scale_texture | D2_TO_D1 | 75 | 0.8216 | 0.1631 | 1.0000 |
+
+### 4c. Automatic readout
+
+- MIXED: full `lens_v4_83` AUC 0.9741 / R@1%FPR 0.6647; largest leave-one-out AUC drop `v4_minus_arc` (-0.0069); largest leave-one-out AUC change `v4_minus_geometry` (-0.0006); best group-only AUC `v4_only_arc` (0.9395); best group-only R@1%FPR `v4_only_arc` (0.4681).
+- D1_TO_D2: full `lens_v4_83` AUC 0.8038 / R@1%FPR 0.2032; largest leave-one-out AUC drop `v4_minus_scale_texture` (-0.0314); largest leave-one-out AUC change `v4_minus_map_coherence` (+0.0080); best group-only AUC `v4_only_pairs` (0.7413); best group-only R@1%FPR `v4_only_pairs` (0.1957).
+- D2_TO_D1: full `lens_v4_83` AUC 0.8400 / R@1%FPR 0.2029; largest leave-one-out AUC drop `v4_minus_scale_texture` (-0.0185); largest leave-one-out AUC change `v4_minus_arc` (+0.0239); best group-only AUC `v4_only_scale_texture` (0.8377); best group-only R@1%FPR `v4_only_scale_texture` (0.1846).
 
 ## 5. Caveats
 

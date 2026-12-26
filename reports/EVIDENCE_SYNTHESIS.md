@@ -158,7 +158,14 @@ vs `lens_115`: `lens_v4_physics_core` +0.0607 AUC / +0.0845 R@1%FPR;
 (+0.0048 / +0.0393). They do not replace v3 everywhere: v4-only sets lose
 `D2_TO_D1` ranking, while `lens_v3_v4_198` has the best `D2_TO_D1` AUC but a
 small R@1%FPR loss. The 14-set v4 group-only/leave-one-group-out ablation suite
-is reported in [`lens_physics_v4/REPORT.md`](lens_physics_v4/REPORT.md).
+(five-seed means; no paired ablation error bars) shows complementary group
+effects: every leave-one-out lowers `MIXED` AUC (arc most, `-0.0069`);
+`D1_TO_D2` depends most on scale/texture (`-0.0314` removed) and azimuthal
+(`-0.0301`), while pairs-only reaches `0.1957` R@1%FPR with only 21 features
+against the full set's `0.2032`; under `D2_TO_D1`, removing arc raises AUC
+(`+0.0239`) but lowers R@1%FPR (`-0.0283`), and scale/texture-only nearly
+matches the full AUC. No group-only set replaces the full set. Details in
+[`lens_physics_v4/REPORT.md`](lens_physics_v4/REPORT.md).
 
 ## RQ6 - Which data properties are associated with model failure?
 

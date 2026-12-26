@@ -421,6 +421,14 @@ def write_report(
         "bootstrap deltas use stratified resampling (`n_boot=1000`, seed 42, "
         "strata `pipeline_code_class_code`)."
     )
+    if (
+        provenance.get("config", {}).get("n_boot") == 0
+        and provenance.get("bootstrap_reused_from_saved")
+    ):
+        lines.append(
+            "Ablation fits were run with `--n-boot 0`; Section 3 reuses the "
+            "saved `n_boot=1000` seed-42 bootstrap table from the main run."
+        )
     lines.append("")
     lines.append("## 1. Main retrieval summary")
     lines.append("")
@@ -494,16 +502,99 @@ def write_report(
     if summary_ablation.empty:
         lines.append("Ablations not run yet.")
     else:
+        ref_sub = summary_main[summary_main["feature_set"] == "lens_v4_83"]
+        ref_by_setting = {
+            row["setting"]: row for _, row in ref_sub.iterrows()
+        }
+        lines.append("### 4a. Delta vs full `lens_v4_83` (candidate - full)")
+        lines.append("")
         lines.append(
-            "| Feature set | Setting | ROC-AUC | R@1%FPR | P@top1% |"
+            "`v4_minus_*` removes one v4 group; `v4_only_*` keeps only that "
+            "group. `v4_minus_detection` is the 67-feature "
+            "`lens_v4_physics_core` main set. Values are differences of "
+            "five-seed means; no paired error bars are attached to this "
+            "diagnostic table."
         )
-        lines.append("|---|---|---|---|---|")
-        for _, r in summary_ablation.iterrows():
+        lines.append("")
+        lines.append(
+            "| Feature set | n | "
+            + " | ".join(f"{s} ΔAUC / ΔR@1%FPR" for s in SETTINGS)
+            + " |"
+        )
+        lines.append("|---|---|" + "---|" * len(SETTINGS))
+        for fset in ABLATION_FEATURE_SETS:
+            sub = summary_ablation[summary_ablation["feature_set"] == fset]
+            if sub.empty:
+                continue
+            cells = []
+            for setting in SETTINGS:
+                sr = sub[sub["setting"] == setting]
+                ref = ref_by_setting.get(setting)
+                if sr.empty or ref is None:
+                    cells.append("NA / NA")
+                else:
+                    r = sr.iloc[0]
+                    cells.append(
+                        f"{r['test_roc_auc_mean'] - ref['test_roc_auc_mean']:+.4f} / "
+                        f"{r['test_recall_at_fpr_1pct_mean'] - ref['test_recall_at_fpr_1pct_mean']:+.4f}"
+                    )
             lines.append(
-                f"| {r['feature_set']} | {r['setting']} | "
-                f"{_fmt(r['test_roc_auc_mean'])} | "
-                f"{_fmt(r['test_recall_at_fpr_1pct_mean'])} | "
-                f"{_fmt(r['test_precision_at_top_1pct_mean'])} |"
+                f"| {fset} | {int(sub.iloc[0]['n_features'])} | "
+                + " | ".join(cells)
+                + " |"
+            )
+        lines.append("")
+        lines.append("### 4b. Full ablation metrics")
+        lines.append("")
+        lines.append(
+            "| Feature set | Setting | n | ROC-AUC | R@1%FPR | P@top1% |"
+        )
+        lines.append("|---|---|---|---|---|---|")
+        for setting in SETTINGS:
+            for fset in ABLATION_FEATURE_SETS:
+                sub = summary_ablation[
+                    (summary_ablation["setting"] == setting)
+                    & (summary_ablation["feature_set"] == fset)
+                ]
+                if sub.empty:
+                    continue
+                r = sub.iloc[0]
+                lines.append(
+                    f"| {r['feature_set']} | {r['setting']} | "
+                    f"{int(r['n_features'])} | "
+                    f"{_fmt(r['test_roc_auc_mean'])} | "
+                    f"{_fmt(r['test_recall_at_fpr_1pct_mean'])} | "
+                    f"{_fmt(r['test_precision_at_top_1pct_mean'])} |"
+                )
+        lines.append("")
+        lines.append("### 4c. Automatic readout")
+        lines.append("")
+        for setting in SETTINGS:
+            ref = ref_by_setting.get(setting)
+            if ref is None:
+                continue
+            sub = summary_ablation[summary_ablation["setting"] == setting].copy()
+            loo = sub[sub["feature_set"].str.startswith("v4_minus_")].copy()
+            only = sub[sub["feature_set"].str.startswith("v4_only_")].copy()
+            if loo.empty or only.empty:
+                continue
+            loo["d_auc"] = loo["test_roc_auc_mean"] - ref["test_roc_auc_mean"]
+            max_drop = loo.loc[loo["d_auc"].idxmin()]
+            max_change = loo.loc[loo["d_auc"].idxmax()]
+            best_only_auc = only.loc[only["test_roc_auc_mean"].idxmax()]
+            best_only_r1 = only.loc[only["test_recall_at_fpr_1pct_mean"].idxmax()]
+            lines.append(
+                f"- {setting}: full `lens_v4_83` AUC "
+                f"{_fmt(ref['test_roc_auc_mean'])} / R@1%FPR "
+                f"{_fmt(ref['test_recall_at_fpr_1pct_mean'])}; largest "
+                f"leave-one-out AUC drop `{max_drop['feature_set']}` "
+                f"({max_drop['d_auc']:+.4f}); largest leave-one-out AUC "
+                f"change `{max_change['feature_set']}` "
+                f"({max_change['d_auc']:+.4f}); best group-only AUC "
+                f"`{best_only_auc['feature_set']}` "
+                f"({_fmt(best_only_auc['test_roc_auc_mean'])}); best "
+                f"group-only R@1%FPR `{best_only_r1['feature_set']}` "
+                f"({_fmt(best_only_r1['test_recall_at_fpr_1pct_mean'])})."
             )
     lines.append("")
     lines.append("## 5. Caveats")
@@ -706,6 +797,7 @@ def main() -> None:
     )
 
     bootstrap_path = args.report_dir / "bootstrap_deltas.csv"
+    bootstrap_reused_from_saved = False
     if args.n_boot > 0 and (args.exp_dir / SETTINGS[0] / PAIRED_CANDIDATES[0] / "seed_42").is_dir():
         bootstrap_df = _bootstrap_deltas(
             args.exp_dir, n_boot=args.n_boot, seed=42
@@ -715,9 +807,11 @@ def main() -> None:
             f"[v4] bootstrap done in {time.perf_counter() - t0:.1f}s", flush=True
         )
     else:
-        bootstrap_df = (
-            pd.read_csv(bootstrap_path) if bootstrap_path.is_file() else pd.DataFrame()
-        )
+        if bootstrap_path.is_file():
+            bootstrap_df = pd.read_csv(bootstrap_path)
+            bootstrap_reused_from_saved = not bootstrap_df.empty
+        else:
+            bootstrap_df = pd.DataFrame()
 
     if not summary_main.empty:
         _plot_main_summary(summary_main, args.report_dir / "main_retrieval_summary.png")
@@ -752,6 +846,7 @@ def main() -> None:
             "n_main_runs": int(len(main_df)),
             "n_ablation_runs": int(len(ablation_df)),
             "n_bootstrap_rows": int(len(bootstrap_df)),
+            "bootstrap_reused_from_saved": bootstrap_reused_from_saved,
         }
     )
     (args.report_dir / "v4_results.json").write_text(

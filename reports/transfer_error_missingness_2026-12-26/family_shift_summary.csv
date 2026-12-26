@@ -1,0 +1,7 @@
+setting,family,n_features,mean_total_shift_robust,median_total_shift_robust,mean_separation_change_robust,mean_abs_source_effect_robust,mean_abs_target_effect_robust,reversal_count_robust,reversal_fraction_robust,strong_reversal_count_robust,mean_common_shift_robust,mean_differential_shift_robust
+D1_TO_D2,v3_image,115,0.414006,0.364742,-0.263124,0.453266,0.190143,9,0.078261,0,0.334778,0.23836
+D1_TO_D2,v4_physics,83,0.61619,0.666667,0.605169,0.273117,0.878287,14,0.168675,1,0.579441,0.54454
+D1_TO_D2,verifier,13,0.45112,0.377059,0.070354,0.484488,0.554842,2,0.153846,1,0.341596,0.35814
+D2_TO_D1,v3_image,115,0.597323,0.513068,0.559169,0.208162,0.767332,10,0.086957,0,0.471625,0.379965
+D2_TO_D1,v4_physics,83,0.463702,0.5,-0.125808,0.491009,0.365202,12,0.144578,2,0.412447,0.39585
+D2_TO_D1,verifier,13,0.451736,0.4447,0.092711,0.406902,0.499613,3,0.230769,1,0.346365,0.347201

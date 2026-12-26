@@ -1,0 +1,315 @@
+{
+  "schema_version": "transfer-error-missingness-v1",
+  "generated_at_utc": "2026-12-26T14:13:24.529137+00:00",
+  "runtime_seconds": 51.52,
+  "git_commit": "ad4ae6ed71409db69cdc1584c53c21382a668bc7",
+  "git_dirty": true,
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "astropy": "8.0.3",
+    "photutils": "3.1.1",
+    "joblib": "1.6.0",
+    "torch": "2.14.1+cu130",
+    "h5py": "3.16.0"
+  },
+  "script": {
+    "path": "scripts/diagnose_transfer_error_missingness.py",
+    "sha256": "3016239c1a720aab312ae45f083f5defbe808b185b3bc7f713a072e25b7b05ce"
+  },
+  "inputs": [
+    {
+      "path": "data/interim_v3/manifest_v3.parquet",
+      "size_bytes": 7491000,
+      "sha256": "66194bbb6635d49d275b9f7e5c7456d4533b567ce6d4fd1586967cda9280353f"
+    },
+    {
+      "path": "data/interim_v3/splits_v3.json",
+      "size_bytes": 8931460,
+      "sha256": "d30b6b6483509eb037cd21da25cc97cdd14ccb8bc8a89a643b2b0cf6b380a66c"
+    },
+    {
+      "path": "data/interim_v3/splits_v3_all.json",
+      "size_bytes": 20955617,
+      "sha256": "082f97b007e88259ed8cf67e9dcd6c4485da9af22ea3afd9391a4d7b322d768c"
+    },
+    {
+      "path": "data/processed_v3/lens_features_v3.parquet",
+      "size_bytes": 74056475,
+      "sha256": "9fcf62303e69c01ad9cb57724854a6f13115e5e5c958d4689b8ac2cd1a5e5947"
+    },
+    {
+      "path": "data/processed_v3/lens_features_v4.parquet",
+      "size_bytes": 27976359,
+      "sha256": "ba8b615a308baf67f666746c6a6b6b38a1c62c57ebb852a7238998d46fed99af"
+    },
+    {
+      "path": "data/processed_v3/lens_verifier_v4.parquet",
+      "size_bytes": 4581026,
+      "sha256": "a73da05d20cec9799f04ba7d3c29ae11912a1baf6676acfb212625d10a462086"
+    },
+    {
+      "path": "reports/lens_physics_v4/summary_main.csv",
+      "size_bytes": 20567,
+      "sha256": "828fe6296026310bf7f6d40c4d35b0345805f2132713e5fab97848ee7bf0ba37"
+    },
+    {
+      "path": "reports/lens_physics_v4/summary_ablation.csv",
+      "size_bytes": 45809,
+      "sha256": "023bc35333abccadcdb4f7351b235a343032eafe40879d11f8b28e24f2d76cad"
+    },
+    {
+      "path": "reports/lens_physics_v4/runs.csv",
+      "size_bytes": 184530,
+      "sha256": "6a46e00e0ca2ad62fa1d0bc6ef2307047991941dcb8f3bd17009058713c4cb2c"
+    },
+    {
+      "path": "reports/lens_physics_v4/verifier_pilot/runs.csv",
+      "size_bytes": 28301,
+      "sha256": "f4ae20701657af83c386cc6697d9a08c630a74494cbbaf2cf20c0b1931b5f6b5"
+    },
+    {
+      "path": "reports/lens_physics_v4/incomplete/all_objects_summary.csv",
+      "size_bytes": 17983,
+      "sha256": "fea16962cd47546fd68369a3d78e1872d91b8c60dbf9be27a045be583b815430"
+    }
+  ],
+  "config": {
+    "seed": 42,
+    "histgb_seeds": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "target_fpr": 0.01,
+    "top_budget": 0.01,
+    "error_models": {
+      "lens_115": {
+        "family": "lens_v4",
+        "feature_set": "lens_115"
+      },
+      "lens_v4_83": {
+        "family": "lens_v4",
+        "feature_set": "lens_v4_83"
+      },
+      "lens_v4_83_plus_verifier": {
+        "family": "lens_verifier_v4",
+        "feature_set": "lens_v4_83_plus_verifier"
+      },
+      "verifier_13": {
+        "family": "lens_verifier_v4",
+        "feature_set": "verifier_13"
+      }
+    },
+    "missingness_features": [
+      "n_bands",
+      "missing_g",
+      "missing_r",
+      "missing_i",
+      "missing_z",
+      "missing_y"
+    ],
+    "shift_reversal_thresholds": {
+      "robust": 0.1,
+      "strong_robust": 0.25
+    }
+  },
+  "summary": {
+    "family_shift": {
+      "v4_physics_D1_TO_D2_median_total_shift": 0.666667,
+      "v4_physics_D2_TO_D1_median_total_shift": 0.5,
+      "v4_physics_D1_TO_D2_reversal_fraction": 0.168675,
+      "v4_physics_D2_TO_D1_reversal_fraction": 0.144578,
+      "v3_image_D1_TO_D2_median_total_shift": 0.364742,
+      "v3_image_D2_TO_D1_median_total_shift": 0.513068,
+      "v3_image_D1_TO_D2_reversal_fraction": 0.078261,
+      "v3_image_D2_TO_D1_reversal_fraction": 0.086957,
+      "verifier_D1_TO_D2_median_total_shift": 0.377059,
+      "verifier_D2_TO_D1_median_total_shift": 0.4447
+    },
+    "ablation_shift_spearman": {
+      "D1_TO_D2": {
+        "mean_total_shift_robust_vs_auc_drop_minus": {
+          "spearman_rho": 0.14285714285714288,
+          "p_value": 0.7599453002180927,
+          "n_groups": 7
+        },
+        "mean_total_shift_robust_vs_r1_drop_minus": {
+          "spearman_rho": 0.42857142857142866,
+          "p_value": 0.3373683110858243,
+          "n_groups": 7
+        },
+        "median_total_shift_robust_vs_auc_drop_minus": {
+          "spearman_rho": 0.14285714285714288,
+          "p_value": 0.7599453002180927,
+          "n_groups": 7
+        },
+        "median_total_shift_robust_vs_r1_drop_minus": {
+          "spearman_rho": 0.42857142857142866,
+          "p_value": 0.3373683110858243,
+          "n_groups": 7
+        },
+        "mean_separation_change_robust_vs_auc_drop_minus": {
+          "spearman_rho": 0.03571428571428572,
+          "p_value": 0.9394082054712856,
+          "n_groups": 7
+        },
+        "mean_separation_change_robust_vs_r1_drop_minus": {
+          "spearman_rho": -0.14285714285714288,
+          "p_value": 0.7599453002180927,
+          "n_groups": 7
+        },
+        "reversal_fraction_robust_vs_auc_drop_minus": {
+          "spearman_rho": 0.630061919161936,
+          "p_value": 0.1293597076444284,
+          "n_groups": 7
+        },
+        "reversal_fraction_robust_vs_r1_drop_minus": {
+          "spearman_rho": 0.07412493166611012,
+          "p_value": 0.8745070324258754,
+          "n_groups": 7
+        },
+        "mean_common_shift_robust_vs_auc_drop_minus": {
+          "spearman_rho": 0.25,
+          "p_value": 0.5887244480896832,
+          "n_groups": 7
+        },
+        "mean_common_shift_robust_vs_r1_drop_minus": {
+          "spearman_rho": 0.3571428571428572,
+          "p_value": 0.431611352038328,
+          "n_groups": 7
+        },
+        "mean_differential_shift_robust_vs_auc_drop_minus": {
+          "spearman_rho": 0.07142857142857144,
+          "p_value": 0.879048193148154,
+          "n_groups": 7
+        },
+        "mean_differential_shift_robust_vs_r1_drop_minus": {
+          "spearman_rho": 0.5714285714285715,
+          "p_value": 0.18020198891152767,
+          "n_groups": 7
+        }
+      },
+      "D2_TO_D1": {
+        "mean_total_shift_robust_vs_auc_drop_minus": {
+          "spearman_rho": 0.0,
+          "p_value": 1.0,
+          "n_groups": 7
+        },
+        "mean_total_shift_robust_vs_r1_drop_minus": {
+          "spearman_rho": 0.07142857142857144,
+          "p_value": 0.879048193148154,
+          "n_groups": 7
+        },
+        "median_total_shift_robust_vs_auc_drop_minus": {
+          "spearman_rho": -0.07207499701564472,
+          "p_value": 0.877959250822513,
+          "n_groups": 7
+        },
+        "median_total_shift_robust_vs_r1_drop_minus": {
+          "spearman_rho": -0.09009374626955591,
+          "p_value": 0.8476720796198264,
+          "n_groups": 7
+        },
+        "mean_separation_change_robust_vs_auc_drop_minus": {
+          "spearman_rho": -0.14285714285714288,
+          "p_value": 0.7599453002180927,
+          "n_groups": 7
+        },
+        "mean_separation_change_robust_vs_r1_drop_minus": {
+          "spearman_rho": -0.03571428571428572,
+          "p_value": 0.9394082054712856,
+          "n_groups": 7
+        },
+        "reversal_fraction_robust_vs_auc_drop_minus": {
+          "spearman_rho": 0.18531232916527532,
+          "p_value": 0.6907777961916856,
+          "n_groups": 7
+        },
+        "reversal_fraction_robust_vs_r1_drop_minus": {
+          "spearman_rho": 0.7041868508280462,
+          "p_value": 0.0773502479544214,
+          "n_groups": 7
+        },
+        "mean_common_shift_robust_vs_auc_drop_minus": {
+          "spearman_rho": 0.14285714285714288,
+          "p_value": 0.7599453002180927,
+          "n_groups": 7
+        },
+        "mean_common_shift_robust_vs_r1_drop_minus": {
+          "spearman_rho": 0.5714285714285715,
+          "p_value": 0.18020198891152767,
+          "n_groups": 7
+        },
+        "mean_differential_shift_robust_vs_auc_drop_minus": {
+          "spearman_rho": 0.1785714285714286,
+          "p_value": 0.7016579425162727,
+          "n_groups": 7
+        },
+        "mean_differential_shift_robust_vs_r1_drop_minus": {
+          "spearman_rho": 0.07142857142857144,
+          "p_value": 0.879048193148154,
+          "n_groups": 7
+        }
+      }
+    },
+    "reversal_counts_by_setting_family": {
+      "D1_TO_D2::v3_image": 9,
+      "D1_TO_D2::v4_physics": 14,
+      "D1_TO_D2::verifier": 2,
+      "D2_TO_D1::v3_image": 10,
+      "D2_TO_D1::v4_physics": 12,
+      "D2_TO_D1::verifier": 3
+    },
+    "strong_reversal_counts_by_setting_family": {
+      "D1_TO_D2::v3_image": 0,
+      "D1_TO_D2::v4_physics": 1,
+      "D1_TO_D2::verifier": 1,
+      "D2_TO_D1::v3_image": 0,
+      "D2_TO_D1::v4_physics": 2,
+      "D2_TO_D1::verifier": 1
+    },
+    "error_example_top_models": {
+      "lens_v4_83_D1_TO_D2_fpr1_tp_fp_fn_tn": {
+        "tp": 3055,
+        "fp": 990,
+        "fn": 1393,
+        "tn": 3464
+      }
+    },
+    "missingness": {
+      "incomplete_D1_L": 0.401,
+      "incomplete_D1_N": 0.40482,
+      "incomplete_D2_L": 0.407016,
+      "incomplete_D2_N": 0.406136,
+      "max_minus_min_incomplete_rate": 0.006015999999999966,
+      "class_vs_missing_any_all_V": 0.001497,
+      "class_vs_missing_any_D1_V": 0.003894,
+      "class_vs_missing_any_D2_V": 0.000896,
+      "pipeline_vs_band_mask_V": 0.012783,
+      "stratum_vs_band_mask_V": 0.011498,
+      "TV_D1_D2": 0.006042,
+      "miss_label_auc_all_mixed": 0.501745,
+      "miss_label_auc_all_d1_to_d2": 0.501199,
+      "miss_label_auc_all_d2_to_d1": 0.499883,
+      "miss_label_auc_incomplete_all_mixed": 0.503974,
+      "miss_label_auc_incomplete_all_d1_to_d2": 0.505753,
+      "miss_label_auc_incomplete_all_d2_to_d1": 0.501776,
+      "miss_pipeline_auc_all_mixed": 0.50138
+    }
+  },
+  "trust_label": "post-hoc exploratory / target-informed diagnostic (seed-42 error analysis; five-seed missingness-only probes)",
+  "limitations": [
+    "All target-test summaries are exploratory/post-hoc and not prospective validation.",
+    "Seed-42 single-seed error examples supplement five-seed committed main-result tables.",
+    "Shift metrics are descriptive; robust IQR standardization can be unstable for sparse features.",
+    "Missingness-only probes are diagnostic new fits, not candidate models for the primary paper claim.",
+    "Official challenge test data/metrics/license unavailable on 2026-12-26; UNVERIFIED items remain."
+  ]
+}

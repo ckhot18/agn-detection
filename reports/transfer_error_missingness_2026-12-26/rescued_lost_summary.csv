@@ -1,0 +1,7 @@
+setting,candidate,reference,n_positive,n_negative,ref_tp,cand_tp,shared_tp,rescued_positive,lost_positive,both_missed_positive,net_positive_change,ref_fp,cand_fp,shared_fp,new_fp,removed_fp,net_fp_change
+D1_TO_D2,lens_v4_83,lens_115,4448,4454,2293,3055,1977,1078,316,1077,762,809,990,382,608,427,181
+D1_TO_D2,lens_v4_83_plus_verifier,lens_115,4448,4454,2293,2867,1890,977,403,1178,574,809,875,335,540,474,66
+D1_TO_D2,verifier_13,lens_115,4448,4454,2293,1310,893,417,1400,1738,-983,809,172,64,108,745,-637
+D2_TO_D1,lens_v4_83,lens_115,4493,4464,2717,1555,1453,102,1264,1674,-1162,237,124,85,39,152,-113
+D2_TO_D1,lens_v4_83_plus_verifier,lens_115,4493,4464,2717,1784,1674,110,1043,1666,-933,237,140,94,46,143,-97
+D2_TO_D1,verifier_13,lens_115,4493,4464,2717,1555,1366,189,1351,1587,-1162,237,300,76,224,161,63

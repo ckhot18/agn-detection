@@ -1,0 +1,15 @@
+test,comparison,n,table_rows,table_cols,chi2,dof,p_value,cramers_v,note
+class_vs_missing_any,L vs N | all objects,199996,2,2,0.448466,1,0.503064,0.001497,2x2; missing_any=1 if n_bands<5
+class_vs_missing_any,L vs N | D1 only,100000,2,2,1.516418,1,0.218162,0.003894,within-pipeline check
+class_vs_missing_any,L vs N | D2 only,99996,2,2,0.080245,1,0.776966,0.000896,within-pipeline check
+pipeline_vs_missing_any,D1 vs D2 | all objects,199996,2,2,2.789489,1,0.094884,0.003735,missingness as pipeline identifier
+pipeline_vs_missing_any,D1 vs D2 | L only,99998,2,2,3.758003,1,0.052555,0.00613,within-class check
+pipeline_vs_missing_any,D1 vs D2 | N only,99998,2,2,0.179668,1,0.671659,0.00134,within-class check
+class_vs_band_mask,L vs N | all objects (32 masks),199996,2,31,20.754437,30,0.895409,0.010187,2x32 mask-pattern test
+class_vs_band_mask,L vs N | D1 only (32 masks),100000,2,31,21.7732,30,0.862166,0.014756,within-pipeline mask-pattern test
+class_vs_band_mask,L vs N | D2 only (32 masks),99996,2,31,25.347245,30,0.707987,0.015921,within-pipeline mask-pattern test
+pipeline_vs_band_mask,D1 vs D2 | all objects (32 masks),199996,2,31,32.681169,30,0.336544,0.012783,2x32 mask-pattern test
+stratum_vs_band_mask,D1_L/D1_N/D2_L/D2_N | 32 masks,199996,4,31,79.325711,90,0.782074,0.011498,4x32 joint stratum test
+stratum_vs_n_bands,D1_L/D1_N/D2_L/D2_N | n_bands=1..5,199996,4,5,17.841488,12,0.120589,0.005453,4x5 count test
+class_vs_n_bands,L vs N | all objects (n_bands=1..5),199996,2,5,3.988328,4,0.407588,0.004466,2x5 count test
+pipeline_vs_n_bands,D1 vs D2 | all objects (n_bands=1..5),199996,2,5,9.024597,4,0.060488,0.006717,2x5 count test

@@ -1,0 +1,16 @@
+setting,comparison,metric,estimate,ci95_low,ci95_high,fraction_positive,n_boot
+MIXED,pretrained_minus_scratch,roc_auc,0.01042,0.00832,0.01274,1.0,1000
+MIXED,pretrained_minus_scratch,average_precision,0.0147,0.01139,0.01821,1.0,1000
+MIXED,pretrained_minus_scratch,recall_at_fpr_0p1pct,0.10144,0.02555,0.15012,0.999,1000
+MIXED,pretrained_minus_scratch,recall_at_fpr_1pct,0.06397,0.03344,0.08758,1.0,1000
+MIXED,pretrained_minus_scratch,precision_at_top_1pct,0.04469,0.01676,0.07821,1.0,1000
+D1_TO_D2,pretrained_minus_scratch,roc_auc,-0.01627,-0.02139,-0.01059,0.0,1000
+D1_TO_D2,pretrained_minus_scratch,average_precision,-0.02317,-0.0298,-0.01637,0.0,1000
+D1_TO_D2,pretrained_minus_scratch,recall_at_fpr_0p1pct,0.0,-0.00405,0.0009,0.156,1000
+D1_TO_D2,pretrained_minus_scratch,recall_at_fpr_1pct,-0.02158,-0.03125,-0.00697,0.0,1000
+D1_TO_D2,pretrained_minus_scratch,precision_at_top_1pct,-0.19101,-0.29213,-0.10112,0.0,1000
+D2_TO_D1,pretrained_minus_scratch,roc_auc,0.08312,0.07908,0.08712,1.0,1000
+D2_TO_D1,pretrained_minus_scratch,average_precision,0.05965,0.05542,0.06329,1.0,1000
+D2_TO_D1,pretrained_minus_scratch,recall_at_fpr_0p1pct,0.00401,0.002,0.00868,1.0,1000
+D2_TO_D1,pretrained_minus_scratch,recall_at_fpr_1pct,0.01625,0.0089,0.02292,1.0,1000
+D2_TO_D1,pretrained_minus_scratch,precision_at_top_1pct,0.13333,0.06667,0.21111,1.0,1000

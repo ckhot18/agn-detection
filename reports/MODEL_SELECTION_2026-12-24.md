@@ -173,10 +173,16 @@ any use of validation labels must be reported.
   complete-only threshold uses complete rows only, thresholds are not directly
   comparable. This experiment informs the incomplete-band contingency in
   section 3.1, not a replacement of the complete-object benchmark.
-- **SSL pilot (`reports/self_supervised_v4/`).** A one-seed, subset-capped
+- **SSL pilot (`reports/self_supervised_v4/`).** A one-seed (42),
+  subset-capped (8,000 source-training objects per setting), complete-object
   masked-band contrastive pretraining feasibility pilot; it uses only source
   training images, but its design and evaluation are exploratory and its
-  scope does not cover the 80,947 incomplete-band objects.
+  scope does not cover the 80,947 incomplete-band objects. In the executed
+  pilot, pretrained-minus-scratch seed-42 paired bootstrap AUC deltas were
+  `+0.0104` MIXED (CI `+0.0083..+0.0127`), `-0.0163` D1_TO_D2 (CI
+  `-0.0214..-0.0106`), and `+0.0831` D2_TO_D1 (CI `+0.0791..+0.0871`); both
+  arms remained near/below chance under shift, so this is not evidence for a
+  full-data or default-pipeline SSL model.
 - **No new target-side adaptation.** v4 ensembles and verifier fusion operate
   on source-fit models/predictions with label-free rank operations; no target
   moment matching, AdaBN, CORAL/DANN, or target-label fitting is used.

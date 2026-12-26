@@ -68,3 +68,7 @@ information; it is not an official document.
    choice depend strongly on both.
 3. Will the test set contain incomplete-band simsets?
 4. Is the doubles/quads distinction scored?
+5. What data licence/redistribution terms apply, and may derived results be
+   shared? See the drafted organizer request
+   [`DATA_TERMS_EMAIL_DRAFT.md`](DATA_TERMS_EMAIL_DRAFT.md) (not yet sent) and
+   [`DATA_TERMS_CORRESPONDENCE_LOG.md`](DATA_TERMS_CORRESPONDENCE_LOG.md).

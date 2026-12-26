@@ -21,8 +21,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from lensed_agn.leakage import build_grouped_settings  # noqa: E402
-
-from scripts.create_splits_v2 import split_stratum, summarize_and_validate_splits
+from lensed_agn.splitting import split_stratum, summarize_and_validate_splits  # noqa: E402
 
 
 DEFAULT_SEED = 42

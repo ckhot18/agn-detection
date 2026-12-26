@@ -59,7 +59,7 @@ from lensed_agn.lens_features import LENS_FEATURE_NAMES  # noqa: E402
 from lensed_agn.lens_features_v4 import V4_FEATURE_GROUPS, V4_FEATURE_NAMES  # noqa: E402
 from lensed_agn.lens_model_verifier import VERIFIER_FEATURE_NAMES  # noqa: E402
 from lensed_agn.provenance import build_experiment_provenance, sha256_file  # noqa: E402
-from train_baselines_v2 import make_model  # noqa: E402
+from modeling_common import make_model  # noqa: E402
 
 DEFAULT_OUT_DIR = Path("reports/transfer_error_missingness_2026-12-26")
 BANDS: tuple[str, ...] = ("g", "r", "i", "z", "y")

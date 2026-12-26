@@ -25,7 +25,7 @@ uncalibrated, so all brightness/colour statements are relative.
 | Masked-band SSL CNN feasibility pilot | [`self_supervised_v4/REPORT.md`](self_supervised_v4/REPORT.md) |
 | Interventions and mitigations (2026-12-23/24) | `lens_physics_v3/{psf_matching,morphology_interventions,target_normalization,shift_aware_fusion,extended_features,cnn_tta,svm,domain_randomized_features,combined_pipeline}/` |
 | Near-duplicate leakage sensitivity | [`leakage_sensitivity_v3/REPORT.md`](leakage_sensitivity_v3/REPORT.md) |
-| Earlier `raw_v2` phases (CORAL, DANN, interventions, ablations) | `reports/*_v2/*_REPORT.md` |
+| Earlier `raw_v2` phases (CORAL, DANN, interventions, ablations) | [`archive/reports/`](../archive/reports/) (`*_v2/*_REPORT.md`, archived) |
 | Post-hoc choices and January selection rule | [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md) |
 
 All v4 feature, ensemble/fusion, verifier, masked-band, and SSL results use the

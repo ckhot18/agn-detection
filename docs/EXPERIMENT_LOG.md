@@ -27,7 +27,7 @@
 **Date/time:** 2026-12-18 | **Status:** Completed  
 - **Command:** `python scripts\run_coral_v2.py` (`n_boot=2000`)
 - **Results:** CORAL reduces covariance Frobenius norm (`24.17->0.20` `D1_TO_D2`, `7733.58->9.79` `D2_TO_D1`), but does not improve lens detection (`D1_TO_D2` `-0.0101` ns, `D2_TO_D1` `-0.0605` sig).
-- **Artifacts:** `src/lensed_agn/coral.py`, `experiments/coral_v2/coral_results.json`, `reports/coral_v2/CORAL_REPORT.md`.
+- **Artifacts:** `src/lensed_agn/coral.py`, `archive/experiments/coral_v2/coral_results.json`, `archive/reports/coral_v2/CORAL_REPORT.md`.
 
 ## 2026-12-20 — `raw_v3` Splits (`splits_v3.json`)
 - **Command:** `python -m scripts.create_splits_v3` (seed `42`, `is_complete_5band == True` -> `119,049` objects)

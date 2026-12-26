@@ -153,14 +153,18 @@ Recommendation: **A**, with **B** as the positive-method core and **C** folded i
 
 ## Immediate next actions
 1. Submission writer skeleton with tests. **Done:** `scripts/write_submission_v3.py` + `src/lensed_agn/submission.py`.
-2. Email request to the organisers for (a) doubles/quads labels, (b) the
-   official metric, (c) the validation set definition.
+2. Organizer request for (a) doubles/quads labels, (b) the official metric,
+   (c) validation-set definition, and (d) data licence/derived-artifact sharing
+   terms. **Draft only (not sent):** `reports/DATA_TERMS_EMAIL_DRAFT.md`; log in
+   `reports/DATA_TERMS_CORRESPONDENCE_LOG.md`. User must add the address/send.
 3. Multi-seed CNN and TTA. **Done** for three seeds (`reports/cnn_v3_multiseed/`,
    `reports/lens_physics_v3/cnn_tta/`); fixed/shift-aware fusion, operational,
    and style analyses still need multi-seed re-runs.
 4. Domain-randomised training **done** (`reports/lens_physics_v3/domain_randomized_features/`):
    helps randomised renderings but hurts clean transfer. Masked self-supervised
    pretraining remains open.
-5. Freeze the source-only model/feature selection rule before January
-   (`reports/MODEL_SELECTION_2026-12-24.md`) and record the validation table for
-   all candidates before seeing test labels.
+5. Freeze the source-only model/feature selection rule before January.
+   **Done 2026-12-26:** `reports/JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md`
+   and `reports/january_selection_freeze_2026-12-26.json` (frozen before test
+   data); still record the source-validation table for all candidates before
+   seeing test labels.

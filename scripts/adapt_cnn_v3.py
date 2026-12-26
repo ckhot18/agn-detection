@@ -61,7 +61,7 @@ from lensed_agn.lens_evaluation import (  # noqa: E402
     paired_stratified_bootstrap_delta,
 )
 from lensed_agn.provenance import build_experiment_provenance  # noqa: E402
-from train_baselines_v2 import select_val_f1_threshold  # noqa: E402
+from modeling_common import select_val_f1_threshold  # noqa: E402
 from train_cnn_v3 import (  # noqa: E402
     HDF5FiveBandDataset,
     fit_streaming_stats,

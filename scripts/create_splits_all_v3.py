@@ -21,10 +21,11 @@ from typing import Any
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT / "scripts") not in sys.path:
-    sys.path.insert(0, str(ROOT / "scripts"))
+for path in (ROOT / "src", ROOT / "scripts"):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
 
-from create_splits_v2 import split_stratum  # noqa: E402
+from lensed_agn.splitting import split_stratum  # noqa: E402
 
 DEFAULT_SEED = 42
 EXPECTED_STRATA = ("D1_L", "D1_N", "D2_L", "D2_N")

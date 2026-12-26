@@ -48,7 +48,7 @@ from lensed_agn.lens_evaluation import (  # noqa: E402
     compute_threshold_metrics,
 )
 from lensed_agn.provenance import build_experiment_provenance, sha256_file  # noqa: E402
-from train_baselines_v2 import make_model, select_val_f1_threshold  # noqa: E402
+from modeling_common import make_model, select_val_f1_threshold  # noqa: E402
 
 SETTINGS: tuple[str, ...] = ("MIXED", "D1_TO_D2", "D2_TO_D1")
 FEATURE_SETS: tuple[str, ...] = (
@@ -311,7 +311,7 @@ def run_multiseed(
             ROOT / "src/lensed_agn/lens_features.py",
             ROOT / "src/lensed_agn/lens_evaluation.py",
             ROOT / "scripts/train_lens_multiseed_v3.py",
-            ROOT / "scripts/train_baselines_v2.py",
+            ROOT / "scripts/modeling_common.py",
         ],
         data_paths=[e1_path, lens_path, splits_path],
         config={

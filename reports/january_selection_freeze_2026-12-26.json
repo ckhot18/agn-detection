@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN",
+  "freeze_date": "2026-12-26",
+  "name": "January source-only model and decision-rule freeze",
+  "scope": {
+    "inputs": "pixel-derived feature tables only; never filenames, object IDs, pipeline identity, or metadata as model inputs",
+    "frozen_splits": [
+      "data/interim_v3/splits_v3.json (complete five-band objects)",
+      "data/interim_v3/splits_v3_all.json (all complete + incomplete objects)"
+    ],
+    "target_data": "no January labels, target-test scores, target-statistic fitting, or test-informed changes before or during selection"
+  },
+  "seeds": [42, 101, 202, 303, 404],
+  "candidate_pool": [
+    {
+      "id": "hist_gb_lens_115_5seed_mean",
+      "model": "hist_gb",
+      "feature_set": "lens_115",
+      "n_features": 115,
+      "aggregation": "mean_probability",
+      "training_data": "complete five-band source training objects",
+      "eligible_when": "always"
+    },
+    {
+      "id": "hist_gb_lens_physics_core_5seed_mean",
+      "model": "hist_gb",
+      "feature_set": "lens_physics_core",
+      "n_features": 90,
+      "aggregation": "mean_probability",
+      "training_data": "complete five-band source training objects",
+      "eligible_when": "always"
+    },
+    {
+      "id": "hist_gb_lens_115_combined_masked_5seed_mean",
+      "model": "hist_gb",
+      "feature_set": "lens_115",
+      "n_features": 115,
+      "aggregation": "mean_probability",
+      "training_data": "all-object source training rows from splits_v3_all.json with native HistGB NaN handling",
+      "eligible_when": "released test inputs contain at least one object missing one or more bands, determined from input band availability only (never labels)"
+    }
+  ],
+  "selection_rule": {
+    "source_only": true,
+    "primary_metric": "worst_pipeline_source_validation_roc_auc",
+    "primary_definition": "minimum of ROC-AUC on source-validation rows from D1 and D2, computed using source-validation labels only; for the masked candidate use all-object validation rows",
+    "secondary_metric": "MIXED_source_validation_roc_auc",
+    "tie_breakers_in_order": [
+      "higher worst-pipeline source-validation ROC-AUC",
+      "higher MIXED source-validation ROC-AUC",
+      "fewer features",
+      "lexicographic candidate id"
+    ],
+    "per_direction_switching": false
+  },
+  "decision_policy": {
+    "submitted_score": "five-seed mean predicted probability",
+    "binary_threshold_if_required": "threshold at the 1% false-positive-rate operating point on pooled source-validation predictions of the selected candidate, computed from source-validation labels only",
+    "retrieval_budget_if_requested": "label-free top-1% score quantile",
+    "reuse_source_f1_threshold": false,
+    "post_test_changes_forbidden": true
+  },
+  "excluded_from_default": [
+    "target-side normalization or target moment matching",
+    "AdaBN",
+    "CORAL/DANN",
+    "SVM, domain-randomized, extended-feature, and robust-selection variants",
+    "CNN/TTA/fusion, v4 features, verifier, ensemble, masked-band-v4, and SSL candidates (exploratory; not pre-registered January defaults)"
+  ],
+  "reporting": {
+    "confirmatory": "selected candidate under this frozen rule on the official January test set without test-informed changes",
+    "exploratory": "all post-hoc/target-test-informed v4, verifier, ensemble/fusion, masked-band/SSL, and diagnostic findings"
+  }
+}

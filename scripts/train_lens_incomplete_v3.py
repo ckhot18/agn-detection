@@ -49,7 +49,7 @@ from lensed_agn.lens_evaluation import (  # noqa: E402
 )
 from lensed_agn.lens_features import LENS_FEATURE_NAMES, feature_schema_hash  # noqa: E402
 from lensed_agn.provenance import build_experiment_provenance, sha256_file  # noqa: E402
-from train_baselines_v2 import make_model, select_val_f1_threshold  # noqa: E402
+from modeling_common import make_model, select_val_f1_threshold  # noqa: E402
 
 SEED = 42
 SETTINGS: tuple[str, ...] = ("ALL_MIXED", "ALL_D1_TO_D2", "ALL_D2_TO_D1")
@@ -597,7 +597,7 @@ def run_all_object_experiment(
             ROOT / "scripts/create_splits_all_v3.py",
             ROOT / "scripts/extract_lens_features_incomplete_v3.py",
             ROOT / "scripts/train_lens_incomplete_v3.py",
-            ROOT / "scripts/train_baselines_v2.py",
+            ROOT / "scripts/modeling_common.py",
         ],
         data_paths=[complete_path, incomplete_path, manifest_path, splits_all_path],
         config={

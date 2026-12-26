@@ -65,7 +65,7 @@ from lensed_agn.lens_features import (  # noqa: E402
 )
 from lensed_agn.provenance import build_experiment_provenance, sha256_file  # noqa: E402
 from lensed_agn.schema import feature_schema_hash as e1_feature_schema_hash  # noqa: E402
-from train_baselines_v2 import (  # noqa: E402
+from modeling_common import (  # noqa: E402
     MODEL_LABELS,
     make_model,
     select_val_f1_threshold,
@@ -590,7 +590,7 @@ def run_lens_experiments(
             ROOT / "src/lensed_agn/lens_evaluation.py",
             ROOT / "src/lensed_agn/schema.py",
             ROOT / "src/lensed_agn/provenance.py",
-            ROOT / "scripts/train_baselines_v2.py",
+            ROOT / "scripts/modeling_common.py",
             ROOT / "scripts/train_lens_models_v3.py",
         ],
         data_paths=[e1_path, lens_path, splits_path],

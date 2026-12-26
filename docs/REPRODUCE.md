@@ -9,7 +9,10 @@ and [`reports/CHALLENGE_CONTEXT.md`](../reports/CHALLENGE_CONTEXT.md)).
 These commands regenerate report and experiment artifacts in place. Run them on
 a branch or in a copy if you want to compare regenerated outputs with the saved
 ones. Saved per-seed test predictions were produced with the frozen split files;
-do not regenerate those with a different seed.
+do not regenerate those with a different seed. Heavy prediction tables and model
+checkpoints are not tracked in Git; restore them from the release bundle as
+described in [`RELEASES.md`](RELEASES.md). Superseded v2 scripts and artifacts
+live under [`../archive/`](../archive/README.md).
 
 ## 0. Environment and tests
 
@@ -234,23 +237,27 @@ transfer, failure-taxonomy bins, error-group medians, contact sheets, and
 `REPORT.md` under `reports/retrieval_audit_v3/`. The script is deterministic for
 a given frozen feature table and saved predictions (seed 42, `n_boot=1000`).
 
-## 7. README figure and example submission writer
+## 7. README table/figure and example submission writer
 
 ```powershell
+python scripts/reproduce_main_table.py --check
 python scripts/make_readme_figure.py
 python scripts/write_submission_v3.py --predictions experiments/lens_v3/MIXED/lens_115/hist_gb/test_predictions.parquet --out submissions/submission.csv
 ```
 
-`make_readme_figure.py` reads only saved result tables under `reports/`:
-`lens_physics_v3/multiseed/multiseed_auc_summary.csv`,
-`multiseed_runs.csv`, `cnn_v3_multiseed/multiseed_cnn_summary.csv`,
-`multiseed_cnn_per_seed.csv`,
+`reproduce_main_table.py` reads only saved summary CSVs under `reports/`
+(`lens_physics_v3/multiseed/multiseed_auc_summary.csv`,
+`cnn_v3_multiseed/multiseed_cnn_summary.csv`,
 `lens_physics_v3/ensemble/ensemble_summary.csv`, and
-`lens_physics_v3/combined_pipeline/combined_summary.csv`. It writes
-`reports/figures/readme_main_results.png` and needs no challenge data. The
-submission writer example writes a schema-agnostic CSV; the official challenge
-submission schema was not available in the published material, so check its
-flags before a real submission.
+`lens_physics_v3/combined_pipeline/combined_summary.csv`) and prints/verifies
+the six-row README table. `make_readme_figure.py` reads the same summary
+tables (plus `multiseed_runs.csv` and `multiseed_cnn_per_seed.csv`) and writes
+`reports/figures/readme_main_results.png`; neither needs challenge data. Heavy
+predictions and checkpoints are untracked; see [`RELEASES.md`](RELEASES.md)
+for packaging/fetching them. The submission writer example writes a
+schema-agnostic CSV; the official challenge submission schema was not
+available in the published material, so check its flags before a real
+submission.
 
 ## Notes on result scope
 

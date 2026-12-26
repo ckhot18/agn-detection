@@ -614,8 +614,8 @@ def main() -> None:
     parser.add_argument(
         "--v2-manifest",
         type=Path,
-        default=Path("data/interim_v2/manifest_v2.parquet"),
-        help="Path to raw_v2 manifest parquet for Stage 3 comparison.",
+        default=Path("archive/data/interim_v2/manifest_v2.parquet"),
+        help="Path to archived raw_v2 manifest parquet for Stage 3 comparison.",
     )
     parser.add_argument(
         "--stage",

@@ -48,7 +48,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 from lensed_agn.cnn_data import apply_dihedral_transform  # noqa: E402
 from lensed_agn.cnn_model import CompactFiveBandCNN, FiveBandCNN  # noqa: E402
 from lensed_agn.provenance import environment_versions, git_commit, sha256_file  # noqa: E402
-from train_baselines_v2 import select_val_f1_threshold, stratified_bootstrap_ci  # noqa: E402
+from modeling_common import select_val_f1_threshold, stratified_bootstrap_ci  # noqa: E402
 
 
 SETTINGS: tuple[str, ...] = ("MIXED", "D1_TO_D2", "D2_TO_D1")

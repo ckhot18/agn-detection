@@ -61,7 +61,7 @@ from lensed_agn.provenance import (  # noqa: E402
     sha256_file,
 )
 from lensed_agn.schema import E1_FEATURE_NAMES, feature_schema_hash as e1_schema_hash  # noqa: E402
-from train_baselines_v2 import make_model  # noqa: E402
+from modeling_common import make_model  # noqa: E402
 
 DEFAULT_OUT_DIR = Path("reports/benchmark_freeze_2026-12-26")
 BANDS: tuple[str, ...] = ("g", "r", "i", "z", "y")

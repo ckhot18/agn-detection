@@ -41,7 +41,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 
 from lensed_agn.provenance import environment_versions, git_commit, sha256_file  # noqa: E402
 from lensed_agn.schema import E1_FEATURE_NAMES, feature_schema_hash  # noqa: E402
-from train_baselines_v2 import (  # noqa: E402
+from modeling_common import (  # noqa: E402
     MODEL_LABELS,
     MODEL_ORDER,
     SEED,

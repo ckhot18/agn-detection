@@ -47,7 +47,7 @@ from lensed_agn.lens_datasets import (  # noqa: E402
 from lensed_agn.lens_evaluation import compute_binary_metrics  # noqa: E402
 from lensed_agn.lens_features import LENS_FEATURE_NAMES  # noqa: E402
 from lensed_agn.provenance import build_experiment_provenance  # noqa: E402
-from train_baselines_v2 import make_model  # noqa: E402
+from modeling_common import make_model  # noqa: E402
 
 SEED = 42
 SETTINGS: tuple[str, ...] = ("MIXED", "D1_TO_D2", "D2_TO_D1")
@@ -123,7 +123,7 @@ def run_band_ablation(
         source_paths=[
             ROOT / "scripts/band_ablation_v3.py",
             ROOT / "src/lensed_agn/lens_features.py",
-            ROOT / "scripts/train_baselines_v2.py",
+            ROOT / "scripts/modeling_common.py",
         ],
         data_paths=[e1_path, lens_path, splits_path],
         config={"variants": list(variants), "model": "hist_gb"},

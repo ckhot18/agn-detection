@@ -334,7 +334,7 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=Path("data/interim_v3"))
     parser.add_argument("--report-dir", type=Path, default=Path("reports/dataset_audit_v3"))
     parser.add_argument(
-        "--v2-manifest", type=Path, default=Path("data/interim_v2/manifest_v2.parquet")
+        "--v2-manifest", type=Path, default=Path("archive/data/interim_v2/manifest_v2.parquet")
     )
     parser.add_argument(
         "--verify-headers",

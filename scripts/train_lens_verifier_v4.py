@@ -76,7 +76,7 @@ from lensed_agn.lens_v4_datasets import (  # noqa: E402
 )
 from lensed_agn.provenance import build_experiment_provenance  # noqa: E402
 from ensemble_reliability_v4 import rank_normalize  # noqa: E402
-from train_baselines_v2 import make_model, select_val_f1_threshold  # noqa: E402
+from modeling_common import make_model, select_val_f1_threshold  # noqa: E402
 from train_lens_v4_features import (  # noqa: E402
     _prediction_frame,
     _retrieval_row,

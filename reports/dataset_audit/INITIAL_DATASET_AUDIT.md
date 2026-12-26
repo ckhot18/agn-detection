@@ -1,8 +1,13 @@
 # Initial Dataset Audit: `data/raw_v2/small_dataset`
 
+> **Archive note (2026-12-26):** paths below describe the historical v2 run.
+> The v2 script now lives at
+> [`archive/scripts/inspect_raw_v2.py`](../../archive/scripts/inspect_raw_v2.py)
+> and the local v2 data at `archive/data/raw_v2/` (gitignored).
+
 **Audit Date:** 2026-12-17  
-**Dataset Path:** `data/raw_v2/small_dataset` (extracted from `data/raw_v2/small_dataset.zip`)  
-**Inspection Script:** [`scripts/inspect_raw_v2.py`](../../scripts/inspect_raw_v2.py)  
+**Dataset Path:** `archive/data/raw_v2/small_dataset` (historical: `data/raw_v2/small_dataset`)  
+**Inspection Script:** [`archive/scripts/inspect_raw_v2.py`](../../archive/scripts/inspect_raw_v2.py)  
 **Machine-Readable Summary:** [`reports/dataset_audit/raw_v2_inspection_summary.json`](raw_v2_inspection_summary.json)
 
 ---

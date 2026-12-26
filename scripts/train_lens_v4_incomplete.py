@@ -49,7 +49,7 @@ from lensed_agn.lens_v4_datasets import (  # noqa: E402
     materialize_v4_all_split,
 )
 from lensed_agn.provenance import build_experiment_provenance, sha256_file  # noqa: E402
-from train_baselines_v2 import make_model, select_val_f1_threshold  # noqa: E402
+from modeling_common import make_model, select_val_f1_threshold  # noqa: E402
 
 SETTINGS: tuple[str, ...] = ("ALL_MIXED", "ALL_D1_TO_D2", "ALL_D2_TO_D1")
 VARIANTS: tuple[str, ...] = ("complete_only", "combined_masked")
@@ -524,7 +524,7 @@ def main() -> None:
             ROOT / "src/lensed_agn/provenance.py",
             ROOT / "scripts/extract_lens_features_v4.py",
             ROOT / "scripts/train_lens_v4_incomplete.py",
-            ROOT / "scripts/train_baselines_v2.py",
+            ROOT / "scripts/modeling_common.py",
         ],
         data_paths=[args.complete, args.incomplete, args.manifest, args.splits_all],
         config={

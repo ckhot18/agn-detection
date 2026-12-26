@@ -42,7 +42,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 from lensed_agn.cnn_model import CompactFiveBandCNN  # noqa: E402
 from lensed_agn.provenance import environment_versions, git_commit  # noqa: E402
 from lensed_agn.schema import E1_FEATURE_NAMES  # noqa: E402
-from train_baselines_v2 import stratified_bootstrap_ci  # noqa: E402
+from modeling_common import stratified_bootstrap_ci  # noqa: E402
 from train_cnn_v3 import HDF5FiveBandDataset, fit_streaming_stats  # noqa: E402
 
 

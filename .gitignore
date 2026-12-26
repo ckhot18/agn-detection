@@ -8,6 +8,7 @@ __pycache__/
 
 # Astronomical datasets
 data/
+archive/data/
 *.fits
 *.fit
 *.fits.gz
@@ -17,19 +18,36 @@ data/
 models/
 submissions/
 reports/logs/
+release/
 
-# Regenerable model checkpoints are kept locally; experiment predictions,
-# configurations and reports remain trackable.
-experiments/**/model.joblib
-experiments/**/best_model.pt
-experiments/**/model.pt
-experiments/**/pretrained_encoder.pt
+# Heavy prediction tables, embeddings, and model checkpoints are kept locally
+# or distributed through the release bundle (scripts/package_prediction_release.py).
+# Summary CSV/JSON/PNG/Markdown artifacts stay tracked.
+experiments/**/*.parquet
+experiments/**/*.pt
+experiments/**/*.pth
+experiments/**/*.npy
+experiments/**/*.npz
+experiments/**/*.joblib
+experiments/**/*.pkl
+experiments/**/*.h5
+experiments/**/*.hdf5
+archive/experiments/**/*.parquet
+archive/experiments/**/*.pt
+archive/experiments/**/*.pth
+archive/experiments/**/*.npy
+archive/experiments/**/*.npz
+archive/experiments/**/*.joblib
+archive/experiments/**/*.pkl
+archive/experiments/**/*.h5
+archive/experiments/**/*.hdf5
+reports/**/*.parquet
+archive/reports/**/*.parquet
 
 # Large regenerable intermediate tables (run the producing script to rebuild).
 reports/splits_v3/near_duplicate_pairs.csv
 
-# Local execution traces and incomplete superseded runs. Final versioned
-# experiment artefacts are committed explicitly for reproducibility.
+# Local execution traces and incomplete superseded runs.
 experiments/**/logs/
 experiments/E4_cross_domain/outputs/
 experiments/E7C_astronomy_aware_features/outputs_poc_v1/

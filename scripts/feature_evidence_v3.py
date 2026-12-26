@@ -55,7 +55,7 @@ from lensed_agn.lens_datasets import (  # noqa: E402
 )
 from lensed_agn.lens_features import LENS_FEATURE_NAMES, feature_group  # noqa: E402
 from lensed_agn.provenance import build_experiment_provenance  # noqa: E402
-from train_baselines_v2 import make_model  # noqa: E402
+from modeling_common import make_model  # noqa: E402
 
 SEED = 42
 IMPORTANCE_SEEDS: tuple[int, ...] = (42, 101, 202)
@@ -264,7 +264,7 @@ def run_feature_evidence(
         source_paths=[
             ROOT / "scripts/feature_evidence_v3.py",
             ROOT / "src/lensed_agn/lens_features.py",
-            ROOT / "scripts/train_baselines_v2.py",
+            ROOT / "scripts/modeling_common.py",
         ],
         data_paths=[e1_path, lens_path, splits_path, domain_stats_path],
         config={

@@ -1,7 +1,7 @@
 # Post-Hoc Model/Feature Choices and Source-Only Rule for the January Test Set
 
 **Date:** 2026-12-24
-**Status:** Disclosure of target-test-informed choices plus a proposed rule for the January test set. This document does not alter any saved result.
+**Status:** Disclosure of target-test-informed choices plus a **frozen** source-only rule for the January test set (frozen 2026-12-26). This document does not alter any saved result. Operative config: [`january_selection_freeze_2026-12-26.json`](january_selection_freeze_2026-12-26.json); frozen-rule summary: [`JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md`](JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md).
 **Related audit:** [`AUDIT_INCONSISTENCIES_2026-12-24.md`](AUDIT_INCONSISTENCIES_2026-12-24.md)
 
 ## 1. Why this document exists
@@ -47,12 +47,21 @@ tests on `D2`; `D2_TO_D1` tests on `D1`).
   established from the repository; treat anything not explicitly documented as
   **UNVERIFIED** rather than pre-registered.
 
-## 3. Proposed source-only selection rule for the January test set
+## 3. Frozen source-only selection rule for the January test set
 
 **Goal:** choose the final model, feature set, and decision policy without
-using January target labels or target-test performance feedback. The rule
-below should be frozen (config JSON + git commit + date) before the January
-test data or predictions are inspected.
+using January target labels or target-test performance feedback.
+
+**Frozen status (2026-12-26):** the operative candidate list and decision
+policy are fixed in
+[`january_selection_freeze_2026-12-26.json`](january_selection_freeze_2026-12-26.json)
+and summarised in
+[`JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md`](JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md).
+It fixes the candidate pool to five-seed HistGB on `lens_115` and
+`lens_physics_core`, plus `lens_115` `combined_masked` only if test inputs
+contain missing-band objects; CNN/TTA/fusion and v4/verifier/SSL variants are
+excluded from the default January choice as exploratory. The generic rule
+below is retained for context.
 
 ### 3.1 Pre-registered candidate pool
 

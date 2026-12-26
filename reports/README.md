@@ -9,6 +9,10 @@ Scientific reports and machine-readable results for this project. Documents mark
 | [`CHALLENGE_CONTEXT.md`](CHALLENGE_CONTEXT.md) | Official challenge description, data format, and open questions |
 | [`AUDIT_INCONSISTENCIES_2026-12-24.md`](AUDIT_INCONSISTENCIES_2026-12-24.md) | **Dated consistency audit** of claims against saved results (before doc edits) |
 | [`MODEL_SELECTION_2026-12-24.md`](MODEL_SELECTION_2026-12-24.md) | **Dated disclosure** of target-test-informed choices and source-only rule for January |
+| [`JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md`](JANUARY_SELECTION_RULE_FROZEN_2026-12-26.md) | **Frozen 2026-12-26** source-only January selection rule (config: `january_selection_freeze_2026-12-26.json`) |
+| [`DATA_TERMS_EMAIL_DRAFT.md`](DATA_TERMS_EMAIL_DRAFT.md) | **Draft, not sent.** Organizer email requesting explicit data terms and derived-artifact sharing permission |
+| [`DATA_TERMS_CORRESPONDENCE_LOG.md`](DATA_TERMS_CORRESPONDENCE_LOG.md) | Correspondence status log for data-terms request (no permission obtained yet) |
+| [`README_DETAILS.md`](README_DETAILS.md) | Pre-2026-12-26 long-form README details moved out of the top-level README |
 | [`physics_vs_fingerprint/`](physics_vs_fingerprint/) | **New.** Does the model recognise lensing or simulator style? Style-stratified and overlap-matched decomposition of HistGB and CNN predictions |
 | [`EVIDENCE_SYNTHESIS.md`](EVIDENCE_SYNTHESIS.md) | All evidence mapped to research questions RQ1-RQ10 (updated 2026-12-24) |
 | [`leakage_sensitivity_v3/`](leakage_sensitivity_v3/) | **New.** Near-duplicate grouped sensitivity: bounds the benchmark optimism |
@@ -32,19 +36,23 @@ Scientific reports and machine-readable results for this project. Documents mark
 | [`self_supervised_v4/`](self_supervised_v4/) | **New.** Small-scope one-seed masked-band contrastive SSL CNN feasibility pilot (8,000-object subset; complete objects only). |
 | [`lens_physics_v3/`](lens_physics_v3/) | **Main study.** Features, ablations, uncertainty, fusion, calibration, selection, AdaBN, interventions, feature evidence, operations. Start with [`LENS_PHYSICS_REPORT.md`](lens_physics_v3/LENS_PHYSICS_REPORT.md). New 2026-12-23 sub-experiments: [`psf_matching/`](lens_physics_v3/psf_matching/), [`morphology_interventions/`](lens_physics_v3/morphology_interventions/), [`target_normalization/`](lens_physics_v3/target_normalization/) (LogReg-only positive; hurts HistGB), [`shift_aware_fusion/`](lens_physics_v3/shift_aware_fusion/), [`extended_features/`](lens_physics_v3/extended_features/), [`cnn_tta/`](lens_physics_v3/cnn_tta/); 2026-12-24: [`svm/`](lens_physics_v3/svm/), [`domain_randomized_features/`](lens_physics_v3/domain_randomized_features/), [`combined_pipeline/`](lens_physics_v3/combined_pipeline/). Paired multi-seed CNN recomputations: [`analysis/cnn_multiseed_paired_deltas.csv`](lens_physics_v3/analysis/cnn_multiseed_paired_deltas.csv). See also [`PROTOCOL_AUDIT.md`](lens_physics_v3/PROTOCOL_AUDIT.md) and [`EXTERNAL_VALIDATION.md`](lens_physics_v3/EXTERNAL_VALIDATION.md). |
 
-## `raw_v2` (earlier development dataset)
+## `raw_v2` (superseded development dataset, archived)
 
-| Directory | Contents |
+The v2 scripts, tests, reports, experiment artifacts, and local data moved to
+[`../archive/`](../archive/README.md). Small summaries remain in Git; heavy v2
+prediction/checkpoint files are distributed with the release bundle.
+
+| Archived directory | Contents |
 |---|---|
-| [`eda_v2/`](eda_v2/) | Exploratory data analysis |
-| [`baseline_v2/`](baseline_v2/) | Classical baselines |
-| [`cnn_v2/`](cnn_v2/) | CNN baselines and DANN |
-| [`domain_shift_v2/`](domain_shift_v2/) | Domain-shift diagnostics |
-| [`feature_ablation_v2/`](feature_ablation_v2/) | Feature-group ablations |
-| [`image_interventions_v2/`](image_interventions_v2/) | Image-level interventions |
-| [`transformation_impact_v2/`](transformation_impact_v2/) | Paired bootstrap of transformations |
-| [`coral_v2/`](coral_v2/) | CORAL domain adaptation |
-| [`dann_v2/`](dann_v2/) | Domain-adversarial CNN |
+| [`archive/reports/eda_v2/`](../archive/reports/eda_v2/) | Exploratory data analysis |
+| [`archive/reports/baseline_v2/`](../archive/reports/baseline_v2/) | Classical baselines |
+| [`archive/reports/cnn_v2/`](../archive/reports/cnn_v2/) | CNN baselines and DANN |
+| [`archive/reports/domain_shift_v2/`](../archive/reports/domain_shift_v2/) | Domain-shift diagnostics |
+| [`archive/reports/feature_ablation_v2/`](../archive/reports/feature_ablation_v2/) | Feature-group ablations |
+| [`archive/reports/image_interventions_v2/`](../archive/reports/image_interventions_v2/) | Image-level interventions |
+| [`archive/reports/transformation_impact_v2/`](../archive/reports/transformation_impact_v2/) | Paired bootstrap of transformations |
+| [`archive/reports/coral_v2/`](../archive/reports/coral_v2/) | CORAL domain adaptation |
+| [`archive/reports/dann_v2/`](../archive/reports/dann_v2/) | Domain-adversarial CNN |
 
 ## Supporting material
 
